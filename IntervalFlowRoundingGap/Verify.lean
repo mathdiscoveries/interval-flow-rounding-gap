@@ -1,0 +1,147 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import IntervalFlowRoundingGap
+
+/-!
+# Axiom Verification (`IntervalFlowRoundingGap.Verify`)
+
+Audits every public theorem and lemma in the import closure of `IntervalFlowRoundingGap`
+(including all 12 theorems compared in `comparator.json`) via `#print axioms`.
+-/
+
+#print axioms IntervalFlowRoundingGap.DirWalk.arcs_append
+#print axioms IntervalFlowRoundingGap.DirWalk.exists_simple_le_intWeight
+#print axioms IntervalFlowRoundingGap.DirWalk.exists_simple_le_weight
+#print axioms IntervalFlowRoundingGap.DirWalk.exists_splitAt
+#print axioms IntervalFlowRoundingGap.DirWalk.intWeight_append
+#print axioms IntervalFlowRoundingGap.DirWalk.length_append
+#print axioms IntervalFlowRoundingGap.DirWalk.length_lt_card_of_nodup
+#print axioms IntervalFlowRoundingGap.DirWalk.mem_support_start
+#print axioms IntervalFlowRoundingGap.DirWalk.support_length
+#print axioms IntervalFlowRoundingGap.DirWalk.weight_append
+#print axioms IntervalFlowRoundingGap.DirWalk.weight_mapArcs
+#print axioms IntervalFlowRoundingGap.bridge_cut_identity
+#print axioms IntervalFlowRoundingGap.bridge_exists_crossing_period
+#print axioms IntervalFlowRoundingGap.bridge_optFree_gt
+#print axioms IntervalFlowRoundingGap.card_le_numComps_add_card
+#print axioms IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax
+#print axioms IntervalFlowRoundingGap.contractMap_adj_ne
+#print axioms IntervalFlowRoundingGap.contracted_connected
+#print axioms IntervalFlowRoundingGap.contracted_lower_bound_nonneg
+#print axioms IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation
+#print axioms IntervalFlowRoundingGap.contracted_mst_weight_le_sum_sub_deltaMax
+#print axioms IntervalFlowRoundingGap.contracted_unitFlow_of_unbiased
+#print axioms IntervalFlowRoundingGap.cumPotential_of_diffs
+#print axioms IntervalFlowRoundingGap.cumPotential_succ
+#print axioms IntervalFlowRoundingGap.cumPotential_zero
+#print axioms IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief
+#print axioms IntervalFlowRoundingGap.cycleAtomicEdge_injective
+#print axioms IntervalFlowRoundingGap.cycleAtomicEdge_ne_eFY
+#print axioms IntervalFlowRoundingGap.cycleEqualSplit_feasible_and_err
+#print axioms IntervalFlowRoundingGap.cycleSpanGraph_edge_cases
+#print axioms IntervalFlowRoundingGap.cycleSpanGraph_isConnected
+#print axioms IntervalFlowRoundingGap.cycleTree_cost_le
+#print axioms IntervalFlowRoundingGap.cycleTree_isFYSpanningTree
+#print axioms IntervalFlowRoundingGap.cycle_isFeasibleFrac_iff
+#print axioms IntervalFlowRoundingGap.cycle_optFrac_eq_and_unique
+#print axioms IntervalFlowRoundingGap.cycle_optFrac_zeroAtomic
+#print axioms IntervalFlowRoundingGap.cycle_optFree_eq_one
+#print axioms IntervalFlowRoundingGap.cycle_optInt_optTree_eq
+#print axioms IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound
+#print axioms IntervalFlowRoundingGap.cycle_unbiased_iff
+#print axioms IntervalFlowRoundingGap.cycle_weightedL1_eq
+#print axioms IntervalFlowRoundingGap.deg_last_one_bounds
+#print axioms IntervalFlowRoundingGap.dirDistLe_mono_le
+#print axioms IntervalFlowRoundingGap.dirDistLe_step
+#print axioms IntervalFlowRoundingGap.dirDist_attained
+#print axioms IntervalFlowRoundingGap.dirDist_le_weight
+#print axioms IntervalFlowRoundingGap.dirDist_self
+#print axioms IntervalFlowRoundingGap.dirDist_triangle
+#print axioms IntervalFlowRoundingGap.exists_fySpanningTree
+#print axioms IntervalFlowRoundingGap.exists_int_potential_of_no_neg_cycle
+#print axioms IntervalFlowRoundingGap.exists_spanningTree_between
+#print axioms IntervalFlowRoundingGap.exists_unbiased_shortest_path
+#print axioms IntervalFlowRoundingGap.greedyCumAux_length_le
+#print axioms IntervalFlowRoundingGap.greedyCumAux_spec
+#print axioms IntervalFlowRoundingGap.greedyFindPrefixFrom_spec
+#print axioms IntervalFlowRoundingGap.greedyTrailingAtomic_isSome_of_forall
+#print axioms IntervalFlowRoundingGap.greedyTrailingAtomic_length_le
+#print axioms IntervalFlowRoundingGap.greedyTrailingAtomic_spec
+#print axioms IntervalFlowRoundingGap.greedy_clique_partition_cluster_characterization
+#print axioms IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness
+#print axioms IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency
+#print axioms IntervalFlowRoundingGap.inferredScale_dvd
+#print axioms IntervalFlowRoundingGap.inferredScale_eq_one_of_not_dvd
+#print axioms IntervalFlowRoundingGap.inferredScale_even_of_gt_one
+#print axioms IntervalFlowRoundingGap.inferredScale_exists_pow
+#print axioms IntervalFlowRoundingGap.inferredScale_le_pow
+#print axioms IntervalFlowRoundingGap.inferredScale_mul_le_of_lt
+#print axioms IntervalFlowRoundingGap.inferredScale_one
+#print axioms IntervalFlowRoundingGap.inferredScale_pos
+#print axioms IntervalFlowRoundingGap.inferredScale_pow
+#print axioms IntervalFlowRoundingGap.inferredScale_zero
+#print axioms IntervalFlowRoundingGap.intCumPotential_of_diffs
+#print axioms IntervalFlowRoundingGap.intCumPotential_succ
+#print axioms IntervalFlowRoundingGap.intCumPotential_zero
+#print axioms IntervalFlowRoundingGap.isConservedLin_iff
+#print axioms IntervalFlowRoundingGap.isTotallyUnimodular_of_row_pm_one
+#print axioms IntervalFlowRoundingGap.isUnbiased_iff_isUnitFlow
+#print axioms IntervalFlowRoundingGap.liftContractedTree_isFYSpanningTree
+#print axioms IntervalFlowRoundingGap.liftContractedTree_sum_eq
+#print axioms IntervalFlowRoundingGap.list_map_sum_le
+#print axioms IntervalFlowRoundingGap.mem_undirComp
+#print axioms IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift
+#print axioms IntervalFlowRoundingGap.nonnegConstraintMatrix_isTU
+#print axioms IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures
+#print axioms IntervalFlowRoundingGap.numComps_empty
+#print axioms IntervalFlowRoundingGap.numComps_eq_one_iff
+#print axioms IntervalFlowRoundingGap.numComps_insert
+#print axioms IntervalFlowRoundingGap.optFree_eq_sup_undirDist
+#print axioms IntervalFlowRoundingGap.opt_chain_nonneg
+#print axioms IntervalFlowRoundingGap.pow_le_inferredScale
+#print axioms IntervalFlowRoundingGap.prefixQuarter_left_side_bound
+#print axioms IntervalFlowRoundingGap.prefixQuarter_right_side_bound
+#print axioms IntervalFlowRoundingGap.price_of_conservation_dichotomy
+#print axioms IntervalFlowRoundingGap.roundHalfUp_ediv_eq_rat_floor
+#print axioms IntervalFlowRoundingGap.roundHalfUp_eq_iff
+#print axioms IntervalFlowRoundingGap.simBK_iff_eq_of_scales_one
+#print axioms IntervalFlowRoundingGap.simBK_iff_interval_left
+#print axioms IntervalFlowRoundingGap.simBK_refl
+#print axioms IntervalFlowRoundingGap.simBK_symm
+#print axioms IntervalFlowRoundingGap.spanningTree_erase_cut
+#print axioms IntervalFlowRoundingGap.sum_cycleSpanGraph_edges
+#print axioms IntervalFlowRoundingGap.sum_nonFY_eq_sum_erase
+#print axioms IntervalFlowRoundingGap.treeCost_le_sum_tree
+#print axioms IntervalFlowRoundingGap.treeFlowEst_feasible
+#print axioms IntervalFlowRoundingGap.treeFlow_eq_simple_walkFlow
+#print axioms IntervalFlowRoundingGap.unbiased_flow_correspondence_and_unconstrained_minimax
+#print axioms IntervalFlowRoundingGap.undirComp_eq_iff
+#print axioms IntervalFlowRoundingGap.undirDistOn_abs_sub_le
+#print axioms IntervalFlowRoundingGap.undirDistOn_le_unitFlow_weightedL1
+#print axioms IntervalFlowRoundingGap.undirDistOn_nonneg
+#print axioms IntervalFlowRoundingGap.undirDistOn_pos
+#print axioms IntervalFlowRoundingGap.undirDistOn_symm
+#print axioms IntervalFlowRoundingGap.undirReachable_edge
+#print axioms IntervalFlowRoundingGap.undirReachable_insert_iff
+#print axioms IntervalFlowRoundingGap.undirReachable_mono
+#print axioms IntervalFlowRoundingGap.undirReachable_refl
+#print axioms IntervalFlowRoundingGap.undirReachable_symm
+#print axioms IntervalFlowRoundingGap.undirReachable_trans
+#print axioms IntervalFlowRoundingGap.undirWalkFlow_isUnitFlow
+#print axioms IntervalFlowRoundingGap.undirWalkFlow_weightedL1_le
+#print axioms IntervalFlowRoundingGap.undirWalkReverse_weight
+#print axioms IntervalFlowRoundingGap.undirWalk_weight_nonneg
+#print axioms IntervalFlowRoundingGap.undir_noNegCycle
+#print axioms IntervalFlowRoundingGap.unitFlow_potential_sum
+#print axioms IntervalFlowRoundingGap.universal_lower_bounds_and_conserved_optima_existence
+#print axioms IntervalFlowRoundingGap.walk_crosses_cut
+#print axioms IntervalFlowRoundingGap.walk_length_ge_two_of_nonadj
+#print axioms IntervalFlowRoundingGap.walk_split_at_zero
+#print axioms IntervalFlowRoundingGap.walk_weight_ge_forced_plus_extra
+#print axioms IntervalFlowRoundingGap.weightedL1_nonneg
+#print axioms IntervalFlowRoundingGap.worstCaseErr_linEst

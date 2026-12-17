@@ -1,0 +1,1515 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.ConsistentObs",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → Set (G.Edge → ℝ)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) =>\n  {y : G.Edge → ℝ | (IntervalFlowRoundingGap.FeasibleFlowPolytope G ε y).Nonempty}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "u",
+              "type": "V"
+            }
+          ],
+          "name": "IntervalFlowRoundingGap.DirWalk.nil",
+          "type": "{V A : Type} → {src dst : A → V} → (u : V) → IntervalFlowRoundingGap.DirWalk src dst u u"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "u",
+              "type": "V"
+            },
+            {
+              "binder": "implicit",
+              "name": "v",
+              "type": "V"
+            },
+            {
+              "binder": "implicit",
+              "name": "w",
+              "type": "V"
+            },
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "A"
+            },
+            {
+              "binder": "explicit",
+              "name": "hsrc",
+              "type": "src a = u"
+            },
+            {
+              "binder": "explicit",
+              "name": "hdst",
+              "type": "dst a = v"
+            },
+            {
+              "binder": "explicit",
+              "name": "rest",
+              "type": "IntervalFlowRoundingGap.DirWalk src dst v w"
+            }
+          ],
+          "name": "IntervalFlowRoundingGap.DirWalk.cons",
+          "type": "{V A : Type} →\n  {src dst : A → V} →\n    {u v w : V} →\n      (a : A) →\n        src a = u →\n          dst a = v → IntervalFlowRoundingGap.DirWalk src dst v w → IntervalFlowRoundingGap.DirWalk src dst u w"
+        }
+      ],
+      "kind": "inductive",
+      "name": "IntervalFlowRoundingGap.DirWalk",
+      "type": "{V A : Type} → (A → V) → (A → V) → V → V → Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.DirWalk.arcs.eq_1",
+          "statement": "∀ {V A : Type} {src dst : A → V} {u : V}, (IntervalFlowRoundingGap.DirWalk.nil u).arcs = []"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.DirWalk.arcs.eq_2",
+          "statement": "∀ {V A : Type} {src dst : A → V} {u v : V} (v_3 : V) (a : A) (hsrc : src a = u) (hdst : dst a = v_3) (rest : IntervalFlowRoundingGap.DirWalk src dst v_3 v), (IntervalFlowRoundingGap.DirWalk.cons a hsrc hdst rest).arcs = a :: rest.arcs"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.DirWalk.arcs",
+      "type": "{V A : Type} → {src dst : A → V} → {u v : V} → IntervalFlowRoundingGap.DirWalk src dst u v → List A",
+      "value": "fun {V A : Type} {src dst : A → V} {u v : V} (x : IntervalFlowRoundingGap.DirWalk src dst u v) =>\n  IntervalFlowRoundingGap.DirWalk.brecOn x (@IntervalFlowRoundingGap.DirWalk.arcs._f V A src dst)"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.DirWalk.intWeight.eq_1",
+          "statement": "∀ {V A : Type} {src dst : A → V} (w : A → ℤ) {u : V}, IntervalFlowRoundingGap.DirWalk.intWeight w (IntervalFlowRoundingGap.DirWalk.nil u) = 0"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.DirWalk.intWeight.eq_2",
+          "statement": "∀ {V A : Type} {src dst : A → V} (w : A → ℤ) {u v : V} (v_3 : V) (a : A) (hsrc : src a = u) (hdst : dst a = v_3) (rest : IntervalFlowRoundingGap.DirWalk src dst v_3 v), IntervalFlowRoundingGap.DirWalk.intWeight w (IntervalFlowRoundingGap.DirWalk.cons a hsrc hdst rest) = w a + IntervalFlowRoundingGap.DirWalk.intWeight w rest"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.DirWalk.intWeight",
+      "type": "{V A : Type} → {src dst : A → V} → (A → ℤ) → {u v : V} → IntervalFlowRoundingGap.DirWalk src dst u v → ℤ",
+      "value": "fun {V A : Type} {src dst : A → V} (w : A → ℤ) {u v : V} (x : IntervalFlowRoundingGap.DirWalk src dst u v) =>\n  IntervalFlowRoundingGap.DirWalk.brecOn x (@IntervalFlowRoundingGap.DirWalk.intWeight._f V A src dst w)"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.DirWalk.weight.eq_1",
+          "statement": "∀ {V A : Type} {src dst : A → V} (w : A → ℝ) {u : V}, IntervalFlowRoundingGap.DirWalk.weight w (IntervalFlowRoundingGap.DirWalk.nil u) = 0"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.DirWalk.weight.eq_2",
+          "statement": "∀ {V A : Type} {src dst : A → V} (w : A → ℝ) {u v : V} (v_3 : V) (a : A) (hsrc : src a = u) (hdst : dst a = v_3) (rest : IntervalFlowRoundingGap.DirWalk src dst v_3 v), IntervalFlowRoundingGap.DirWalk.weight w (IntervalFlowRoundingGap.DirWalk.cons a hsrc hdst rest) = w a + IntervalFlowRoundingGap.DirWalk.weight w rest"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.DirWalk.weight",
+      "type": "{V A : Type} → {src dst : A → V} → (A → ℝ) → {u v : V} → IntervalFlowRoundingGap.DirWalk src dst u v → ℝ",
+      "value": "fun {V A : Type} {src dst : A → V} (w : A → ℝ) {u v : V} (x : IntervalFlowRoundingGap.DirWalk src dst u v) =>\n  IntervalFlowRoundingGap.DirWalk.brecOn x (@IntervalFlowRoundingGap.DirWalk.weight._f V A src dst w)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.FeasibleFlowPolytope",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → (G.Edge → ℝ) → Set (Fin n → ℝ)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε y : G.Edge → ℝ) =>\n  {q : Fin n → ℝ | ∀ (e : G.Edge), |IntervalFlowRoundingGap.spanVal q ↑e - y e| ≤ ε e}",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε y : G.Edge → ℝ) =>\n  {q : Fin n → ℝ | ∀ (e : G.Edge), |IntervalFlowRoundingGap.spanVal q (↑e : Fin (n + 1) × Fin (n + 1)) - y e| ≤ ε e}"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.HasNegDirCycle",
+      "type": "{V A : Type} → (A → V) → (A → V) → (A → ℝ) → Prop",
+      "value": "fun {V A : Type} (src dst : A → V) (w : A → ℝ) =>\n  ∃ (u : V) (c : IntervalFlowRoundingGap.DirWalk src dst u u), IntervalFlowRoundingGap.DirWalk.weight w c < 0"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.HasNegIntDirCycle",
+      "type": "{V A : Type} → (A → V) → (A → V) → (A → ℤ) → Prop",
+      "value": "fun {V A : Type} (src dst : A → V) (w : A → ℤ) =>\n  ∃ (u : V) (c : IntervalFlowRoundingGap.DirWalk src dst u u), IntervalFlowRoundingGap.DirWalk.intWeight w c < 0"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsClusterGraph",
+      "type": "{L : Type} → (L → L → Prop) → Prop",
+      "value": "fun {L : Type} (adj : L → L → Prop) => ∀ (a b c : L), adj a b → adj b c → a ≠ c → adj a c"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsConservedLin",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (Fin n → G.Edge → ℝ) → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (α : Fin n → G.Edge → ℝ) =>\n  ∀ (y : G.Edge → ℝ), ∑ r : Fin n, IntervalFlowRoundingGap.linEst (α r) y = y G.eFY"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsContractedMST",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → Finset G.NonFYEdge → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) (T' : Finset G.NonFYEdge) =>\n  IntervalFlowRoundingGap.IsContractedSpanningTree G hn T' ∧\n    ∀ (S' : Finset G.NonFYEdge),\n      IntervalFlowRoundingGap.IsContractedSpanningTree G hn S' → ∑ e ∈ T', ε ↑e ≤ ∑ e ∈ S', ε ↑e",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) (T' : Finset G.NonFYEdge) =>\n  IntervalFlowRoundingGap.IsContractedSpanningTree G hn T' ∧\n    ∀ (S' : Finset G.NonFYEdge),\n      IntervalFlowRoundingGap.IsContractedSpanningTree G hn S' → ∑ e ∈ T', ε (↑e : G.Edge) ≤ ∑ e ∈ S', ε (↑e : G.Edge)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsContractedSpanningTree",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → 0 < n → Finset G.NonFYEdge → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (hn : 0 < n) (T' : Finset G.NonFYEdge) =>\n  IntervalFlowRoundingGap.UndirConnected (IntervalFlowRoundingGap.contractedSrc G hn)\n      (IntervalFlowRoundingGap.contractedDst G hn) T' ∧\n    T'.card + 1 = n"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsFYSpanningTree",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Finset G.Edge → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T : Finset G.Edge) =>\n  G.eFY ∈ T ∧\n    IntervalFlowRoundingGap.UndirConnected (fun (e : G.Edge) => (↑e).1) (fun (e : G.Edge) => (↑e).2) T ∧ T.card = n",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T : Finset G.Edge) =>\n  G.eFY ∈ T ∧\n    IntervalFlowRoundingGap.UndirConnected (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1)\n        (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) T ∧\n      T.card = n"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsFeasibleFrac",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (Fin n → G.Edge → ℝ) → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (α : Fin n → G.Edge → ℝ) =>\n  (∀ (r : Fin n), IntervalFlowRoundingGap.IsUnbiased G r (α r)) ∧ IntervalFlowRoundingGap.IsConservedLin G α"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsFeasibleInt",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (Fin n → G.Edge → ℤ) → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (β : Fin n → G.Edge → ℤ) =>\n  IntervalFlowRoundingGap.IsFeasibleFrac G fun (r : Fin n) (e : G.Edge) => ↑(β r e)",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (β : Fin n → G.Edge → ℤ) =>\n  IntervalFlowRoundingGap.IsFeasibleFrac G fun (r : Fin n) (e : G.Edge) => (↑(β r e) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsPrefixQuarterGraph",
+      "type": "{n : ℕ} → IntervalFlowRoundingGap.SpanGraph n → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) => ∀ e ∈ G.edges, e.1 = 0 ∨ ↑e.2 = ↑e.1 + 1",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) => ∀ e ∈ G.edges, e.1 = 0 ∨ (↑e.2 : ℕ) = (↑e.1 : ℕ) + 1"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsTotallyUnimodular",
+      "type": "{R C : Type} → Matrix R C ℤ → Prop",
+      "value": "fun {R C : Type} (M : Matrix R C ℤ) =>\n  ∀ (k : ℕ) (rows : Fin k → R) (cols : Fin k → C), (M.submatrix rows cols).det ∈ {-1, 0, 1}"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsUnbiased",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Fin n → (G.Edge → ℝ) → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) (α : G.Edge → ℝ) =>\n  ∀ (q : Fin n → ℝ), (IntervalFlowRoundingGap.linEst α fun (e : G.Edge) => IntervalFlowRoundingGap.spanVal q ↑e) = q r",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) (α : G.Edge → ℝ) =>\n  ∀ (q : Fin n → ℝ),\n    (IntervalFlowRoundingGap.linEst α fun (e : G.Edge) =>\n        IntervalFlowRoundingGap.spanVal q (↑e : Fin (n + 1) × Fin (n + 1))) =\n      q r"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsUnitFlow",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Fin (n + 1) → Fin (n + 1) → (G.Edge → ℝ) → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (u v : Fin (n + 1)) (α : G.Edge → ℝ) =>\n  IntervalFlowRoundingGap.IsUnitFlowOn (fun (e : G.Edge) => (↑e).1) (fun (e : G.Edge) => (↑e).2) u v α",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (u v : Fin (n + 1)) (α : G.Edge → ℝ) =>\n  IntervalFlowRoundingGap.IsUnitFlowOn (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1)\n    (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) u v α"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.IsUnitFlowOn",
+      "type": "{V E : Type} → [Fintype E] → [DecidableEq V] → (E → V) → (E → V) → V → V → (E → ℝ) → Prop",
+      "value": "fun {V E : Type} [Fintype E] [DecidableEq V] (src dst : E → V) (u v : V) (α : E → ℝ) =>\n  ∀ (w : V),\n    ((∑ e : E, if src e = w then α e else 0) - ∑ e : E, if dst e = w then α e else 0) =\n      (if w = u then 1 else 0) - if w = v then 1 else 0"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "edges",
+              "type": "Finset (Fin (n + 1) × Fin (n + 1))"
+            },
+            {
+              "binder": "explicit",
+              "name": "src_lt_dst",
+              "type": "∀ e ∈ edges, e.1 < e.2"
+            },
+            {
+              "binder": "explicit",
+              "name": "mem_eFY",
+              "type": "(0, Fin.last n) ∈ edges"
+            }
+          ],
+          "name": "IntervalFlowRoundingGap.SpanGraph.mk",
+          "type": "{n : ℕ} →\n  (edges : Finset (Fin (n + 1) × Fin (n + 1))) →\n    (∀ e ∈ edges, e.1 < e.2) → (0, Fin.last n) ∈ edges → IntervalFlowRoundingGap.SpanGraph n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "edges",
+          "projection": "IntervalFlowRoundingGap.SpanGraph.edges",
+          "type": "Finset (Fin (n + 1) × Fin (n + 1))"
+        },
+        {
+          "binder": "explicit",
+          "name": "src_lt_dst",
+          "projection": "IntervalFlowRoundingGap.SpanGraph.src_lt_dst",
+          "type": "∀ e ∈ edges, e.1 < e.2"
+        },
+        {
+          "binder": "explicit",
+          "name": "mem_eFY",
+          "projection": "IntervalFlowRoundingGap.SpanGraph.mem_eFY",
+          "type": "(0, Fin.last n) ∈ edges"
+        }
+      ],
+      "kind": "structure",
+      "name": "IntervalFlowRoundingGap.SpanGraph",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.SpanGraph.Edge",
+      "type": "{n : ℕ} → IntervalFlowRoundingGap.SpanGraph n → Type",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) => ↥G.edges"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.SpanGraph.IsConnected",
+      "type": "{n : ℕ} → IntervalFlowRoundingGap.SpanGraph n → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) =>\n  IntervalFlowRoundingGap.UndirConnected (fun (e : G.Edge) => (↑e).1) (fun (e : G.Edge) => (↑e).2) Finset.univ",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) =>\n  IntervalFlowRoundingGap.UndirConnected (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1)\n    (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) Finset.univ"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.SpanGraph.IsConnectedWithoutFY",
+      "type": "{n : ℕ} → IntervalFlowRoundingGap.SpanGraph n → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) =>\n  IntervalFlowRoundingGap.UndirConnected (fun (e : G.Edge) => (↑e).1) (fun (e : G.Edge) => (↑e).2)\n    (Finset.univ.erase G.eFY)",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) =>\n  IntervalFlowRoundingGap.UndirConnected (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1)\n    (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) (Finset.univ.erase G.eFY)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.SpanGraph.NonFYEdge",
+      "type": "{n : ℕ} → IntervalFlowRoundingGap.SpanGraph n → Type",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) => { e : G.Edge // e ≠ G.eFY }"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.SpanGraph.ReachableWithoutFY",
+      "type": "{n : ℕ} → IntervalFlowRoundingGap.SpanGraph n → Fin (n + 1) → Fin (n + 1) → Prop",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (u v : Fin (n + 1)) =>\n  IntervalFlowRoundingGap.UndirReachable (fun (e : G.Edge) => (↑e).1) (fun (e : G.Edge) => (↑e).2)\n    (Finset.univ.erase G.eFY) u v",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (u v : Fin (n + 1)) =>\n  IntervalFlowRoundingGap.UndirReachable (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1)\n    (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) (Finset.univ.erase G.eFY) u v"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.SpanGraph.eFY.eq_1",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n), G.eFY = ⟨(0, Fin.last n), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.SpanGraph.eFY",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → G.Edge",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) => ⟨(0, Fin.last n), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.UndirConnected",
+      "type": "{V E : Type} → (E → V) → (E → V) → Finset E → Prop",
+      "value": "fun {V E : Type} (src dst : E → V) (S : Finset E) => ∀ (u v : V), IntervalFlowRoundingGap.UndirReachable src dst S u v"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.UndirReachable",
+      "type": "{V E : Type} → (E → V) → (E → V) → Finset E → V → V → Prop",
+      "value": "fun {V E : Type} (src dst : E → V) (S : Finset E) (u v : V) =>\n  Nonempty\n    (IntervalFlowRoundingGap.DirWalk\n      (IntervalFlowRoundingGap.undirArcSrc (fun (e : ↥S) => src ↑e) fun (e : ↥S) => dst ↑e)\n      (IntervalFlowRoundingGap.undirArcDst (fun (e : ↥S) => src ↑e) fun (e : ↥S) => dst ↑e) u v)",
+      "value_typed": "fun {V E : Type} (src dst : E → V) (S : Finset E) (u v : V) =>\n  Nonempty\n    (IntervalFlowRoundingGap.DirWalk\n      (IntervalFlowRoundingGap.undirArcSrc (fun (e : ↥S) => src (↑e : E)) fun (e : ↥S) => dst (↑e : E))\n      (IntervalFlowRoundingGap.undirArcDst (fun (e : ↥S) => src (↑e : E)) fun (e : ↥S) => dst (↑e : E)) u v)"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.baseQuarterlyEps.eq_1",
+          "statement": "∀ (e : IntervalFlowRoundingGap.baseQuarterlyGraph.Edge), IntervalFlowRoundingGap.baseQuarterlyEps e = if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) ∨ (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 4) then 500000 else 500"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.baseQuarterlyEps",
+      "type": "IntervalFlowRoundingGap.baseQuarterlyGraph.Edge → ℝ",
+      "value": "fun (e : IntervalFlowRoundingGap.baseQuarterlyGraph.Edge) => if ↑e = (0, 3) ∨ ↑e = (0, 4) then 500000 else 500",
+      "value_typed": "fun (e : IntervalFlowRoundingGap.baseQuarterlyGraph.Edge) =>\n  if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) ∨ (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 4) then 500000 else 500"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.baseQuarterlyGraph.eq_1",
+          "statement": "IntervalFlowRoundingGap.baseQuarterlyGraph = { edges := {(0, 1), (1, 2), (2, 3), (0, 2), (0, 3), (0, 4)}, src_lt_dst := IntervalFlowRoundingGap.baseQuarterlyGraph._proof_1, mem_eFY := IntervalFlowRoundingGap.baseQuarterlyGraph._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.baseQuarterlyGraph",
+      "type": "IntervalFlowRoundingGap.SpanGraph 4",
+      "value": "{ edges := {(0, 1), (1, 2), (2, 3), (0, 2), (0, 3), (0, 4)},\n  src_lt_dst := IntervalFlowRoundingGap.baseQuarterlyGraph._proof_1,\n  mem_eFY := IntervalFlowRoundingGap.baseQuarterlyGraph._proof_2 }"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.bidirDst",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → G.Edge ⊕ G.Edge → Fin (n + 1)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (x : G.Edge ⊕ G.Edge) =>\n  match x with\n  | Sum.inl e => (↑e).2\n  | Sum.inr e => (↑e).1",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (x : G.Edge ⊕ G.Edge) =>\n  match x with\n  | Sum.inl e => (↑e : Fin (n + 1) × Fin (n + 1)).2\n  | Sum.inr e => (↑e : Fin (n + 1) × Fin (n + 1)).1"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.bidirSrc",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → G.Edge ⊕ G.Edge → Fin (n + 1)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (x : G.Edge ⊕ G.Edge) =>\n  match x with\n  | Sum.inl e => (↑e).1\n  | Sum.inr e => (↑e).2",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (x : G.Edge ⊕ G.Edge) =>\n  match x with\n  | Sum.inl e => (↑e : Fin (n + 1) × Fin (n + 1)).1\n  | Sum.inr e => (↑e : Fin (n + 1) × Fin (n + 1)).2"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.bidirWeight",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℝ) → (G.Edge → ℝ) → G.Edge ⊕ G.Edge → ℝ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (ε y : G.Edge → ℝ) (x : G.Edge ⊕ G.Edge) =>\n  match x with\n  | Sum.inl e => ε e + y e\n  | Sum.inr e => ε e - y e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.bwdASum",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℕ) → List (G.Edge ⊕ G.Edge) → ℤ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (u : G.Edge → ℕ) (L : List (G.Edge ⊕ G.Edge)) =>\n  (List.map\n      (fun (a : G.Edge ⊕ G.Edge) =>\n        match a with\n        | Sum.inl val => 0\n        | Sum.inr e => ↑(u e / 2))\n      L).sum",
+      "value_typed": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (u : G.Edge → ℕ) (L : List (G.Edge ⊕ G.Edge)) =>\n  (List.map\n      (fun (a : G.Edge ⊕ G.Edge) =>\n        match a with\n        | Sum.inl val => 0\n        | Sum.inr e => (↑(u e / 2) : ℤ))\n      L).sum"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.bwdYSum",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℤ) → List (G.Edge ⊕ G.Edge) → ℤ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (y : G.Edge → ℤ) (L : List (G.Edge ⊕ G.Edge)) =>\n  (List.map\n      (fun (a : G.Edge ⊕ G.Edge) =>\n        match a with\n        | Sum.inl val => 0\n        | Sum.inr e => y e)\n      L).sum"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.chebEst.eq_1",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε y : G.Edge → ℝ) (r : Fin n), IntervalFlowRoundingGap.chebEst G ε y r = (IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) (IntervalFlowRoundingGap.bidirWeight ε y) r.castSucc r.succ - IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) (IntervalFlowRoundingGap.bidirWeight ε y) r.succ r.castSucc) / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.chebEst",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → (G.Edge → ℝ) → Fin n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε y : G.Edge → ℝ) (r : Fin n) =>\n  (IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G)\n        (IntervalFlowRoundingGap.bidirWeight ε y) r.castSucc r.succ -\n      IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G)\n        (IntervalFlowRoundingGap.bidirWeight ε y) r.succ r.castSucc) /\n    2"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.chebRadius",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → (G.Edge → ℝ) → Fin n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε y : G.Edge → ℝ) (r : Fin n) =>\n  (IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G)\n        (IntervalFlowRoundingGap.bidirWeight ε y) r.castSucc r.succ +\n      IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G)\n        (IntervalFlowRoundingGap.bidirWeight ε y) r.succ r.castSucc) /\n    2"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.contractMap",
+      "type": "{n : ℕ} → 0 < n → Fin (n + 1) → Fin n",
+      "value": "fun {n : ℕ} (hn : 0 < n) (v : Fin (n + 1)) => if h : ↑v < n then ⟨↑v, h⟩ else ⟨0, hn⟩",
+      "value_typed": "fun {n : ℕ} (hn : 0 < n) (v : Fin (n + 1)) => if h : (↑v : ℕ) < n then ⟨(↑v : ℕ), h⟩ else ⟨0, hn⟩"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.contractedDist",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → Fin n → Fin n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) (u v : Fin n) =>\n  IntervalFlowRoundingGap.undirDistOn (IntervalFlowRoundingGap.contractedSrc G hn)\n    (IntervalFlowRoundingGap.contractedDst G hn) (fun (e : G.NonFYEdge) => ε ↑e) Finset.univ u v",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) (u v : Fin n) =>\n  IntervalFlowRoundingGap.undirDistOn (IntervalFlowRoundingGap.contractedSrc G hn)\n    (IntervalFlowRoundingGap.contractedDst G hn) (fun (e : G.NonFYEdge) => ε (↑e : G.Edge)) Finset.univ u v"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.contractedDst",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → 0 < n → G.NonFYEdge → Fin n",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (hn : 0 < n) (e : G.NonFYEdge) =>\n  IntervalFlowRoundingGap.contractMap hn (↑↑e).2",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (hn : 0 < n) (e : G.NonFYEdge) =>\n  IntervalFlowRoundingGap.contractMap hn (↑(↑e : G.Edge) : Fin (n + 1) × Fin (n + 1)).2"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.contractedSrc",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → 0 < n → G.NonFYEdge → Fin n",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (hn : 0 < n) (e : G.NonFYEdge) =>\n  IntervalFlowRoundingGap.contractMap hn (↑↑e).1",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (hn : 0 < n) (e : G.NonFYEdge) =>\n  IntervalFlowRoundingGap.contractMap hn (↑(↑e : G.Edge) : Fin (n + 1) × Fin (n + 1)).1"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.cumPotential",
+      "type": "{n : ℕ} → (Fin n → ℝ) → Fin (n + 1) → ℝ",
+      "value": "fun {n : ℕ} (q : Fin n → ℝ) (v : Fin (n + 1)) => ∑ k : Fin n, if ↑k < ↑v then q k else 0",
+      "value_typed": "fun {n : ℕ} (q : Fin n → ℝ) (v : Fin (n + 1)) => ∑ k : Fin n, if (↑k : ℕ) < (↑v : ℕ) then q k else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.cycleAtomicEdge.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (r : Fin n), IntervalFlowRoundingGap.cycleAtomicEdge n hn r = ⟨(r.castSucc, r.succ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.cycleAtomicEdge",
+      "type": "(n : ℕ) → (hn : 2 ≤ n) → Fin n → (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge",
+      "value": "fun (n : ℕ) (hn : 2 ≤ n) (r : Fin n) => ⟨(r.castSucc, r.succ), ⋯⟩"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.cycleEqualSplit",
+      "type": "(n : ℕ) → (hn : 2 ≤ n) → Fin n → (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ",
+      "value": "fun (n : ℕ) (hn : 2 ≤ n) (r : Fin n) (e : (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge) =>\n  if e = (IntervalFlowRoundingGap.cycleSpanGraph n hn).eFY then 1 / ↑n\n  else if ↑e = (r.castSucc, r.succ) then 1 - 1 / ↑n else -(1 / ↑n)",
+      "value_typed": "fun (n : ℕ) (hn : 2 ≤ n) (r : Fin n) (e : (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge) =>\n  if e = (IntervalFlowRoundingGap.cycleSpanGraph n hn).eFY then 1 / (↑n : ℝ)\n  else if (↑e : Fin (n + 1) × Fin (n + 1)) = (r.castSucc, r.succ) then 1 - 1 / (↑n : ℝ) else -(1 / (↑n : ℝ))"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.cycleSpanGraph.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 2 ≤ n), IntervalFlowRoundingGap.cycleSpanGraph n hn = { edges := insert (0, Fin.last n) (Finset.image (fun (r : Fin n) => (r.castSucc, r.succ)) Finset.univ), src_lt_dst := ⋯, mem_eFY := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.cycleSpanGraph",
+      "type": "(n : ℕ) → 2 ≤ n → IntervalFlowRoundingGap.SpanGraph n",
+      "value": "fun (n : ℕ) (hn : 2 ≤ n) =>\n  { edges := insert (0, Fin.last n) (Finset.image (fun (r : Fin n) => (r.castSucc, r.succ)) Finset.univ),\n    src_lt_dst := ⋯, mem_eFY := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.cycleWeights",
+      "type": "(n : ℕ) → (hn : 2 ≤ n) → ℝ → (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ",
+      "value": "fun (n : ℕ) (hn : 2 ≤ n) (M : ℝ) (e : (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge) =>\n  if e = (IntervalFlowRoundingGap.cycleSpanGraph n hn).eFY then M else 1"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.cycleZeroAtomicWeights",
+      "type": "(n : ℕ) → (hn : 2 ≤ n) → ℝ → (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ",
+      "value": "fun (n : ℕ) (hn : 2 ≤ n) (M : ℝ) (e : (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge) =>\n  if e = (IntervalFlowRoundingGap.cycleSpanGraph n hn).eFY then M else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.deltaAvg",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) =>\n  (∑ r : Fin n,\n      IntervalFlowRoundingGap.contractedDist G ε hn (IntervalFlowRoundingGap.contractMap hn r.castSucc)\n        (IntervalFlowRoundingGap.contractMap hn r.succ)) /\n    ↑n",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) =>\n  (∑ r : Fin n,\n      IntervalFlowRoundingGap.contractedDist G ε hn (IntervalFlowRoundingGap.contractMap hn r.castSucc)\n        (IntervalFlowRoundingGap.contractMap hn r.succ)) /\n    (↑n : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.deltaMax.eq_1",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n), IntervalFlowRoundingGap.deltaMax G ε hn = Finset.univ.sup' ⋯ fun (r : Fin n) => IntervalFlowRoundingGap.contractedDist G ε hn (IntervalFlowRoundingGap.contractMap hn r.castSucc) (IntervalFlowRoundingGap.contractMap hn r.succ)"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.deltaMax",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) =>\n  Finset.univ.sup' ⋯ fun (r : Fin n) =>\n    IntervalFlowRoundingGap.contractedDist G ε hn (IntervalFlowRoundingGap.contractMap hn r.castSucc)\n      (IntervalFlowRoundingGap.contractMap hn r.succ)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.dirDist",
+      "type": "{V A : Type} → (A → V) → (A → V) → (A → ℝ) → V → V → ℝ",
+      "value": "fun {V A : Type} (src dst : A → V) (w : A → ℝ) (u v : V) =>\n  sInf {d : ℝ | ∃ (p : IntervalFlowRoundingGap.DirWalk src dst u v), IntervalFlowRoundingGap.DirWalk.weight w p = d}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.fwdBSum",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℕ) → List (G.Edge ⊕ G.Edge) → ℤ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (u : G.Edge → ℕ) (L : List (G.Edge ⊕ G.Edge)) =>\n  (List.map\n      (fun (a : G.Edge ⊕ G.Edge) =>\n        match a with\n        | Sum.inl e => ↑((u e - 1) / 2)\n        | Sum.inr val => 0)\n      L).sum",
+      "value_typed": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (u : G.Edge → ℕ) (L : List (G.Edge ⊕ G.Edge)) =>\n  (List.map\n      (fun (a : G.Edge ⊕ G.Edge) =>\n        match a with\n        | Sum.inl e => (↑((u e - 1) / 2) : ℤ)\n        | Sum.inr val => 0)\n      L).sum"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.fwdYSum",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℤ) → List (G.Edge ⊕ G.Edge) → ℤ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (y : G.Edge → ℤ) (L : List (G.Edge ⊕ G.Edge)) =>\n  (List.map\n      (fun (a : G.Edge ⊕ G.Edge) =>\n        match a with\n        | Sum.inl e => y e\n        | Sum.inr val => 0)\n      L).sum"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.generalPrefixWitnessEps",
+      "type": "(n : ℕ) → (hn : 4 ≤ n) → ℝ → ℝ → (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn).Edge → ℝ",
+      "value": "fun (n : ℕ) (hn : 4 ≤ n) (εMin εMax : ℝ) (e : (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn).Edge) =>\n  if ↑(↑e).1 = 1 ∧ (↑(↑e).2 = n - 1 ∨ ↑(↑e).2 = n) then εMin else εMax",
+      "value_typed": "fun (n : ℕ) (hn : 4 ≤ n) (εMin εMax : ℝ) (e : (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn).Edge) =>\n  if\n      (↑(↑e : Fin (n + 1) × Fin (n + 1)).1 : ℕ) = 1 ∧\n        ((↑(↑e : Fin (n + 1) × Fin (n + 1)).2 : ℕ) = n - 1 ∨ (↑(↑e : Fin (n + 1) × Fin (n + 1)).2 : ℕ) = n) then\n    εMin\n  else εMax"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.generalPrefixWitnessGraph.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 4 ≤ n), IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn = { edges := insert (0, Fin.last n) (insert (⟨1, ⋯⟩, ⟨n - 1, ⋯⟩) (insert (⟨1, ⋯⟩, Fin.last n) (Finset.image (fun (r : Fin n) => (r.castSucc, r.succ)) {r : Fin n | (↑r : ℕ) + 1 < n}))), src_lt_dst := ⋯, mem_eFY := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.generalPrefixWitnessGraph",
+      "type": "(n : ℕ) → 4 ≤ n → IntervalFlowRoundingGap.SpanGraph n",
+      "value": "fun (n : ℕ) (hn : 4 ≤ n) =>\n  {\n    edges :=\n      insert (0, Fin.last n)\n        (insert (⟨1, ⋯⟩, ⟨n - 1, ⋯⟩)\n          (insert (⟨1, ⋯⟩, Fin.last n)\n            (Finset.image (fun (r : Fin n) => (r.castSucc, r.succ)) {r : Fin n | ↑r + 1 < n}))),\n    src_lt_dst := ⋯, mem_eFY := ⋯ }",
+      "value_typed": "fun (n : ℕ) (hn : 4 ≤ n) =>\n  {\n    edges :=\n      insert (0, Fin.last n)\n        (insert (⟨1, ⋯⟩, ⟨n - 1, ⋯⟩)\n          (insert (⟨1, ⋯⟩, Fin.last n)\n            (Finset.image (fun (r : Fin n) => (r.castSucc, r.succ)) {r : Fin n | (↑r : ℕ) + 1 < n}))),\n    src_lt_dst := ⋯, mem_eFY := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.greedyCliquePartition",
+      "type": "{L : Type} → [DecidableEq L] → (adj : L → L → Prop) → [DecidableRel adj] → List L → Finset (Finset L)",
+      "value": "fun {L : Type} [DecidableEq L] (adj : L → L → Prop) [DecidableRel adj] (σ : List L) =>\n  (List.foldl (IntervalFlowRoundingGap.greedyInsert adj) [] σ).toFinset"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.greedyCumAux.eq_1",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (x_2 : 0 ≤ n), IntervalFlowRoundingGap.greedyCumAux G 0 x_2 = some []"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.greedyCumAux.eq_2",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (k : ℕ) (hk : k + 1 ≤ n),\n  IntervalFlowRoundingGap.greedyCumAux G k.succ hk =\n    if hpref : (0, ⟨k + 1, ⋯⟩) ∈ G.edges then some [⟨(0, ⟨k + 1, ⋯⟩), hpref⟩]\n    else\n      if 0 < k then\n        if hatom : (⟨k, ⋯⟩, ⟨k + 1, ⋯⟩) ∈ G.edges then\n          match IntervalFlowRoundingGap.greedyCumAux G k ⋯ with\n          | some prior => some (prior ++ [⟨(⟨k, ⋯⟩, ⟨k + 1, ⋯⟩), hatom⟩])\n          | none => none\n        else none\n      else none"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.greedyCumAux",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (m : ℕ) → m ≤ n → Option (List G.Edge)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (x : ℕ) (x_1 : x ≤ n) =>\n  Nat.brecOn (motive := fun (x : ℕ) => x ≤ n → Option (List G.Edge)) x (IntervalFlowRoundingGap.greedyCumAux._f G) x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.greedyFindPrefixFrom.eq_1",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) (x : ℕ) (x_1 : x + 0 = n), IntervalFlowRoundingGap.greedyFindPrefixFrom G r 0 x x_1 = none"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.greedyFindPrefixFrom.eq_2",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) (x rem : ℕ) (x_1 : x + rem.succ = n),\n  IntervalFlowRoundingGap.greedyFindPrefixFrom G r rem.succ x x_1 =\n    if hpref : (0, ⟨x + 1, ⋯⟩) ∈ G.edges then\n      match IntervalFlowRoundingGap.greedyTrailingAtomic G r x ⋯ with\n      | some after => some (⟨(0, ⟨x + 1, ⋯⟩), hpref⟩ :: after)\n      | none => IntervalFlowRoundingGap.greedyFindPrefixFrom G r rem (x + 1) ⋯\n    else IntervalFlowRoundingGap.greedyFindPrefixFrom G r rem (x + 1) ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.greedyFindPrefixFrom",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Fin n → (rem cur : ℕ) → cur + rem = n → Option (List G.Edge)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) (x x_1 : ℕ) (x_2 : x_1 + x = n) =>\n  Nat.brecOn (motive := fun (x : ℕ) => (x_3 : ℕ) → x_3 + x = n → Option (List G.Edge)) x\n    (IntervalFlowRoundingGap.greedyFindPrefixFrom._f G r) x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.greedyInsert.eq_1",
+          "statement": "∀ {L : Type} [inst : DecidableEq L] (adj : L → L → Prop) [inst_1 : DecidableRel adj] (x : L), IntervalFlowRoundingGap.greedyInsert adj [] x = [{x}]"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.greedyInsert.eq_2",
+          "statement": "∀ {L : Type} [inst : DecidableEq L] (adj : L → L → Prop) [inst_1 : DecidableRel adj] (x : L) (C : Finset L) (rest : List (Finset L)), IntervalFlowRoundingGap.greedyInsert adj (C :: rest) x = if ∀ v ∈ C, adj x v then insert x C :: rest else C :: IntervalFlowRoundingGap.greedyInsert adj rest x"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.greedyInsert",
+      "type": "{L : Type} → [DecidableEq L] → (adj : L → L → Prop) → [DecidableRel adj] → List (Finset L) → L → List (Finset L)",
+      "value": "fun {L : Type} [DecidableEq L] (adj : L → L → Prop) [DecidableRel adj] (x : List (Finset L)) (x_1 : L) =>\n  List.brecOn (motive := fun (x : List (Finset L)) => L → List (Finset L)) x\n    (IntervalFlowRoundingGap.greedyInsert._f adj) x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.greedyPrefixEdges.eq_1",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n),\n  IntervalFlowRoundingGap.greedyPrefixEdges G r =\n    match IntervalFlowRoundingGap.greedyCumAux G (↑r : ℕ) ⋯ with\n    | none => none\n    | some prior =>\n      match IntervalFlowRoundingGap.greedyFindPrefixFrom G r (n - (↑r : ℕ)) (↑r : ℕ) ⋯ with\n      | none => none\n      | some suffix =>\n        match suffix with\n        | [] => none\n        | pref :: after => some (pref :: (prior ++ after))"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.greedyPrefixEdges",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Fin n → Option (List G.Edge)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) =>\n  match IntervalFlowRoundingGap.greedyCumAux G ↑r ⋯ with\n  | none => none\n  | some prior =>\n    match IntervalFlowRoundingGap.greedyFindPrefixFrom G r (n - ↑r) ↑r ⋯ with\n    | none => none\n    | some suffix =>\n      match suffix with\n      | [] => none\n      | pref :: after => some (pref :: (prior ++ after))",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) =>\n  match IntervalFlowRoundingGap.greedyCumAux G (↑r : ℕ) ⋯ with\n  | none => none\n  | some prior =>\n    match IntervalFlowRoundingGap.greedyFindPrefixFrom G r (n - (↑r : ℕ)) (↑r : ℕ) ⋯ with\n    | none => none\n    | some suffix =>\n      match suffix with\n      | [] => none\n      | pref :: after => some (pref :: (prior ++ after))"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.greedyPrefixErr",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → Fin n → Option ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (r : Fin n) =>\n  Option.map (fun (L : List G.Edge) => (List.map ε L).sum) (IntervalFlowRoundingGap.greedyPrefixEdges G r)"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.greedyTrailingAtomic.eq_1",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) (x_2 : 0 < n), IntervalFlowRoundingGap.greedyTrailingAtomic G r 0 x_2 = some []"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.greedyTrailingAtomic.eq_2",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) (j : ℕ) (hj : j + 1 < n),\n  IntervalFlowRoundingGap.greedyTrailingAtomic G r j.succ hj =\n    if (↑r : ℕ) < j + 1 then\n      if hatom : (⟨j + 1, ⋯⟩, ⟨j + 2, ⋯⟩) ∈ G.edges then\n        match IntervalFlowRoundingGap.greedyTrailingAtomic G r j ⋯ with\n        | some rest => some (rest ++ [⟨(⟨j + 1, ⋯⟩, ⟨j + 2, ⋯⟩), hatom⟩])\n        | none => none\n      else none\n    else some []"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.greedyTrailingAtomic",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Fin n → (l : ℕ) → l < n → Option (List G.Edge)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (r : Fin n) (x : ℕ) (x_1 : x < n) =>\n  Nat.brecOn (motive := fun (x : ℕ) => x < n → Option (List G.Edge)) x\n    (IntervalFlowRoundingGap.greedyTrailingAtomic._f G r) x_1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℤ"
+          ],
+          "name": "IntervalFlowRoundingGap.inferredScale.eq_1",
+          "statement": "∀ (B K : ℕ) (v : ℤ), IntervalFlowRoundingGap.inferredScale B K v = {k : Fin (K + 1) | (↑(B ^ (↑k : ℕ)) : ℤ) ∣ v}.sup' ⋯ fun (k : Fin (K + 1)) => B ^ (↑k : ℕ)"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.inferredScale",
+      "type": "ℕ → ℕ → ℤ → ℕ",
+      "value": "fun (B K : ℕ) (v : ℤ) => {k : Fin (K + 1) | ↑(B ^ ↑k) ∣ v}.sup' ⋯ fun (k : Fin (K + 1)) => B ^ ↑k",
+      "value_typed": "fun (B K : ℕ) (v : ℤ) => {k : Fin (K + 1) | (↑(B ^ (↑k : ℕ)) : ℤ) ∣ v}.sup' ⋯ fun (k : Fin (K + 1)) => B ^ (↑k : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.intCumPotential",
+      "type": "{n : ℕ} → (Fin n → ℤ) → Fin (n + 1) → ℤ",
+      "value": "fun {n : ℕ} (q : Fin n → ℤ) (v : Fin (n + 1)) => ∑ k : Fin n, if ↑k < ↑v then q k else 0",
+      "value_typed": "fun {n : ℕ} (q : Fin n → ℤ) (v : Fin (n + 1)) => ∑ k : Fin n, if (↑k : ℕ) < (↑v : ℕ) then q k else 0"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.intSpanVal",
+      "type": "{n : ℕ} → (Fin n → ℤ) → Fin (n + 1) × Fin (n + 1) → ℤ",
+      "value": "fun {n : ℕ} (q : Fin n → ℤ) (e : Fin (n + 1) × Fin (n + 1)) =>\n  IntervalFlowRoundingGap.intCumPotential q e.2 - IntervalFlowRoundingGap.intCumPotential q e.1"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.liftContractedTree.eq_1",
+          "statement": "∀ {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T' : Finset G.NonFYEdge), IntervalFlowRoundingGap.liftContractedTree G T' = insert G.eFY (Finset.map { toFun := Subtype.val, inj' := ⋯ } T')"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.liftContractedTree",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Finset G.NonFYEdge → Finset G.Edge",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T' : Finset G.NonFYEdge) =>\n  insert G.eFY (Finset.map { toFun := Subtype.val, inj' := ⋯ } T')"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.linEst",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℝ) → (G.Edge → ℝ) → ℝ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (α y : G.Edge → ℝ) => ∑ e : G.Edge, α e * y e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "IntervalFlowRoundingGap.maxPosDrift.eq_1",
+          "statement": "∀ (B K : ℕ), IntervalFlowRoundingGap.maxPosDrift B K = if 4 ≤ B then 3 - 2 / (↑(B ^ K) : ℝ) else if 2 ≤ K then 4 else 2"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.maxPosDrift",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (B K : ℕ) => if 4 ≤ B then 3 - 2 / ↑(B ^ K) else if 2 ≤ K then 4 else 2",
+      "value_typed": "fun (B K : ℕ) => if 4 ≤ B then 3 - 2 / (↑(B ^ K) : ℝ) else if 2 ≤ K then 4 else 2"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.maxRowErr",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → 0 < n → (G.Edge → ℝ) → (Fin n → G.Edge → ℝ) → ℝ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (hn : 0 < n) (ε : G.Edge → ℝ) (α : Fin n → G.Edge → ℝ) =>\n  Finset.univ.sup' ⋯ fun (r : Fin n) => IntervalFlowRoundingGap.weightedL1 ε (α r)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.nonnegConstraintMatrix",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Matrix ((G.Edge ⊕ G.Edge) ⊕ Fin n) (Fin n) ℤ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (a : (G.Edge ⊕ G.Edge) ⊕ Fin n) (k : Fin n) =>\n  (if IntervalFlowRoundingGap.nonnegRHUDst G a = k.succ then 1 else 0) -\n    if IntervalFlowRoundingGap.nonnegRHUSrc G a = k.succ then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.nonnegFullConstraintMatrix",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Matrix ((G.Edge ⊕ G.Edge) ⊕ Fin n) (Fin (n + 1)) ℤ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (a : (G.Edge ⊕ G.Edge) ⊕ Fin n) (v : Fin (n + 1)) =>\n  (if IntervalFlowRoundingGap.nonnegRHUDst G a = v then 1 else 0) -\n    if IntervalFlowRoundingGap.nonnegRHUSrc G a = v then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.nonnegRHUDst",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge ⊕ G.Edge) ⊕ Fin n → Fin (n + 1)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (x : (G.Edge ⊕ G.Edge) ⊕ Fin n) =>\n  match x with\n  | Sum.inl a => IntervalFlowRoundingGap.bidirDst G a\n  | Sum.inr r => r.castSucc"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.nonnegRHUSrc",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge ⊕ G.Edge) ⊕ Fin n → Fin (n + 1)",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (x : (G.Edge ⊕ G.Edge) ⊕ Fin n) =>\n  match x with\n  | Sum.inl a => IntervalFlowRoundingGap.bidirSrc G a\n  | Sum.inr r => r.succ"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.nonnegRHUWeight",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℕ) → (G.Edge → ℤ) → (G.Edge ⊕ G.Edge) ⊕ Fin n → ℤ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (u : G.Edge → ℕ) (y : G.Edge → ℤ)\n    (x : (G.Edge ⊕ G.Edge) ⊕ Fin n) =>\n  match x with\n  | Sum.inl a => IntervalFlowRoundingGap.rhuArcWeight u y a\n  | Sum.inr val => 0"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.optFrac",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) =>\n  sInf\n    {c : ℝ |\n      ∃ (α : Fin n → G.Edge → ℝ),\n        IntervalFlowRoundingGap.IsFeasibleFrac G α ∧ IntervalFlowRoundingGap.maxRowErr hn ε α = c}"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.optFree",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) =>\n  Finset.univ.sup' ⋯ fun (r : Fin n) =>\n    sInf\n      {c : ℝ |\n        ∃ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α ∧ IntervalFlowRoundingGap.weightedL1 ε α = c}"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.optInt",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) =>\n  sInf\n    {c : ℝ |\n      ∃ (β : Fin n → G.Edge → ℤ),\n        IntervalFlowRoundingGap.IsFeasibleInt G β ∧\n          (IntervalFlowRoundingGap.maxRowErr hn ε fun (r : Fin n) (e : G.Edge) => ↑(β r e)) = c}",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) =>\n  sInf\n    {c : ℝ |\n      ∃ (β : Fin n → G.Edge → ℤ),\n        IntervalFlowRoundingGap.IsFeasibleInt G β ∧\n          (IntervalFlowRoundingGap.maxRowErr hn ε fun (r : Fin n) (e : G.Edge) => (↑(β r e) : ℝ)) = c}"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.optTree",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) =>\n  sInf\n    {c : ℝ |\n      ∃ (T : Finset G.Edge),\n        IntervalFlowRoundingGap.IsFYSpanningTree G T ∧ IntervalFlowRoundingGap.treeCost G ε hn T = c}"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.prefixFinalWitnessEps",
+      "type": "(n : ℕ) → (hn : 3 ≤ n) → ℝ → ℝ → (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn).Edge → ℝ",
+      "value": "fun (n : ℕ) (hn : 3 ≤ n) (εMin εMax : ℝ) (e : (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn).Edge) =>\n  if ↑(↑e).1 = 0 ∧ ↑(↑e).2 = n - 1 then εMax else εMin",
+      "value_typed": "fun (n : ℕ) (hn : 3 ≤ n) (εMin εMax : ℝ) (e : (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn).Edge) =>\n  if (↑(↑e : Fin (n + 1) × Fin (n + 1)).1 : ℕ) = 0 ∧ (↑(↑e : Fin (n + 1) × Fin (n + 1)).2 : ℕ) = n - 1 then εMax\n  else εMin"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.prefixFinalWitnessGraph.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 3 ≤ n), IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn = { edges := insert (⟨n - 2, ⋯⟩, ⟨n - 1, ⋯⟩) (Finset.image (fun (k : Fin n) => (0, k.succ)) Finset.univ), src_lt_dst := ⋯, mem_eFY := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.prefixFinalWitnessGraph",
+      "type": "(n : ℕ) → 3 ≤ n → IntervalFlowRoundingGap.SpanGraph n",
+      "value": "fun (n : ℕ) (hn : 3 ≤ n) =>\n  { edges := insert (⟨n - 2, ⋯⟩, ⟨n - 1, ⋯⟩) (Finset.image (fun (k : Fin n) => (0, k.succ)) Finset.univ),\n    src_lt_dst := ⋯, mem_eFY := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.prefixMidWitnessEps",
+      "type": "(n : ℕ) → (hn : 4 ≤ n) → ℝ → ℝ → (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn).Edge → ℝ",
+      "value": "fun (n : ℕ) (hn : 4 ≤ n) (εMin εMax : ℝ) (e : (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn).Edge) =>\n  if ↑(↑e).1 = 0 ∧ (↑(↑e).2 = 2 ∨ ↑(↑e).2 = 3) then εMax else εMin",
+      "value_typed": "fun (n : ℕ) (hn : 4 ≤ n) (εMin εMax : ℝ) (e : (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn).Edge) =>\n  if\n      (↑(↑e : Fin (n + 1) × Fin (n + 1)).1 : ℕ) = 0 ∧\n        ((↑(↑e : Fin (n + 1) × Fin (n + 1)).2 : ℕ) = 2 ∨ (↑(↑e : Fin (n + 1) × Fin (n + 1)).2 : ℕ) = 3) then\n    εMax\n  else εMin"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.prefixMidWitnessGraph.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 4 ≤ n), IntervalFlowRoundingGap.prefixMidWitnessGraph n hn = { edges := insert (⟨1, ⋯⟩, ⟨2, ⋯⟩) (insert (⟨3, ⋯⟩, ⟨4, ⋯⟩) (Finset.image (fun (k : Fin n) => (0, k.succ)) Finset.univ)), src_lt_dst := ⋯, mem_eFY := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.prefixMidWitnessGraph",
+      "type": "(n : ℕ) → 4 ≤ n → IntervalFlowRoundingGap.SpanGraph n",
+      "value": "fun (n : ℕ) (hn : 4 ≤ n) =>\n  {\n    edges :=\n      insert (⟨1, ⋯⟩, ⟨2, ⋯⟩) (insert (⟨3, ⋯⟩, ⟨4, ⋯⟩) (Finset.image (fun (k : Fin n) => (0, k.succ)) Finset.univ)),\n    src_lt_dst := ⋯, mem_eFY := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.quarterlyMixedUnits.eq_1",
+          "statement": "∀ (e : (IntervalFlowRoundingGap.cycleSpanGraph 4 IntervalFlowRoundingGap.quarterlyMixedUnits._proof_1).Edge), IntervalFlowRoundingGap.quarterlyMixedUnits e = if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 1) ∨ (↑e : Fin (4 + 1) × Fin (4 + 1)) = (1, 2) then 1000 else 1"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.quarterlyMixedUnits",
+      "type": "(IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).Edge → ℕ",
+      "value": "fun (e : (IntervalFlowRoundingGap.cycleSpanGraph 4 IntervalFlowRoundingGap.quarterlyMixedUnits._proof_1).Edge) =>\n  if ↑e = (0, 1) ∨ ↑e = (1, 2) then 1000 else 1",
+      "value_typed": "fun (e : (IntervalFlowRoundingGap.cycleSpanGraph 4 IntervalFlowRoundingGap.quarterlyMixedUnits._proof_1).Edge) =>\n  if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 1) ∨ (↑e : Fin (4 + 1) × Fin (4 + 1)) = (1, 2) then 1000 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.reliefQuarterlyEps",
+      "type": "IntervalFlowRoundingGap.reliefQuarterlyGraph.Edge → ℝ",
+      "value": "fun (e : IntervalFlowRoundingGap.reliefQuarterlyGraph.Edge) => if ↑e = (0, 3) ∨ ↑e = (0, 4) then 500000 else 500",
+      "value_typed": "fun (e : IntervalFlowRoundingGap.reliefQuarterlyGraph.Edge) =>\n  if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) ∨ (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 4) then 500000 else 500"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.reliefQuarterlyGraph.eq_1",
+          "statement": "IntervalFlowRoundingGap.reliefQuarterlyGraph = { edges := {(0, 1), (1, 2), (2, 3), (0, 2), (0, 3), (0, 4), (2, 4)}, src_lt_dst := IntervalFlowRoundingGap.reliefQuarterlyGraph._proof_1, mem_eFY := IntervalFlowRoundingGap.reliefQuarterlyGraph._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.reliefQuarterlyGraph",
+      "type": "IntervalFlowRoundingGap.SpanGraph 4",
+      "value": "{ edges := {(0, 1), (1, 2), (2, 3), (0, 2), (0, 3), (0, 4), (2, 4)},\n  src_lt_dst := IntervalFlowRoundingGap.reliefQuarterlyGraph._proof_1,\n  mem_eFY := IntervalFlowRoundingGap.reliefQuarterlyGraph._proof_2 }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.rhuArcWeight",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℕ) → (G.Edge → ℤ) → G.Edge ⊕ G.Edge → ℤ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (u : G.Edge → ℕ) (y : G.Edge → ℤ) (x : G.Edge ⊕ G.Edge) =>\n  match x with\n  | Sum.inl e => y e + ↑((u e - 1) / 2)\n  | Sum.inr e => -y e + ↑(u e / 2)",
+      "value_typed": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (u : G.Edge → ℕ) (y : G.Edge → ℤ) (x : G.Edge ⊕ G.Edge) =>\n  match x with\n  | Sum.inl e => y e + (↑((u e - 1) / 2) : ℤ)\n  | Sum.inr e => -y e + (↑(u e / 2) : ℤ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.roundHalfUp",
+      "type": "ℕ → ℤ → ℤ",
+      "value": "fun (u : ℕ) (x : ℤ) => ↑u * (x + ↑(u / 2)).ediv ↑u",
+      "value_typed": "fun (u : ℕ) (x : ℤ) => (↑u : ℤ) * (x + (↑(u / 2) : ℤ)).ediv (↑u : ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.signGateCycleInconsistentObs",
+      "type": "IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge → ℤ",
+      "value": "fun (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge) =>\n  if ↑e = (0, 4) then 15000 else if ↑e = (0, 3) then 10000 else 1000",
+      "value_typed": "fun (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge) =>\n  if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 4) then 15000\n  else if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) then 10000 else 1000"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.signGateFalseRefusalObs",
+      "type": "IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge → ℤ",
+      "value": "fun (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge) =>\n  if ↑e = (0, 4) then 10000000 else if ↑e = (0, 3) then 10200000 else 3400000",
+      "value_typed": "fun (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge) =>\n  if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 4) then 10000000\n  else if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) then 10200000 else 3400000"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.signGateFalseRefusalUnits",
+      "type": "IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge → ℕ",
+      "value": "fun (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge) =>\n  if ↑e = (0, 4) then 1000000 else if ↑e = (0, 3) then 1000 else 1",
+      "value_typed": "fun (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge) =>\n  if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 4) then 1000000\n  else if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) then 1000 else 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.signGateFiveEdgeGraph.eq_1",
+          "statement": "IntervalFlowRoundingGap.signGateFiveEdgeGraph = { edges := {(0, 1), (1, 2), (2, 3), (0, 3), (0, 4)}, src_lt_dst := IntervalFlowRoundingGap.signGateFiveEdgeGraph._proof_1, mem_eFY := IntervalFlowRoundingGap.signGateFiveEdgeGraph._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.signGateFiveEdgeGraph",
+      "type": "IntervalFlowRoundingGap.SpanGraph 4",
+      "value": "{ edges := {(0, 1), (1, 2), (2, 3), (0, 3), (0, 4)},\n  src_lt_dst := IntervalFlowRoundingGap.signGateFiveEdgeGraph._proof_1,\n  mem_eFY := IntervalFlowRoundingGap.signGateFiveEdgeGraph._proof_2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.signGateMonoGraph.eq_1",
+          "statement": "IntervalFlowRoundingGap.signGateMonoGraph = { edges := {(0, 1), (0, 2), (0, 3), (0, 4)}, src_lt_dst := IntervalFlowRoundingGap.signGateMonoGraph._proof_1, mem_eFY := IntervalFlowRoundingGap.signGateMonoGraph._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.signGateMonoGraph",
+      "type": "IntervalFlowRoundingGap.SpanGraph 4",
+      "value": "{ edges := {(0, 1), (0, 2), (0, 3), (0, 4)}, src_lt_dst := IntervalFlowRoundingGap.signGateMonoGraph._proof_1,\n  mem_eFY := IntervalFlowRoundingGap.signGateMonoGraph._proof_2 }"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.signGateMonoObs",
+      "type": "IntervalFlowRoundingGap.signGateMonoGraph.Edge → ℤ",
+      "value": "fun (e : IntervalFlowRoundingGap.signGateMonoGraph.Edge) =>\n  if ↑e = (0, 1) then 0 else if ↑e = (0, 2) then 1500000 else if ↑e = (0, 3) then 1000000 else 2000000",
+      "value_typed": "fun (e : IntervalFlowRoundingGap.signGateMonoGraph.Edge) =>\n  if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 1) then 0\n  else\n    if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 2) then 1500000\n    else if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) then 1000000 else 2000000"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.simBK",
+      "type": "ℕ → ℕ → ℤ → ℤ → Prop",
+      "value": "fun (B K : ℕ) (a b : ℤ) =>\n  have u := ↑(max (IntervalFlowRoundingGap.inferredScale B K a) (IntervalFlowRoundingGap.inferredScale B K b));\n  (2 * a + u).ediv (2 * u) = (2 * b + u).ediv (2 * u)",
+      "value_typed": "fun (B K : ℕ) (a b : ℤ) =>\n  have u := (↑(max (IntervalFlowRoundingGap.inferredScale B K a) (IntervalFlowRoundingGap.inferredScale B K b)) : ℤ);\n  (2 * a + u).ediv (2 * u) = (2 * b + u).ediv (2 * u)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.spanVal",
+      "type": "{n : ℕ} → (Fin n → ℝ) → Fin (n + 1) × Fin (n + 1) → ℝ",
+      "value": "fun {n : ℕ} (q : Fin n → ℝ) (e : Fin (n + 1) × Fin (n + 1)) =>\n  IntervalFlowRoundingGap.cumPotential q e.2 - IntervalFlowRoundingGap.cumPotential q e.1"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.suffixStarGraph.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 2 ≤ n), IntervalFlowRoundingGap.suffixStarGraph n hn = { edges := Finset.image (fun (k : Fin n) => (k.castSucc, Fin.last n)) Finset.univ, src_lt_dst := ⋯, mem_eFY := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.suffixStarGraph",
+      "type": "(n : ℕ) → 2 ≤ n → IntervalFlowRoundingGap.SpanGraph n",
+      "value": "fun (n : ℕ) (hn : 2 ≤ n) =>\n  { edges := Finset.image (fun (k : Fin n) => (k.castSucc, Fin.last n)) Finset.univ, src_lt_dst := ⋯, mem_eFY := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.tagCompatAdj",
+      "type": "{L S : Type} → [DecidableEq S] → ℕ → ℕ → ℕ → (L → Finset S) → (L → S → ℤ) → L → L → Prop",
+      "value": "fun {L S : Type} [DecidableEq S] (B K s : ℕ) (spans : L → Finset S) (val : L → S → ℤ) (t₁ t₂ : L) =>\n  t₁ ≠ t₂ ∧\n    s ≤ (spans t₁ ∩ spans t₂).card ∧\n      ∀ sp ∈ spans t₁ ∩ spans t₂, IntervalFlowRoundingGap.simBK B K (val t₁ sp) (val t₂ sp)"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.treeCost",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → 0 < n → Finset G.Edge → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) (T : Finset G.Edge) =>\n  Finset.univ.sup' ⋯ fun (r : Fin n) => ∑ e ∈ IntervalFlowRoundingGap.treePathEdges G T r.castSucc r.succ, ε e"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.treeFlow",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Finset G.Edge → Fin (n + 1) → Fin (n + 1) → G.Edge → ℤ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T : Finset G.Edge) (u v : Fin (n + 1)) (e : G.Edge) =>\n  if\n      e ∈ T ∧\n        IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x).1) (fun (x : G.Edge) => (↑x).2) (T.erase e) u\n            (↑e).1 ∧\n          IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x).1) (fun (x : G.Edge) => (↑x).2) (T.erase e) v\n            (↑e).2 then\n    1\n  else\n    if\n        e ∈ T ∧\n          IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x).1) (fun (x : G.Edge) => (↑x).2) (T.erase e) u\n              (↑e).2 ∧\n            IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x).1) (fun (x : G.Edge) => (↑x).2) (T.erase e)\n              v (↑e).1 then\n      -1\n    else 0",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T : Finset G.Edge) (u v : Fin (n + 1)) (e : G.Edge) =>\n  if\n      e ∈ T ∧\n        IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).1)\n            (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).2) (T.erase e) u (↑e : Fin (n + 1) × Fin (n + 1)).1 ∧\n          IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).1)\n            (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).2) (T.erase e) v\n            (↑e : Fin (n + 1) × Fin (n + 1)).2 then\n    1\n  else\n    if\n        e ∈ T ∧\n          IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).1)\n              (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).2) (T.erase e) u\n              (↑e : Fin (n + 1) × Fin (n + 1)).2 ∧\n            IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).1)\n              (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).2) (T.erase e) v\n              (↑e : Fin (n + 1) × Fin (n + 1)).1 then\n      -1\n    else 0"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.treeFlowEst",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Finset G.Edge → Fin n → G.Edge → ℤ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T : Finset G.Edge) (r : Fin n) =>\n  IntervalFlowRoundingGap.treeFlow G T r.castSucc r.succ"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.treePathEdges",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → Finset G.Edge → Fin (n + 1) → Fin (n + 1) → Finset G.Edge",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T : Finset G.Edge) (u v : Fin (n + 1)) =>\n  {e ∈ T |\n    ¬IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x).1) (fun (x : G.Edge) => (↑x).2) (T.erase e) u v}",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (T : Finset G.Edge) (u v : Fin (n + 1)) =>\n  {e ∈ T |\n    ¬IntervalFlowRoundingGap.UndirReachable (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).1)\n        (fun (x : G.Edge) => (↑x : Fin (n + 1) × Fin (n + 1)).2) (T.erase e) u v}"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.undirArcDst",
+      "type": "{V E : Type} → (E → V) → (E → V) → E × Bool → V",
+      "value": "fun {V E : Type} (src dst : E → V) (x : E × Bool) =>\n  match x with\n  | (e, true) => dst e\n  | (e, false) => src e"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.undirArcSrc",
+      "type": "{V E : Type} → (E → V) → (E → V) → E × Bool → V",
+      "value": "fun {V E : Type} (src dst : E → V) (x : E × Bool) =>\n  match x with\n  | (e, true) => src e\n  | (e, false) => dst e"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.undirDist",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → Fin (n + 1) → Fin (n + 1) → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (u v : Fin (n + 1)) =>\n  IntervalFlowRoundingGap.undirDistOn (fun (e : G.Edge) => (↑e).1) (fun (e : G.Edge) => (↑e).2) ε Finset.univ u v",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (u v : Fin (n + 1)) =>\n  IntervalFlowRoundingGap.undirDistOn (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1)\n    (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) ε Finset.univ u v"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.undirDistOn",
+      "type": "{V E : Type} → (E → V) → (E → V) → (E → ℝ) → Finset E → V → V → ℝ",
+      "value": "fun {V E : Type} (src dst : E → V) (w : E → ℝ) (S : Finset E) (u v : V) =>\n  IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.undirArcSrc (fun (e : ↥S) => src ↑e) fun (e : ↥S) => dst ↑e)\n    (IntervalFlowRoundingGap.undirArcDst (fun (e : ↥S) => src ↑e) fun (e : ↥S) => dst ↑e)\n    (fun (a : ↥S × Bool) => w ↑a.1) u v",
+      "value_typed": "fun {V E : Type} (src dst : E → V) (w : E → ℝ) (S : Finset E) (u v : V) =>\n  IntervalFlowRoundingGap.dirDist\n    (IntervalFlowRoundingGap.undirArcSrc (fun (e : ↥S) => src (↑e : E)) fun (e : ↥S) => dst (↑e : E))\n    (IntervalFlowRoundingGap.undirArcDst (fun (e : ↥S) => src (↑e : E)) fun (e : ↥S) => dst (↑e : E))\n    (fun (a : ↥S × Bool) => w (↑a.1 : E)) u v"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.undirDistWithoutFY",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → Fin (n + 1) → Fin (n + 1) → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (u v : Fin (n + 1)) =>\n  IntervalFlowRoundingGap.undirDistOn (fun (e : G.Edge) => (↑e).1) (fun (e : G.Edge) => (↑e).2) ε\n    (Finset.univ.erase G.eFY) u v",
+      "value_typed": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (u v : Fin (n + 1)) =>\n  IntervalFlowRoundingGap.undirDistOn (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1)\n    (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) ε (Finset.univ.erase G.eFY) u v"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.undirWalkFlow.eq_1",
+          "statement": "∀ {V E : Type} [inst : DecidableEq E] {src dst : E → V} {u : V}, IntervalFlowRoundingGap.undirWalkFlow (IntervalFlowRoundingGap.DirWalk.nil u) = fun (x : E) => 0"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.undirWalkFlow.eq_2",
+          "statement": "∀ {V E : Type} [inst : DecidableEq E] {src dst : E → V} {u v : V} (v_3 : V) (e : E) (hsrc : IntervalFlowRoundingGap.undirArcSrc src dst (e, true) = u) (hdst : IntervalFlowRoundingGap.undirArcDst src dst (e, true) = v_3) (rest : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc src dst) (IntervalFlowRoundingGap.undirArcDst src dst) v_3 v), IntervalFlowRoundingGap.undirWalkFlow (IntervalFlowRoundingGap.DirWalk.cons (e, true) hsrc hdst rest) = fun (x : E) => (if x = e then 1 else 0) + IntervalFlowRoundingGap.undirWalkFlow rest x"
+        },
+        {
+          "name": "IntervalFlowRoundingGap.undirWalkFlow.eq_3",
+          "statement": "∀ {V E : Type} [inst : DecidableEq E] {src dst : E → V} {u v : V} (v_3 : V) (e : E) (hsrc : IntervalFlowRoundingGap.undirArcSrc src dst (e, false) = u) (hdst : IntervalFlowRoundingGap.undirArcDst src dst (e, false) = v_3) (rest : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc src dst) (IntervalFlowRoundingGap.undirArcDst src dst) v_3 v), IntervalFlowRoundingGap.undirWalkFlow (IntervalFlowRoundingGap.DirWalk.cons (e, false) hsrc hdst rest) = fun (x : E) => (if x = e then -1 else 0) + IntervalFlowRoundingGap.undirWalkFlow rest x"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.undirWalkFlow",
+      "type": "{V E : Type} →\n  [DecidableEq E] →\n    {src dst : E → V} →\n      {u v : V} →\n        IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc src dst)\n            (IntervalFlowRoundingGap.undirArcDst src dst) u v →\n          E → ℝ",
+      "value": "fun {V E : Type} [inst : DecidableEq E] {src dst : E → V} {u v : V}\n    (x :\n      IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc src dst)\n        (IntervalFlowRoundingGap.undirArcDst src dst) u v) =>\n  IntervalFlowRoundingGap.DirWalk.brecOn (motive :=\n    fun {u v : V}\n      (x :\n        IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc src dst)\n          (IntervalFlowRoundingGap.undirArcDst src dst) u v) =>\n    E → ℝ) x (@IntervalFlowRoundingGap.undirWalkFlow._f V E inst src dst)"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.unicyclicFiveEdgeEps.eq_1",
+          "statement": "∀ (e : IntervalFlowRoundingGap.unicyclicFiveEdgeGraph.Edge), IntervalFlowRoundingGap.unicyclicFiveEdgeEps e = if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 2) then 1 else if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) then 2 else if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 4) then 5 else 1"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.unicyclicFiveEdgeEps",
+      "type": "IntervalFlowRoundingGap.unicyclicFiveEdgeGraph.Edge → ℝ",
+      "value": "fun (e : IntervalFlowRoundingGap.unicyclicFiveEdgeGraph.Edge) =>\n  if ↑e = (0, 2) then 1 else if ↑e = (0, 3) then 2 else if ↑e = (0, 4) then 5 else 1",
+      "value_typed": "fun (e : IntervalFlowRoundingGap.unicyclicFiveEdgeGraph.Edge) =>\n  if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 2) then 1\n  else\n    if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 3) then 2 else if (↑e : Fin (4 + 1) × Fin (4 + 1)) = (0, 4) then 5 else 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "IntervalFlowRoundingGap.unicyclicFiveEdgeGraph.eq_1",
+          "statement": "IntervalFlowRoundingGap.unicyclicFiveEdgeGraph = { edges := {(0, 2), (0, 3), (0, 4), (1, 4), (2, 4)}, src_lt_dst := IntervalFlowRoundingGap.unicyclicFiveEdgeGraph._proof_2, mem_eFY := IntervalFlowRoundingGap.unicyclicFiveEdgeGraph._proof_3 }"
+        }
+      ],
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.unicyclicFiveEdgeGraph",
+      "type": "IntervalFlowRoundingGap.SpanGraph 4",
+      "value": "{ edges := {(0, 2), (0, 3), (0, 4), (1, 4), (2, 4)},\n  src_lt_dst := IntervalFlowRoundingGap.unicyclicFiveEdgeGraph._proof_2,\n  mem_eFY := IntervalFlowRoundingGap.unicyclicFiveEdgeGraph._proof_3 }"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.weightedL1",
+      "type": "{n : ℕ} → {G : IntervalFlowRoundingGap.SpanGraph n} → (G.Edge → ℝ) → (G.Edge → ℝ) → ℝ",
+      "value": "fun {n : ℕ} {G : IntervalFlowRoundingGap.SpanGraph n} (ε α : G.Edge → ℝ) => ∑ e : G.Edge, ε e * |α e|"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.withFYWeight",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.NonFYEdge → ℝ) → ℝ → G.Edge → ℝ",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε₀ : G.NonFYEdge → ℝ) (M : ℝ) (e : G.Edge) =>\n  if h : e = G.eFY then M else ε₀ ⟨e, h⟩"
+    },
+    {
+      "kind": "def",
+      "name": "IntervalFlowRoundingGap.worstCaseErr",
+      "type": "{n : ℕ} → (G : IntervalFlowRoundingGap.SpanGraph n) → (G.Edge → ℝ) → Fin n → ((G.Edge → ℝ) → ℝ) → ENNReal",
+      "value": "fun {n : ℕ} (G : IntervalFlowRoundingGap.SpanGraph n) (ε : G.Edge → ℝ) (r : Fin n) (qHat : (G.Edge → ℝ) → ℝ) =>\n  ⨆ y ∈ IntervalFlowRoundingGap.ConsistentObs G ε,\n    ⨆ q ∈ IntervalFlowRoundingGap.FeasibleFlowPolytope G ε y, ENNReal.ofReal |qHat y - q r|"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "IntervalFlowRoundingGap.SpanGraph.IsConnected",
+      "details": [
+        "IsConnected"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.bwdASum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.chebEst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.chebRadius",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax",
+      "details": [
+        "iInf",
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.cycleEqualSplit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.deltaAvg",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.dirDist",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.fwdBSum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.fwdBSum",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.generalPrefixWitnessEps",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.generalPrefixWitnessGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.greedyPrefixEdges",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.greedy_clique_partition_cluster_characterization",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.greedy_clique_partition_cluster_characterization",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real",
+        "Int.ediv",
+        "Int.ediv at HAdd.hAdd"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.maxPosDrift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real",
+        "Int.ediv",
+        "Int.ediv at HAdd.hAdd"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.optFrac",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.optFree",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.optInt",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.optTree",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.prefixFinalWitnessEps",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.prefixFinalWitnessGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.price_of_conservation_dichotomy",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.rhuArcWeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.rhuArcWeight",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.roundHalfUp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "Int.ediv",
+        "Int.ediv at HAdd.hAdd"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.simBK",
+      "details": [
+        "Int.ediv",
+        "Int.ediv at HAdd.hAdd"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.universal_lower_bounds_and_conserved_optima_existence",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IntervalFlowRoundingGap.worstCaseErr",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 < ε e) → (∀ (y : G.Edge → ℝ), y ∈ IntervalFlowRoundingGap.ConsistentObs G ε ↔ ¬IntervalFlowRoundingGap.HasNegDirCycle (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) (IntervalFlowRoundingGap.bidirWeight ε y)) ∧ (∀ y ∈ IntervalFlowRoundingGap.ConsistentObs G ε, ∀ (r : Fin n), {x : ℝ | ∃ q ∈ IntervalFlowRoundingGap.FeasibleFlowPolytope G ε y, q r = x} = Set.Icc (-IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) (IntervalFlowRoundingGap.bidirWeight ε y) r.succ r.castSucc) (IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) (IntervalFlowRoundingGap.bidirWeight ε y) r.castSucc r.succ) ∧ ⨆ q ∈ IntervalFlowRoundingGap.FeasibleFlowPolytope G ε y, ENNReal.ofReal |IntervalFlowRoundingGap.chebEst G ε y r - q r| = ENNReal.ofReal (IntervalFlowRoundingGap.chebRadius G ε y r) ∧ ⨅ (c : ℝ), ⨆ q ∈ IntervalFlowRoundingGap.FeasibleFlowPolytope G ε y, ENNReal.ofReal |c - q r| = ENNReal.ofReal (IntervalFlowRoundingGap.chebRadius G ε y r)) ∧ ((∀ y ∈ IntervalFlowRoundingGap.ConsistentObs G ε, ∀ (r : Fin n), IntervalFlowRoundingGap.chebRadius G ε y r ≤ IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ 0 ∈ IntervalFlowRoundingGap.ConsistentObs G ε ∧ ∀ (r : Fin n), IntervalFlowRoundingGap.chebRadius G ε 0 r = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ ∀ (r : Fin n), ⨅ (qHat : (G.Edge → ℝ) → ℝ), IntervalFlowRoundingGap.worstCaseErr G ε r qHat = ENNReal.ofReal (IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ (∃ (p : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc (fun (e : G.Edge) => (↑e).1) fun (e : G.Edge) => (↑e).2) (IntervalFlowRoundingGap.undirArcDst (fun (e : G.Edge) => (↑e).1) fun (e : G.Edge) => (↑e).2) r.castSucc r.succ), IntervalFlowRoundingGap.DirWalk.weight (fun (a : G.Edge × Bool) => ε a.1) p = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ ∀ (p : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc (fun (e : G.Edge) => (↑e).1) fun (e : G.Edge) => (↑e).2) (IntervalFlowRoundingGap.undirArcDst (fun (e : G.Edge) => (↑e).1) fun (e : G.Edge) => (↑e).2) r.castSucc r.succ), IntervalFlowRoundingGap.DirWalk.weight (fun (a : G.Edge × Bool) => ε a.1) p = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ → IntervalFlowRoundingGap.worstCaseErr G ε r (IntervalFlowRoundingGap.linEst (IntervalFlowRoundingGap.undirWalkFlow p)) = ENNReal.ofReal (IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ)",
+      "statement_sha256": "a282b38e07d630c9c37dbc40a3cc134e524d71069b93a6f94b186f69754e0a31",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 < ε e) → (∀ (y : G.Edge → ℝ), y ∈ IntervalFlowRoundingGap.ConsistentObs G ε ↔ ¬IntervalFlowRoundingGap.HasNegDirCycle (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) (IntervalFlowRoundingGap.bidirWeight ε y)) ∧ (∀ y ∈ IntervalFlowRoundingGap.ConsistentObs G ε, ∀ (r : Fin n), {x : ℝ | ∃ q ∈ IntervalFlowRoundingGap.FeasibleFlowPolytope G ε y, q r = x} = Set.Icc (-IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) (IntervalFlowRoundingGap.bidirWeight ε y) r.succ r.castSucc) (IntervalFlowRoundingGap.dirDist (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) (IntervalFlowRoundingGap.bidirWeight ε y) r.castSucc r.succ) ∧ ⨆ q ∈ IntervalFlowRoundingGap.FeasibleFlowPolytope G ε y, ENNReal.ofReal |IntervalFlowRoundingGap.chebEst G ε y r - q r| = ENNReal.ofReal (IntervalFlowRoundingGap.chebRadius G ε y r) ∧ ⨅ (c : ℝ), ⨆ q ∈ IntervalFlowRoundingGap.FeasibleFlowPolytope G ε y, ENNReal.ofReal |c - q r| = ENNReal.ofReal (IntervalFlowRoundingGap.chebRadius G ε y r)) ∧ ((∀ y ∈ IntervalFlowRoundingGap.ConsistentObs G ε, ∀ (r : Fin n), IntervalFlowRoundingGap.chebRadius G ε y r ≤ IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ 0 ∈ IntervalFlowRoundingGap.ConsistentObs G ε ∧ ∀ (r : Fin n), IntervalFlowRoundingGap.chebRadius G ε 0 r = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ ∀ (r : Fin n), ⨅ (qHat : (G.Edge → ℝ) → ℝ), IntervalFlowRoundingGap.worstCaseErr G ε r qHat = ENNReal.ofReal (IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ (∃ (p : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1) fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) (IntervalFlowRoundingGap.undirArcDst (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1) fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) r.castSucc r.succ), IntervalFlowRoundingGap.DirWalk.weight (fun (a : G.Edge × Bool) => ε a.1) p = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ ∀ (p : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1) fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) (IntervalFlowRoundingGap.undirArcDst (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1) fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) r.castSucc r.succ), IntervalFlowRoundingGap.DirWalk.weight (fun (a : G.Edge × Bool) => ε a.1) p = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ → IntervalFlowRoundingGap.worstCaseErr G ε r (IntervalFlowRoundingGap.linEst (IntervalFlowRoundingGap.undirWalkFlow p)) = ENNReal.ofReal (IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 ≤ ε e) → ∀ (T' : Finset G.NonFYEdge), IntervalFlowRoundingGap.IsContractedMST G ε ⋯ T' → (0 ≤ IntervalFlowRoundingGap.deltaAvg G ε ⋯ ∧ IntervalFlowRoundingGap.deltaAvg G ε ⋯ ≤ IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ IntervalFlowRoundingGap.IsFYSpanningTree G (IntervalFlowRoundingGap.liftContractedTree G T') ∧ ∑ e ∈ T', ε ↑e ≤ ∑ r : Fin n, IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) - IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ ∑ r : Fin n, IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) - IntervalFlowRoundingGap.deltaMax G ε ⋯ ≤ (↑n - 1) / ↑n * ∑ r : Fin n, IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ)) ∧ ((∀ (α : Fin n → G.Edge → ℝ), IntervalFlowRoundingGap.IsFeasibleFrac G α → IntervalFlowRoundingGap.optInt G ε ⋯ ≤ IntervalFlowRoundingGap.optTree G ε ⋯ ∧ IntervalFlowRoundingGap.optTree G ε ⋯ ≤ IntervalFlowRoundingGap.treeCost G ε ⋯ (IntervalFlowRoundingGap.liftContractedTree G T') ∧ IntervalFlowRoundingGap.treeCost G ε ⋯ (IntervalFlowRoundingGap.liftContractedTree G T') ≤ ε G.eFY + ∑ e ∈ T', ε ↑e ∧ ε G.eFY + ∑ e ∈ T', ε ↑e ≤ ∑ r : Fin n, IntervalFlowRoundingGap.weightedL1 ε (α r) - IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ ∑ r : Fin n, IntervalFlowRoundingGap.weightedL1 ε (α r) - IntervalFlowRoundingGap.deltaMax G ε ⋯ ≤ ↑n * IntervalFlowRoundingGap.maxRowErr ⋯ ε α - IntervalFlowRoundingGap.deltaMax G ε ⋯) ∧ IntervalFlowRoundingGap.optInt G ε ⋯ ≤ IntervalFlowRoundingGap.optTree G ε ⋯ ∧ IntervalFlowRoundingGap.optTree G ε ⋯ ≤ ε G.eFY + ∑ e ∈ T', ε ↑e ∧ ε G.eFY + ∑ e ∈ T', ε ↑e ≤ ↑n * IntervalFlowRoundingGap.optFrac G ε ⋯ - IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ ↑n * IntervalFlowRoundingGap.optFrac G ε ⋯ - IntervalFlowRoundingGap.deltaMax G ε ⋯ ≤ ↑n * IntervalFlowRoundingGap.optFrac G ε ⋯ - IntervalFlowRoundingGap.deltaAvg G ε ⋯) ∧ ((∀ (e : G.Edge), 0 < ε e) → 0 < IntervalFlowRoundingGap.deltaAvg G ε ⋯ ∧ IntervalFlowRoundingGap.deltaAvg G ε ⋯ ≤ IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ IntervalFlowRoundingGap.optInt G ε ⋯ ≤ IntervalFlowRoundingGap.optTree G ε ⋯ ∧ IntervalFlowRoundingGap.optTree G ε ⋯ < ↑n * IntervalFlowRoundingGap.optFrac G ε ⋯) ∧ IntervalFlowRoundingGap.unicyclicFiveEdgeGraph.IsConnected ∧ IntervalFlowRoundingGap.optInt IntervalFlowRoundingGap.unicyclicFiveEdgeGraph IntervalFlowRoundingGap.unicyclicFiveEdgeEps ⋯ = 6 ∧ IntervalFlowRoundingGap.optTree IntervalFlowRoundingGap.unicyclicFiveEdgeGraph IntervalFlowRoundingGap.unicyclicFiveEdgeEps ⋯ = 7",
+      "statement_sha256": "223636d941f96853cec4f1f8d7ba06e34fb9a6e8fe5d022f0097d5059aeb07e7",
+      "statement_typed": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 ≤ ε e) → ∀ (T' : Finset G.NonFYEdge), IntervalFlowRoundingGap.IsContractedMST G ε ⋯ T' → (0 ≤ IntervalFlowRoundingGap.deltaAvg G ε ⋯ ∧ IntervalFlowRoundingGap.deltaAvg G ε ⋯ ≤ IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ IntervalFlowRoundingGap.IsFYSpanningTree G (IntervalFlowRoundingGap.liftContractedTree G T') ∧ ∑ e ∈ T', ε (↑e : G.Edge) ≤ ∑ r : Fin n, IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) - IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ ∑ r : Fin n, IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) - IntervalFlowRoundingGap.deltaMax G ε ⋯ ≤ ((↑n : ℝ) - 1) / (↑n : ℝ) * ∑ r : Fin n, IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ)) ∧ ((∀ (α : Fin n → G.Edge → ℝ), IntervalFlowRoundingGap.IsFeasibleFrac G α → IntervalFlowRoundingGap.optInt G ε ⋯ ≤ IntervalFlowRoundingGap.optTree G ε ⋯ ∧ IntervalFlowRoundingGap.optTree G ε ⋯ ≤ IntervalFlowRoundingGap.treeCost G ε ⋯ (IntervalFlowRoundingGap.liftContractedTree G T') ∧ IntervalFlowRoundingGap.treeCost G ε ⋯ (IntervalFlowRoundingGap.liftContractedTree G T') ≤ ε G.eFY + ∑ e ∈ T', ε (↑e : G.Edge) ∧ ε G.eFY + ∑ e ∈ T', ε (↑e : G.Edge) ≤ ∑ r : Fin n, IntervalFlowRoundingGap.weightedL1 ε (α r) - IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ ∑ r : Fin n, IntervalFlowRoundingGap.weightedL1 ε (α r) - IntervalFlowRoundingGap.deltaMax G ε ⋯ ≤ (↑n : ℝ) * IntervalFlowRoundingGap.maxRowErr ⋯ ε α - IntervalFlowRoundingGap.deltaMax G ε ⋯) ∧ IntervalFlowRoundingGap.optInt G ε ⋯ ≤ IntervalFlowRoundingGap.optTree G ε ⋯ ∧ IntervalFlowRoundingGap.optTree G ε ⋯ ≤ ε G.eFY + ∑ e ∈ T', ε (↑e : G.Edge) ∧ ε G.eFY + ∑ e ∈ T', ε (↑e : G.Edge) ≤ (↑n : ℝ) * IntervalFlowRoundingGap.optFrac G ε ⋯ - IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ (↑n : ℝ) * IntervalFlowRoundingGap.optFrac G ε ⋯ - IntervalFlowRoundingGap.deltaMax G ε ⋯ ≤ (↑n : ℝ) * IntervalFlowRoundingGap.optFrac G ε ⋯ - IntervalFlowRoundingGap.deltaAvg G ε ⋯) ∧ ((∀ (e : G.Edge), 0 < ε e) → 0 < IntervalFlowRoundingGap.deltaAvg G ε ⋯ ∧ IntervalFlowRoundingGap.deltaAvg G ε ⋯ ≤ IntervalFlowRoundingGap.deltaMax G ε ⋯ ∧ IntervalFlowRoundingGap.optInt G ε ⋯ ≤ IntervalFlowRoundingGap.optTree G ε ⋯ ∧ IntervalFlowRoundingGap.optTree G ε ⋯ < (↑n : ℝ) * IntervalFlowRoundingGap.optFrac G ε ⋯) ∧ IntervalFlowRoundingGap.unicyclicFiveEdgeGraph.IsConnected ∧ IntervalFlowRoundingGap.optInt IntervalFlowRoundingGap.unicyclicFiveEdgeGraph IntervalFlowRoundingGap.unicyclicFiveEdgeEps ⋯ = 6 ∧ IntervalFlowRoundingGap.optTree IntervalFlowRoundingGap.unicyclicFiveEdgeGraph IntervalFlowRoundingGap.unicyclicFiveEdgeEps ⋯ = 7"
+    },
+    {
+      "name": "IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 ≤ ε e) → ((¬G.IsConnectedWithoutFY → G.ReachableWithoutFY 0 0 ∧ ¬G.ReachableWithoutFY 0 (Fin.last n) ∧ (∀ (r : Fin n) (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → (G.ReachableWithoutFY 0 r.castSucc ∧ ¬G.ReachableWithoutFY 0 r.succ → α G.eFY = 1) ∧ (¬G.ReachableWithoutFY 0 r.castSucc ∧ G.ReachableWithoutFY 0 r.succ → α G.eFY = -1) ∧ ((G.ReachableWithoutFY 0 r.castSucc ↔ G.ReachableWithoutFY 0 r.succ) → α G.eFY = 0)) ∧ (∃ (r : Fin n), ∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → α G.eFY = 1) ∧ ε G.eFY ≤ IntervalFlowRoundingGap.optFree G ε ⋯ ∧ ((∀ (e : G.Edge), 0 < ε e) → ε G.eFY < IntervalFlowRoundingGap.optFree G ε ⋯) ∧ IntervalFlowRoundingGap.optFree G ε ⋯ ≤ IntervalFlowRoundingGap.optFrac G ε ⋯) ∧ ((∀ (e : G.Edge), (↑e).2 = Fin.last n → e = G.eFY) → (∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G ⟨n - 1, ⋯⟩ α → α G.eFY = 1) ∧ (∀ (r : Fin n), ↑r + 1 < n → ∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → α G.eFY = 0) ∧ ε G.eFY + IntervalFlowRoundingGap.undirDistWithoutFY G ε 0 ⟨n - 1, ⋯⟩ ≤ IntervalFlowRoundingGap.optFree G ε ⋯ ∧ IntervalFlowRoundingGap.optFree G ε ⋯ ≤ IntervalFlowRoundingGap.optFrac G ε ⋯)) ∧ IntervalFlowRoundingGap.baseQuarterlyGraph.IsConnected ∧ (∀ (e : IntervalFlowRoundingGap.baseQuarterlyGraph.Edge), (↑e).2 = Fin.last 4 → e = IntervalFlowRoundingGap.baseQuarterlyGraph.eFY) ∧ IntervalFlowRoundingGap.greedyPrefixErr IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⟨3, ⋯⟩ = some 1000000 ∧ IntervalFlowRoundingGap.optFree IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optFrac IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optInt IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optTree IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.reliefQuarterlyGraph.IsConnected ∧ IntervalFlowRoundingGap.reliefQuarterlyGraph.IsConnectedWithoutFY ∧ IntervalFlowRoundingGap.optFree IntervalFlowRoundingGap.reliefQuarterlyGraph IntervalFlowRoundingGap.reliefQuarterlyEps ⋯ = 1000 ∧ IntervalFlowRoundingGap.optInt IntervalFlowRoundingGap.reliefQuarterlyGraph IntervalFlowRoundingGap.reliefQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optTree IntervalFlowRoundingGap.reliefQuarterlyGraph IntervalFlowRoundingGap.reliefQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optFrac IntervalFlowRoundingGap.reliefQuarterlyGraph IntervalFlowRoundingGap.reliefQuarterlyEps ⋯ = 50450800 / 401",
+      "statement_sha256": "48c0bf07a516282db26c2c7e033613e6beb1cf84a296ce2104d76e553e334666",
+      "statement_typed": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 ≤ ε e) → ((¬G.IsConnectedWithoutFY → G.ReachableWithoutFY 0 0 ∧ ¬G.ReachableWithoutFY 0 (Fin.last n) ∧ (∀ (r : Fin n) (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → (G.ReachableWithoutFY 0 r.castSucc ∧ ¬G.ReachableWithoutFY 0 r.succ → α G.eFY = 1) ∧ (¬G.ReachableWithoutFY 0 r.castSucc ∧ G.ReachableWithoutFY 0 r.succ → α G.eFY = -1) ∧ ((G.ReachableWithoutFY 0 r.castSucc ↔ G.ReachableWithoutFY 0 r.succ) → α G.eFY = 0)) ∧ (∃ (r : Fin n), ∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → α G.eFY = 1) ∧ ε G.eFY ≤ IntervalFlowRoundingGap.optFree G ε ⋯ ∧ ((∀ (e : G.Edge), 0 < ε e) → ε G.eFY < IntervalFlowRoundingGap.optFree G ε ⋯) ∧ IntervalFlowRoundingGap.optFree G ε ⋯ ≤ IntervalFlowRoundingGap.optFrac G ε ⋯) ∧ ((∀ (e : G.Edge), (↑e : Fin (n + 1) × Fin (n + 1)).2 = Fin.last n → e = G.eFY) → (∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G ⟨n - 1, ⋯⟩ α → α G.eFY = 1) ∧ (∀ (r : Fin n), (↑r : ℕ) + 1 < n → ∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → α G.eFY = 0) ∧ ε G.eFY + IntervalFlowRoundingGap.undirDistWithoutFY G ε 0 ⟨n - 1, ⋯⟩ ≤ IntervalFlowRoundingGap.optFree G ε ⋯ ∧ IntervalFlowRoundingGap.optFree G ε ⋯ ≤ IntervalFlowRoundingGap.optFrac G ε ⋯)) ∧ IntervalFlowRoundingGap.baseQuarterlyGraph.IsConnected ∧ (∀ (e : IntervalFlowRoundingGap.baseQuarterlyGraph.Edge), (↑e : Fin (4 + 1) × Fin (4 + 1)).2 = Fin.last 4 → e = IntervalFlowRoundingGap.baseQuarterlyGraph.eFY) ∧ IntervalFlowRoundingGap.greedyPrefixErr IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⟨3, ⋯⟩ = some 1000000 ∧ IntervalFlowRoundingGap.optFree IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optFrac IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optInt IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optTree IntervalFlowRoundingGap.baseQuarterlyGraph IntervalFlowRoundingGap.baseQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.reliefQuarterlyGraph.IsConnected ∧ IntervalFlowRoundingGap.reliefQuarterlyGraph.IsConnectedWithoutFY ∧ IntervalFlowRoundingGap.optFree IntervalFlowRoundingGap.reliefQuarterlyGraph IntervalFlowRoundingGap.reliefQuarterlyEps ⋯ = 1000 ∧ IntervalFlowRoundingGap.optInt IntervalFlowRoundingGap.reliefQuarterlyGraph IntervalFlowRoundingGap.reliefQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optTree IntervalFlowRoundingGap.reliefQuarterlyGraph IntervalFlowRoundingGap.reliefQuarterlyEps ⋯ = 501000 ∧ IntervalFlowRoundingGap.optFrac IntervalFlowRoundingGap.reliefQuarterlyGraph IntervalFlowRoundingGap.reliefQuarterlyEps ⋯ = 50450800 / 401"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (M : ℝ), 0 < M → ((IntervalFlowRoundingGap.cycleSpanGraph n hn).IsConnected ∧ IntervalFlowRoundingGap.optInt (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = M + (↑n - 1) ∧ IntervalFlowRoundingGap.optTree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = M + (↑n - 1)) ∧ (IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = (M + 2 * (↑n - 1)) / ↑n ∧ IntervalFlowRoundingGap.IsFeasibleFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleEqualSplit n hn) ∧ IntervalFlowRoundingGap.maxRowErr ⋯ (IntervalFlowRoundingGap.cycleWeights n hn M) (IntervalFlowRoundingGap.cycleEqualSplit n hn) = (M + 2 * (↑n - 1)) / ↑n ∧ (∀ (α : Fin n → (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ), IntervalFlowRoundingGap.IsFeasibleFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) α → IntervalFlowRoundingGap.maxRowErr ⋯ (IntervalFlowRoundingGap.cycleWeights n hn M) α = (M + 2 * (↑n - 1)) / ↑n → α = IntervalFlowRoundingGap.cycleEqualSplit n hn) ∧ ∀ (qHat : ((IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ) → Fin n → ℝ), (∀ y ∈ IntervalFlowRoundingGap.ConsistentObs (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M), ∑ r : Fin n, qHat y r = y (IntervalFlowRoundingGap.cycleSpanGraph n hn).eFY) → ENNReal.ofReal ((M + 2 * (↑n - 1)) / ↑n) ≤ Finset.univ.sup' ⋯ fun (r : Fin n) => IntervalFlowRoundingGap.worstCaseErr (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) r fun (y : (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ) => qHat y r) ∧ sSup {R : ℝ | ∃ (G : IntervalFlowRoundingGap.SpanGraph n) (_ : G.IsConnected) (ε : G.Edge → ℝ) (_ : ∀ (e : G.Edge), 0 < ε e), R = IntervalFlowRoundingGap.optInt G ε ⋯ / IntervalFlowRoundingGap.optFrac G ε ⋯} = ↑n ∧ sSup {R : ℝ | ∃ (G : IntervalFlowRoundingGap.SpanGraph n) (_ : G.IsConnected) (ε : G.Edge → ℝ) (_ : ∀ (e : G.Edge), 0 < ε e), R = IntervalFlowRoundingGap.optTree G ε ⋯ / IntervalFlowRoundingGap.optFrac G ε ⋯} = ↑n ∧ IntervalFlowRoundingGap.optInt (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleZeroAtomicWeights n hn M) ⋯ / IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleZeroAtomicWeights n hn M) ⋯ = ↑n ∧ IntervalFlowRoundingGap.optTree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleZeroAtomicWeights n hn M) ⋯ / IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleZeroAtomicWeights n hn M) ⋯ = ↑n",
+      "statement_sha256": "ac1cb6dc5af80f5b643e4cc35a29b1c01a1ca5f2f7cf07b0676d0d2d0752576f",
+      "statement_typed": "∀ (n : ℕ) (hn : 2 ≤ n) (M : ℝ), 0 < M → ((IntervalFlowRoundingGap.cycleSpanGraph n hn).IsConnected ∧ IntervalFlowRoundingGap.optInt (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = M + ((↑n : ℝ) - 1) ∧ IntervalFlowRoundingGap.optTree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = M + ((↑n : ℝ) - 1)) ∧ (IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = (M + 2 * ((↑n : ℝ) - 1)) / (↑n : ℝ) ∧ IntervalFlowRoundingGap.IsFeasibleFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleEqualSplit n hn) ∧ IntervalFlowRoundingGap.maxRowErr ⋯ (IntervalFlowRoundingGap.cycleWeights n hn M) (IntervalFlowRoundingGap.cycleEqualSplit n hn) = (M + 2 * ((↑n : ℝ) - 1)) / (↑n : ℝ) ∧ (∀ (α : Fin n → (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ), IntervalFlowRoundingGap.IsFeasibleFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) α → IntervalFlowRoundingGap.maxRowErr ⋯ (IntervalFlowRoundingGap.cycleWeights n hn M) α = (M + 2 * ((↑n : ℝ) - 1)) / (↑n : ℝ) → α = IntervalFlowRoundingGap.cycleEqualSplit n hn) ∧ ∀ (qHat : ((IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ) → Fin n → ℝ), (∀ y ∈ IntervalFlowRoundingGap.ConsistentObs (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M), ∑ r : Fin n, qHat y r = y (IntervalFlowRoundingGap.cycleSpanGraph n hn).eFY) → ENNReal.ofReal ((M + 2 * ((↑n : ℝ) - 1)) / (↑n : ℝ)) ≤ Finset.univ.sup' ⋯ fun (r : Fin n) => IntervalFlowRoundingGap.worstCaseErr (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) r fun (y : (IntervalFlowRoundingGap.cycleSpanGraph n hn).Edge → ℝ) => qHat y r) ∧ sSup {R : ℝ | ∃ (G : IntervalFlowRoundingGap.SpanGraph n) (_ : G.IsConnected) (ε : G.Edge → ℝ) (_ : ∀ (e : G.Edge), 0 < ε e), R = IntervalFlowRoundingGap.optInt G ε ⋯ / IntervalFlowRoundingGap.optFrac G ε ⋯} = (↑n : ℝ) ∧ sSup {R : ℝ | ∃ (G : IntervalFlowRoundingGap.SpanGraph n) (_ : G.IsConnected) (ε : G.Edge → ℝ) (_ : ∀ (e : G.Edge), 0 < ε e), R = IntervalFlowRoundingGap.optTree G ε ⋯ / IntervalFlowRoundingGap.optFrac G ε ⋯} = (↑n : ℝ) ∧ IntervalFlowRoundingGap.optInt (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleZeroAtomicWeights n hn M) ⋯ / IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleZeroAtomicWeights n hn M) ⋯ = (↑n : ℝ) ∧ IntervalFlowRoundingGap.optTree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleZeroAtomicWeights n hn M) ⋯ / IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleZeroAtomicWeights n hn M) ⋯ = (↑n : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "IntervalFlowRoundingGap.greedy_clique_partition_cluster_characterization",
+      "statement": "∀ (L : Type) [Fintype L] [inst : DecidableEq L] (adj : L → L → Prop) [inst_1 : DecidableRel adj],\n  (∀ (x : L), ¬adj x x) →\n    (∀ (x y : L), adj x y → adj y x) →\n      ∀ (B K s : ℕ),\n        2 ≤ B →\n          Even B →\n            1 ≤ K →\n              1 ≤ s →\n                ((∀ (σ₁ σ₂ : List L), (σ₁.Nodup ∧ ∀ (x : L), x ∈ σ₁) → (σ₂.Nodup ∧ ∀ (x : L), x ∈ σ₂) → IntervalFlowRoundingGap.greedyCliquePartition adj σ₁ = IntervalFlowRoundingGap.greedyCliquePartition adj σ₂) ↔ IntervalFlowRoundingGap.IsClusterGraph adj) ∧\n                  (4 ≤ B →\n                      have U := B ^ K;\n                      have vals := fun (t : Fin 3) (x : Fin s) => if t = 0 then ↑(U / 2) else if t = 1 then ↑U else ↑(3 * U / 2 - 1);\n                      have H := IntervalFlowRoundingGap.tagCompatAdj B K s (fun (x : Fin 3) => Finset.univ) vals;\n                      H 0 1 ∧ H 1 2 ∧ ¬H 0 2 ∧ (∀ [inst : DecidableRel H], IntervalFlowRoundingGap.greedyCliquePartition H [0, 1, 2] = {{0, 1}, {2}} ∧ IntervalFlowRoundingGap.greedyCliquePartition H [2, 1, 0] = {{2, 1}, {0}} ∧ IntervalFlowRoundingGap.greedyCliquePartition H [0, 1, 2] ≠ IntervalFlowRoundingGap.greedyCliquePartition H [2, 1, 0]) ∧ ↑(3 * U / 2 - 1) / ↑(U / 2) = 3 - 2 / ↑U) ∧\n                    (6 ≤ B ^ K →\n                      have U := B ^ K;\n                      have vals := fun (t : Fin 3) (x : Fin s) => if t = 0 then 1 else if t = 1 then 0 else ↑(U / 2) - 1;\n                      have H := IntervalFlowRoundingGap.tagCompatAdj B K s (fun (x : Fin 3) => Finset.univ) vals;\n                      H 0 1 ∧ H 1 2 ∧ ¬H 0 2 ∧ (∀ [inst : DecidableRel H], IntervalFlowRoundingGap.greedyCliquePartition H [0, 1, 2] = {{0, 1}, {2}} ∧ IntervalFlowRoundingGap.greedyCliquePartition H [2, 1, 0] = {{2, 1}, {0}} ∧ IntervalFlowRoundingGap.greedyCliquePartition H [0, 1, 2] ≠ IntervalFlowRoundingGap.greedyCliquePartition H [2, 1, 0]) ∧ ↑(↑(U / 2) - 1) / 1 = ↑U / 2 - 1)",
+      "statement_sha256": "eebc0ade525eaef21f9859eaaf64a4b871e7bf7b18770c0e9ac9a696c6343520",
+      "statement_typed": "∀ (L : Type) [Fintype L] [inst : DecidableEq L] (adj : L → L → Prop) [inst_1 : DecidableRel adj],\n  (∀ (x : L), ¬adj x x) →\n    (∀ (x y : L), adj x y → adj y x) →\n      ∀ (B K s : ℕ),\n        2 ≤ B →\n          Even B →\n            1 ≤ K →\n              1 ≤ s →\n                ((∀ (σ₁ σ₂ : List L), (σ₁.Nodup ∧ ∀ (x : L), x ∈ σ₁) → (σ₂.Nodup ∧ ∀ (x : L), x ∈ σ₂) → IntervalFlowRoundingGap.greedyCliquePartition adj σ₁ = IntervalFlowRoundingGap.greedyCliquePartition adj σ₂) ↔ IntervalFlowRoundingGap.IsClusterGraph adj) ∧\n                  (4 ≤ B →\n                      have U := B ^ K;\n                      have vals := fun (t : Fin 3) (x : Fin s) => if t = 0 then (↑(U / 2) : ℤ) else if t = 1 then (↑U : ℤ) else (↑(3 * U / 2 - 1) : ℤ);\n                      have H := IntervalFlowRoundingGap.tagCompatAdj B K s (fun (x : Fin 3) => Finset.univ) vals;\n                      H 0 1 ∧ H 1 2 ∧ ¬H 0 2 ∧ (∀ [inst : DecidableRel H], IntervalFlowRoundingGap.greedyCliquePartition H [0, 1, 2] = {{0, 1}, {2}} ∧ IntervalFlowRoundingGap.greedyCliquePartition H [2, 1, 0] = {{2, 1}, {0}} ∧ IntervalFlowRoundingGap.greedyCliquePartition H [0, 1, 2] ≠ IntervalFlowRoundingGap.greedyCliquePartition H [2, 1, 0]) ∧ (↑(3 * U / 2 - 1) : ℝ) / (↑(U / 2) : ℝ) = 3 - 2 / (↑U : ℝ)) ∧\n                    (6 ≤ B ^ K →\n                      have U := B ^ K;\n                      have vals := fun (t : Fin 3) (x : Fin s) => if t = 0 then 1 else if t = 1 then 0 else (↑(U / 2) : ℤ) - 1;\n                      have H := IntervalFlowRoundingGap.tagCompatAdj B K s (fun (x : Fin 3) => Finset.univ) vals;\n                      H 0 1 ∧ H 1 2 ∧ ¬H 0 2 ∧ (∀ [inst : DecidableRel H], IntervalFlowRoundingGap.greedyCliquePartition H [0, 1, 2] = {{0, 1}, {2}} ∧ IntervalFlowRoundingGap.greedyCliquePartition H [2, 1, 0] = {{2, 1}, {0}} ∧ IntervalFlowRoundingGap.greedyCliquePartition H [0, 1, 2] ≠ IntervalFlowRoundingGap.greedyCliquePartition H [2, 1, 0]) ∧ (↑((↑(U / 2) : ℤ) - 1) : ℝ) / 1 = (↑U : ℝ) / 2 - 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness",
+      "statement": "∀ (n : ℕ) (εMin εMax : ℝ),\n  0 < εMin →\n    εMin ≤ εMax →\n      (∀ (hn3 : 3 ≤ n),\n          have rLast := ⟨n - 1, ⋯⟩;\n          have vLast := ⟨n - 1, ⋯⟩;\n          have ε1 := if 2 * εMin ≤ εMax then IntervalFlowRoundingGap.prefixFinalWitnessEps n hn3 εMin εMax else fun (_e : (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3).Edge) => εMin;\n          (∀ (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → IntervalFlowRoundingGap.IsPrefixQuarterGraph G → (vLast, Fin.last n) ∉ G.edges → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), εMin ≤ ε e ∧ ε e ≤ εMax) → ∀ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr G ε rLast = some err → err / IntervalFlowRoundingGap.undirDist G ε vLast (Fin.last n) ≤ max 1 ((εMax / εMin + 1) / 3)) ∧ (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3).IsConnected ∧ IntervalFlowRoundingGap.IsPrefixQuarterGraph (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3) ∧ (vLast, Fin.last n) ∉ (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3).edges ∧ (∀ (e : (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3).Edge), εMin ≤ ε1 e ∧ ε1 e ≤ εMax) ∧ ∃ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3) ε1 rLast = some err ∧ err / IntervalFlowRoundingGap.undirDist (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3) ε1 vLast (Fin.last n) = max 1 ((εMax / εMin + 1) / 3)) ∧\n        (∀ (hn4 : 4 ≤ n),\n            have r2 := ⟨2, ⋯⟩;\n            have ε2 := if 2 * εMin ≤ εMax then IntervalFlowRoundingGap.prefixMidWitnessEps n hn4 εMin εMax else fun (_e : (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4).Edge) => εMin;\n            (∀ (r : Fin n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → IntervalFlowRoundingGap.IsPrefixQuarterGraph G → (r.castSucc, r.succ) ∉ G.edges → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), εMin ≤ ε e ∧ ε e ≤ εMax) → ∀ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr G ε r = some err → err / IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ ≤ max 1 (εMax / εMin / 2)) ∧ (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4).IsConnected ∧ IntervalFlowRoundingGap.IsPrefixQuarterGraph (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4) ∧ (r2.castSucc, r2.succ) ∉ (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4).edges ∧ (∀ (e : (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4).Edge), εMin ≤ ε2 e ∧ ε2 e ≤ εMax) ∧ ∃ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4) ε2 r2 = some err ∧ err / IntervalFlowRoundingGap.undirDist (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4) ε2 r2.castSucc r2.succ = max 1 (εMax / εMin / 2)) ∧\n          (∀ (hn3 : 3 ≤ n),\n              have hn2 := ⋯;\n              (IntervalFlowRoundingGap.suffixStarGraph n hn2).IsConnected ∧ ∀ (r : Fin n), ↑r + 1 < n → (r.castSucc, r.succ) ∉ (IntervalFlowRoundingGap.suffixStarGraph n hn2).edges ∧ (∃ (α : (IntervalFlowRoundingGap.suffixStarGraph n hn2).Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased (IntervalFlowRoundingGap.suffixStarGraph n hn2) r α ∧ ∀ (e : (IntervalFlowRoundingGap.suffixStarGraph n hn2).Edge), α e = (if ↑e = (r.castSucc, Fin.last n) then 1 else 0) - if ↑e = (r.succ, Fin.last n) then 1 else 0) ∧ IntervalFlowRoundingGap.greedyPrefixEdges (IntervalFlowRoundingGap.suffixStarGraph n hn2) r = none) ∧\n            ∀ (hn4 : 4 ≤ n),\n              have rLast := ⟨n - 1, ⋯⟩;\n              have vLast := ⟨n - 1, ⋯⟩;\n              have ε3 := IntervalFlowRoundingGap.generalPrefixWitnessEps n hn4 εMin εMax;\n              (∀ (r : Fin n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → (r.castSucc, r.succ) ∉ G.edges → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), εMin ≤ ε e ∧ ε e ≤ εMax) → ∀ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr G ε r = some err → err / IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ ≤ ↑n / 2 * (εMax / εMin)) ∧ (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4).IsConnected ∧ (vLast, Fin.last n) ∉ (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4).edges ∧ (∀ (e : (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4).Edge), εMin ≤ ε3 e ∧ ε3 e ≤ εMax) ∧ ∃ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4) ε3 rLast = some err ∧ err / IntervalFlowRoundingGap.undirDist (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4) ε3 vLast (Fin.last n) = ↑n / 2 * (εMax / εMin)",
+      "statement_sha256": "c0702c75efffd87da52719c09072011ecc0270bdfeaee2062f942760ab0c990e",
+      "statement_typed": "∀ (n : ℕ) (εMin εMax : ℝ),\n  0 < εMin →\n    εMin ≤ εMax →\n      (∀ (hn3 : 3 ≤ n),\n          have rLast := ⟨n - 1, ⋯⟩;\n          have vLast := ⟨n - 1, ⋯⟩;\n          have ε1 := if 2 * εMin ≤ εMax then IntervalFlowRoundingGap.prefixFinalWitnessEps n hn3 εMin εMax else fun (_e : (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3).Edge) => εMin;\n          (∀ (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → IntervalFlowRoundingGap.IsPrefixQuarterGraph G → (vLast, Fin.last n) ∉ G.edges → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), εMin ≤ ε e ∧ ε e ≤ εMax) → ∀ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr G ε rLast = some err → err / IntervalFlowRoundingGap.undirDist G ε vLast (Fin.last n) ≤ max 1 ((εMax / εMin + 1) / 3)) ∧ (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3).IsConnected ∧ IntervalFlowRoundingGap.IsPrefixQuarterGraph (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3) ∧ (vLast, Fin.last n) ∉ (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3).edges ∧ (∀ (e : (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3).Edge), εMin ≤ ε1 e ∧ ε1 e ≤ εMax) ∧ ∃ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3) ε1 rLast = some err ∧ err / IntervalFlowRoundingGap.undirDist (IntervalFlowRoundingGap.prefixFinalWitnessGraph n hn3) ε1 vLast (Fin.last n) = max 1 ((εMax / εMin + 1) / 3)) ∧\n        (∀ (hn4 : 4 ≤ n),\n            have r2 := ⟨2, ⋯⟩;\n            have ε2 := if 2 * εMin ≤ εMax then IntervalFlowRoundingGap.prefixMidWitnessEps n hn4 εMin εMax else fun (_e : (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4).Edge) => εMin;\n            (∀ (r : Fin n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → IntervalFlowRoundingGap.IsPrefixQuarterGraph G → (r.castSucc, r.succ) ∉ G.edges → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), εMin ≤ ε e ∧ ε e ≤ εMax) → ∀ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr G ε r = some err → err / IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ ≤ max 1 (εMax / εMin / 2)) ∧ (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4).IsConnected ∧ IntervalFlowRoundingGap.IsPrefixQuarterGraph (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4) ∧ (r2.castSucc, r2.succ) ∉ (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4).edges ∧ (∀ (e : (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4).Edge), εMin ≤ ε2 e ∧ ε2 e ≤ εMax) ∧ ∃ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4) ε2 r2 = some err ∧ err / IntervalFlowRoundingGap.undirDist (IntervalFlowRoundingGap.prefixMidWitnessGraph n hn4) ε2 r2.castSucc r2.succ = max 1 (εMax / εMin / 2)) ∧\n          (∀ (hn3 : 3 ≤ n),\n              have hn2 := ⋯;\n              (IntervalFlowRoundingGap.suffixStarGraph n hn2).IsConnected ∧ ∀ (r : Fin n), (↑r : ℕ) + 1 < n → (r.castSucc, r.succ) ∉ (IntervalFlowRoundingGap.suffixStarGraph n hn2).edges ∧ (∃ (α : (IntervalFlowRoundingGap.suffixStarGraph n hn2).Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased (IntervalFlowRoundingGap.suffixStarGraph n hn2) r α ∧ ∀ (e : (IntervalFlowRoundingGap.suffixStarGraph n hn2).Edge), α e = (if (↑e : Fin (n + 1) × Fin (n + 1)) = (r.castSucc, Fin.last n) then 1 else 0) - if (↑e : Fin (n + 1) × Fin (n + 1)) = (r.succ, Fin.last n) then 1 else 0) ∧ IntervalFlowRoundingGap.greedyPrefixEdges (IntervalFlowRoundingGap.suffixStarGraph n hn2) r = none) ∧\n            ∀ (hn4 : 4 ≤ n),\n              have rLast := ⟨n - 1, ⋯⟩;\n              have vLast := ⟨n - 1, ⋯⟩;\n              have ε3 := IntervalFlowRoundingGap.generalPrefixWitnessEps n hn4 εMin εMax;\n              (∀ (r : Fin n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → (r.castSucc, r.succ) ∉ G.edges → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), εMin ≤ ε e ∧ ε e ≤ εMax) → ∀ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr G ε r = some err → err / IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ ≤ (↑n : ℝ) / 2 * (εMax / εMin)) ∧ (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4).IsConnected ∧ (vLast, Fin.last n) ∉ (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4).edges ∧ (∀ (e : (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4).Edge), εMin ≤ ε3 e ∧ ε3 e ≤ εMax) ∧ ∃ (err : ℝ), IntervalFlowRoundingGap.greedyPrefixErr (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4) ε3 rLast = some err ∧ err / IntervalFlowRoundingGap.undirDist (IntervalFlowRoundingGap.generalPrefixWitnessGraph n hn4) ε3 vLast (Fin.last n) = (↑n : ℝ) / 2 * (εMax / εMin)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ",
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℚ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency",
+      "statement": "∀ (n : ℕ),\n  2 ≤ n →\n    ∀ (G : IntervalFlowRoundingGap.SpanGraph n),\n      G.IsConnected →\n        ∀ (u : G.Edge → ℕ),\n          (∀ (e : G.Edge), 1 ≤ u e) →\n            ∀ (y : G.Edge → ℤ),\n              (∀ (e : G.Edge), ↑(u e) ∣ y e) →\n                ((∀ (m : ℕ), 1 ≤ m → ∀ (x : ℤ), (x + ↑(m / 2)).ediv ↑m = ⌊↑x / ↑m + 1 / 2⌋) ∧ ((∃ (q : Fin n → ℤ), ∀ (e : G.Edge), IntervalFlowRoundingGap.roundHalfUp (u e) (IntervalFlowRoundingGap.intSpanVal q ↑e) = y e) ↔ ∀ (v : Fin (n + 1)) (c : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) v v), IntervalFlowRoundingGap.bwdYSum y c.arcs - IntervalFlowRoundingGap.fwdYSum y c.arcs ≤ IntervalFlowRoundingGap.fwdBSum u c.arcs + IntervalFlowRoundingGap.bwdASum u c.arcs)) ∧\n                  (∀ (v : Fin (n + 1)) (c : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) v v), (List.map (fun (a : G.Edge ⊕ G.Edge) => ↑(u (Sum.elim id id a)) / 2) c.arcs).sum - ↑(IntervalFlowRoundingGap.fwdBSum u c.arcs + IntervalFlowRoundingGap.bwdASum u c.arcs) = ↑(List.countP (Sum.elim (fun (e : G.Edge) => decide (2 ≤ u e ∧ u e % 2 = 0)) fun (_e : G.Edge) => false) c.arcs) + 1 / 2 * ↑(List.countP (fun (a : G.Edge ⊕ G.Edge) => decide (u (Sum.elim id id a) % 2 = 1)) c.arcs) ∧ (0 < (List.map (fun (a : G.Edge ⊕ G.Edge) => ↑(u (Sum.elim id id a)) / 2) c.arcs).sum - ↑(IntervalFlowRoundingGap.fwdBSum u c.arcs + IntervalFlowRoundingGap.bwdASum u c.arcs) ↔ ∃ a ∈ c.arcs, Sum.elim (fun (e : G.Edge) => 2 ≤ u e ∧ u e % 2 = 0 ∨ u e % 2 = 1) (fun (e : G.Edge) => u e % 2 = 1) a) ∧ (List.map (fun (a : G.Edge ⊕ G.Edge) => if u (Sum.elim id id a) = 1 then 0 else ↑(u (Sum.elim id id a)) / 2) c.arcs).sum - ↑(IntervalFlowRoundingGap.fwdBSum u c.arcs + IntervalFlowRoundingGap.bwdASum u c.arcs) = ↑(List.countP (Sum.elim (fun (e : G.Edge) => decide (2 ≤ u e ∧ u e % 2 = 0)) fun (_e : G.Edge) => false) c.arcs) + 1 / 2 * ↑(List.countP (fun (a : G.Edge ⊕ G.Edge) => decide (3 ≤ u (Sum.elim id id a) ∧ u (Sum.elim id id a) % 2 = 1)) c.arcs)) ∧\n                    ∀ (y5 : (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).Edge → ℤ),\n                      (∀ (e : (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).Edge), ↑(IntervalFlowRoundingGap.quarterlyMixedUnits e) ∣ y5 e) →\n                        have e1 := IntervalFlowRoundingGap.cycleAtomicEdge 4 ⋯ 0;\n                        have e2 := IntervalFlowRoundingGap.cycleAtomicEdge 4 ⋯ 1;\n                        have e3 := IntervalFlowRoundingGap.cycleAtomicEdge 4 ⋯ 2;\n                        have e4 := IntervalFlowRoundingGap.cycleAtomicEdge 4 ⋯ 3;\n                        have eF := (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).eFY;\n                        (∃ (q : Fin 4 → ℤ), ∀ (e : (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).Edge), IntervalFlowRoundingGap.roundHalfUp (IntervalFlowRoundingGap.quarterlyMixedUnits e) (IntervalFlowRoundingGap.intSpanVal q ↑e) = y5 e) ↔ -1000 ≤ y5 eF - (y5 e1 + y5 e2 + y5 e3 + y5 e4) ∧ y5 eF - (y5 e1 + y5 e2 + y5 e3 + y5 e4) ≤ 998",
+      "statement_sha256": "a668d40523ab87b4a6b1bea2498d76e2328f38d96d0b13cbd3d87c57f4664ba3",
+      "statement_typed": "∀ (n : ℕ),\n  2 ≤ n →\n    ∀ (G : IntervalFlowRoundingGap.SpanGraph n),\n      G.IsConnected →\n        ∀ (u : G.Edge → ℕ),\n          (∀ (e : G.Edge), 1 ≤ u e) →\n            ∀ (y : G.Edge → ℤ),\n              (∀ (e : G.Edge), (↑(u e) : ℤ) ∣ y e) →\n                ((∀ (m : ℕ), 1 ≤ m → ∀ (x : ℤ), (x + (↑(m / 2) : ℤ)).ediv (↑m : ℤ) = ⌊(↑x : ℚ) / (↑m : ℚ) + 1 / 2⌋) ∧ ((∃ (q : Fin n → ℤ), ∀ (e : G.Edge), IntervalFlowRoundingGap.roundHalfUp (u e) (IntervalFlowRoundingGap.intSpanVal q (↑e : Fin (n + 1) × Fin (n + 1))) = y e) ↔ ∀ (v : Fin (n + 1)) (c : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) v v), IntervalFlowRoundingGap.bwdYSum y c.arcs - IntervalFlowRoundingGap.fwdYSum y c.arcs ≤ IntervalFlowRoundingGap.fwdBSum u c.arcs + IntervalFlowRoundingGap.bwdASum u c.arcs)) ∧\n                  (∀ (v : Fin (n + 1)) (c : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.bidirSrc G) (IntervalFlowRoundingGap.bidirDst G) v v), (List.map (fun (a : G.Edge ⊕ G.Edge) => (↑(u (Sum.elim id id a)) : ℝ) / 2) c.arcs).sum - (↑(IntervalFlowRoundingGap.fwdBSum u c.arcs + IntervalFlowRoundingGap.bwdASum u c.arcs) : ℝ) = (↑(List.countP (Sum.elim (fun (e : G.Edge) => decide (2 ≤ u e ∧ u e % 2 = 0)) fun (_e : G.Edge) => false) c.arcs) : ℝ) + 1 / 2 * (↑(List.countP (fun (a : G.Edge ⊕ G.Edge) => decide (u (Sum.elim id id a) % 2 = 1)) c.arcs) : ℝ) ∧ (0 < (List.map (fun (a : G.Edge ⊕ G.Edge) => (↑(u (Sum.elim id id a)) : ℝ) / 2) c.arcs).sum - (↑(IntervalFlowRoundingGap.fwdBSum u c.arcs + IntervalFlowRoundingGap.bwdASum u c.arcs) : ℝ) ↔ ∃ a ∈ c.arcs, Sum.elim (fun (e : G.Edge) => 2 ≤ u e ∧ u e % 2 = 0 ∨ u e % 2 = 1) (fun (e : G.Edge) => u e % 2 = 1) a) ∧ (List.map (fun (a : G.Edge ⊕ G.Edge) => if u (Sum.elim id id a) = 1 then 0 else (↑(u (Sum.elim id id a)) : ℝ) / 2) c.arcs).sum - (↑(IntervalFlowRoundingGap.fwdBSum u c.arcs + IntervalFlowRoundingGap.bwdASum u c.arcs) : ℝ) = (↑(List.countP (Sum.elim (fun (e : G.Edge) => decide (2 ≤ u e ∧ u e % 2 = 0)) fun (_e : G.Edge) => false) c.arcs) : ℝ) + 1 / 2 * (↑(List.countP (fun (a : G.Edge ⊕ G.Edge) => decide (3 ≤ u (Sum.elim id id a) ∧ u (Sum.elim id id a) % 2 = 1)) c.arcs) : ℝ)) ∧\n                    ∀ (y5 : (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).Edge → ℤ),\n                      (∀ (e : (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).Edge), (↑(IntervalFlowRoundingGap.quarterlyMixedUnits e) : ℤ) ∣ y5 e) →\n                        have e1 := IntervalFlowRoundingGap.cycleAtomicEdge 4 ⋯ 0;\n                        have e2 := IntervalFlowRoundingGap.cycleAtomicEdge 4 ⋯ 1;\n                        have e3 := IntervalFlowRoundingGap.cycleAtomicEdge 4 ⋯ 2;\n                        have e4 := IntervalFlowRoundingGap.cycleAtomicEdge 4 ⋯ 3;\n                        have eF := (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).eFY;\n                        (∃ (q : Fin 4 → ℤ), ∀ (e : (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯).Edge), IntervalFlowRoundingGap.roundHalfUp (IntervalFlowRoundingGap.quarterlyMixedUnits e) (IntervalFlowRoundingGap.intSpanVal q (↑e : Fin (4 + 1) × Fin (4 + 1))) = y5 e) ↔ -1000 ≤ y5 eF - (y5 e1 + y5 e2 + y5 e3 + y5 e4) ∧ y5 eF - (y5 e1 + y5 e2 + y5 e3 + y5 e4) ≤ 998"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+      "statement": "∀ (B K : ℕ),\n  2 ≤ B →\n    Even B →\n      1 ≤ K →\n        ((∀ (a : ℤ), IntervalFlowRoundingGap.simBK B K a a) ∧ (∀ (a b : ℤ), IntervalFlowRoundingGap.simBK B K a b → IntervalFlowRoundingGap.simBK B K b a) ∧ ((∀ (a b c : ℤ), IntervalFlowRoundingGap.simBK B K a b → IntervalFlowRoundingGap.simBK B K b c → IntervalFlowRoundingGap.simBK B K a c) ↔ B = 2 ∧ K = 1) ∧ (B = 2 ∧ K = 1 → ∀ (a b : ℤ), IntervalFlowRoundingGap.simBK B K a b ↔ (a + 1).ediv 2 = (b + 1).ediv 2)) ∧\n          ((∀ (x : ℤ), IntervalFlowRoundingGap.simBK B K 0 x ↔ -↑(B ^ K / 2) ≤ x ∧ x ≤ ↑(B ^ K / 2) - 1) ∧ (6 ≤ B ^ K → IntervalFlowRoundingGap.simBK B K 1 0 ∧ IntervalFlowRoundingGap.simBK B K 0 (↑(B ^ K / 2) - 1) ∧ ¬IntervalFlowRoundingGap.simBK B K 1 (↑(B ^ K / 2) - 1) ∧ 2 ≤ ↑(↑(B ^ K / 2) - 1) / 1)) ∧\n            (∀ (a b c : ℤ), 0 < a → 0 < b → 0 < c → IntervalFlowRoundingGap.simBK B K a b → IntervalFlowRoundingGap.simBK B K b c → ↑c / ↑a ≤ IntervalFlowRoundingGap.maxPosDrift B K) ∧\n              sSup {r : ℝ | ∃ (a : ℤ) (b : ℤ) (c : ℤ), 0 < a ∧ 0 < b ∧ 0 < c ∧ IntervalFlowRoundingGap.simBK B K a b ∧ IntervalFlowRoundingGap.simBK B K b c ∧ r = ↑c / ↑a} = IntervalFlowRoundingGap.maxPosDrift B K ∧\n                (4 ≤ B →\n                    have U := B ^ K;\n                    have a := ↑(U / 2);\n                    have b := ↑U;\n                    have c := ↑(3 * U / 2 - 1);\n                    0 < a ∧ 0 < b ∧ 0 < c ∧ IntervalFlowRoundingGap.simBK B K a b ∧ IntervalFlowRoundingGap.simBK B K b c ∧ ¬IntervalFlowRoundingGap.simBK B K a c ∧ ↑c / ↑a = 3 - 2 / ↑U) ∧\n                  (B = 2 ∧ 2 ≤ K → IntervalFlowRoundingGap.simBK B K 1 2 ∧ IntervalFlowRoundingGap.simBK B K 2 4 ∧ ¬IntervalFlowRoundingGap.simBK B K 1 4 ∧ 4 / 1 = 4) ∧ (B = 2 ∧ K = 1 → IntervalFlowRoundingGap.simBK B K 1 2 ∧ IntervalFlowRoundingGap.simBK B K 2 2 ∧ 2 / 1 = 2)",
+      "statement_sha256": "2117c97b7a96c66df24dd38c779f5e3d7d5806dce9a5ff88266f767d5b249b51",
+      "statement_typed": "∀ (B K : ℕ),\n  2 ≤ B →\n    Even B →\n      1 ≤ K →\n        ((∀ (a : ℤ), IntervalFlowRoundingGap.simBK B K a a) ∧ (∀ (a b : ℤ), IntervalFlowRoundingGap.simBK B K a b → IntervalFlowRoundingGap.simBK B K b a) ∧ ((∀ (a b c : ℤ), IntervalFlowRoundingGap.simBK B K a b → IntervalFlowRoundingGap.simBK B K b c → IntervalFlowRoundingGap.simBK B K a c) ↔ B = 2 ∧ K = 1) ∧ (B = 2 ∧ K = 1 → ∀ (a b : ℤ), IntervalFlowRoundingGap.simBK B K a b ↔ (a + 1).ediv 2 = (b + 1).ediv 2)) ∧\n          ((∀ (x : ℤ), IntervalFlowRoundingGap.simBK B K 0 x ↔ -(↑(B ^ K / 2) : ℤ) ≤ x ∧ x ≤ (↑(B ^ K / 2) : ℤ) - 1) ∧ (6 ≤ B ^ K → IntervalFlowRoundingGap.simBK B K 1 0 ∧ IntervalFlowRoundingGap.simBK B K 0 ((↑(B ^ K / 2) : ℤ) - 1) ∧ ¬IntervalFlowRoundingGap.simBK B K 1 ((↑(B ^ K / 2) : ℤ) - 1) ∧ 2 ≤ (↑((↑(B ^ K / 2) : ℤ) - 1) : ℝ) / 1)) ∧\n            (∀ (a b c : ℤ), 0 < a → 0 < b → 0 < c → IntervalFlowRoundingGap.simBK B K a b → IntervalFlowRoundingGap.simBK B K b c → (↑c : ℝ) / (↑a : ℝ) ≤ IntervalFlowRoundingGap.maxPosDrift B K) ∧\n              sSup {r : ℝ | ∃ (a : ℤ) (b : ℤ) (c : ℤ), 0 < a ∧ 0 < b ∧ 0 < c ∧ IntervalFlowRoundingGap.simBK B K a b ∧ IntervalFlowRoundingGap.simBK B K b c ∧ r = (↑c : ℝ) / (↑a : ℝ)} = IntervalFlowRoundingGap.maxPosDrift B K ∧\n                (4 ≤ B →\n                    have U := B ^ K;\n                    have a := (↑(U / 2) : ℤ);\n                    have b := (↑U : ℤ);\n                    have c := (↑(3 * U / 2 - 1) : ℤ);\n                    0 < a ∧ 0 < b ∧ 0 < c ∧ IntervalFlowRoundingGap.simBK B K a b ∧ IntervalFlowRoundingGap.simBK B K b c ∧ ¬IntervalFlowRoundingGap.simBK B K a c ∧ (↑c : ℝ) / (↑a : ℝ) = 3 - 2 / (↑U : ℝ)) ∧\n                  (B = 2 ∧ 2 ≤ K → IntervalFlowRoundingGap.simBK B K 1 2 ∧ IntervalFlowRoundingGap.simBK B K 2 4 ∧ ¬IntervalFlowRoundingGap.simBK B K 1 4 ∧ 4 / 1 = 4) ∧ (B = 2 ∧ K = 1 → IntervalFlowRoundingGap.simBK B K 1 2 ∧ IntervalFlowRoundingGap.simBK B K 2 2 ∧ 2 / 1 = 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n),\n  G.IsConnected →\n    ∀ (u : G.Edge → ℕ),\n      (∀ (e : G.Edge), 1 ≤ u e) →\n        ∀ (y : G.Edge → ℤ),\n          (∀ (e : G.Edge), ↑(u e) ∣ y e) →\n            (IntervalFlowRoundingGap.IsTotallyUnimodular (IntervalFlowRoundingGap.nonnegFullConstraintMatrix G) ∧ IntervalFlowRoundingGap.IsTotallyUnimodular (IntervalFlowRoundingGap.nonnegConstraintMatrix G) ∧ (∀ (a : (G.Edge ⊕ G.Edge) ⊕ Fin n) (k : Fin n), IntervalFlowRoundingGap.nonnegConstraintMatrix G a k = IntervalFlowRoundingGap.nonnegFullConstraintMatrix G a k.succ) ∧ ((∃ (q : Fin n → ℤ), (∀ (r : Fin n), 0 ≤ q r) ∧ ∀ (e : G.Edge), IntervalFlowRoundingGap.roundHalfUp (u e) (IntervalFlowRoundingGap.intSpanVal q ↑e) = y e) ↔ ¬IntervalFlowRoundingGap.HasNegIntDirCycle (IntervalFlowRoundingGap.nonnegRHUSrc G) (IntervalFlowRoundingGap.nonnegRHUDst G) (IntervalFlowRoundingGap.nonnegRHUWeight u y))) ∧\n              ((∀ (h0 : (0, ⟨n - 1, ⋯⟩) ∈ G.edges), (∃ (q : Fin n → ℤ), (∀ (r : Fin n), 0 ≤ q r) ∧ ∀ (e : G.Edge), IntervalFlowRoundingGap.roundHalfUp (u e) (IntervalFlowRoundingGap.intSpanVal q ↑e) = y e) → -(↑((u G.eFY - 1) / 2) + ↑(u ⟨(0, ⟨n - 1, ⋯⟩), h0⟩ / 2)) ≤ y G.eFY - y ⟨(0, ⟨n - 1, ⋯⟩), h0⟩) ∧\n                  IntervalFlowRoundingGap.signGateFiveEdgeGraph.IsConnected ∧\n                    (have qFR := ![3400000, 3400000, 3400000, 200000];\n                      (∀ (r : Fin 4), 0 ≤ qFR r) ∧ ∀ (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge), IntervalFlowRoundingGap.roundHalfUp (IntervalFlowRoundingGap.signGateFalseRefusalUnits e) (IntervalFlowRoundingGap.intSpanVal qFR ↑e) = IntervalFlowRoundingGap.signGateFalseRefusalObs e) ∧\n                      IntervalFlowRoundingGap.signGateFalseRefusalObs IntervalFlowRoundingGap.signGateFiveEdgeGraph.eFY - IntervalFlowRoundingGap.signGateFalseRefusalObs ⟨(0, 3), ⋯⟩ = -200000) ∧\n                (IntervalFlowRoundingGap.signGateCycleInconsistentObs IntervalFlowRoundingGap.signGateFiveEdgeGraph.eFY - IntervalFlowRoundingGap.signGateCycleInconsistentObs ⟨(0, 3), ⋯⟩ = 5000 ∧ IntervalFlowRoundingGap.DirWalk.intWeight (IntervalFlowRoundingGap.nonnegRHUWeight (fun (_e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge) => 1) IntervalFlowRoundingGap.signGateCycleInconsistentObs) (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inl ⟨(0, 1), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inl ⟨(1, 2), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inl ⟨(2, 3), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inr ⟨(0, 3), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.nil 0))))) = -7000 ∧ ¬∃ (q : Fin 4 → ℤ), ∀ (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge), IntervalFlowRoundingGap.roundHalfUp 1 (IntervalFlowRoundingGap.intSpanVal q ↑e) = IntervalFlowRoundingGap.signGateCycleInconsistentObs e) ∧\n                  IntervalFlowRoundingGap.signGateMonoGraph.IsConnected ∧\n                    IntervalFlowRoundingGap.signGateMonoObs IntervalFlowRoundingGap.signGateMonoGraph.eFY - IntervalFlowRoundingGap.signGateMonoObs ⟨(0, 3), ⋯⟩ = 1000000 ∧\n                      (have qMono := ![0, 1500000, -500000, 1000000];\n                        ∀ (e : IntervalFlowRoundingGap.signGateMonoGraph.Edge), IntervalFlowRoundingGap.roundHalfUp 1 (IntervalFlowRoundingGap.intSpanVal qMono ↑e) = IntervalFlowRoundingGap.signGateMonoObs e) ∧\n                        IntervalFlowRoundingGap.DirWalk.intWeight (IntervalFlowRoundingGap.nonnegRHUWeight (fun (_e : IntervalFlowRoundingGap.signGateMonoGraph.Edge) => 1) IntervalFlowRoundingGap.signGateMonoObs) (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inl ⟨(0, 3), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inr ⟨2, ⋯⟩) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inr ⟨(0, 2), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.nil 0)))) = -500000 ∧ ¬∃ (q : Fin 4 → ℤ), (∀ (r : Fin 4), 0 ≤ q r) ∧ ∀ (e : IntervalFlowRoundingGap.signGateMonoGraph.Edge), IntervalFlowRoundingGap.roundHalfUp 1 (IntervalFlowRoundingGap.intSpanVal q ↑e) = IntervalFlowRoundingGap.signGateMonoObs e",
+      "statement_sha256": "412ea41188064d4182f685168c4579aeb9a886708a92cce1bd856e277dfa0a6c",
+      "statement_typed": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n),\n  G.IsConnected →\n    ∀ (u : G.Edge → ℕ),\n      (∀ (e : G.Edge), 1 ≤ u e) →\n        ∀ (y : G.Edge → ℤ),\n          (∀ (e : G.Edge), (↑(u e) : ℤ) ∣ y e) →\n            (IntervalFlowRoundingGap.IsTotallyUnimodular (IntervalFlowRoundingGap.nonnegFullConstraintMatrix G) ∧ IntervalFlowRoundingGap.IsTotallyUnimodular (IntervalFlowRoundingGap.nonnegConstraintMatrix G) ∧ (∀ (a : (G.Edge ⊕ G.Edge) ⊕ Fin n) (k : Fin n), IntervalFlowRoundingGap.nonnegConstraintMatrix G a k = IntervalFlowRoundingGap.nonnegFullConstraintMatrix G a k.succ) ∧ ((∃ (q : Fin n → ℤ), (∀ (r : Fin n), 0 ≤ q r) ∧ ∀ (e : G.Edge), IntervalFlowRoundingGap.roundHalfUp (u e) (IntervalFlowRoundingGap.intSpanVal q (↑e : Fin (n + 1) × Fin (n + 1))) = y e) ↔ ¬IntervalFlowRoundingGap.HasNegIntDirCycle (IntervalFlowRoundingGap.nonnegRHUSrc G) (IntervalFlowRoundingGap.nonnegRHUDst G) (IntervalFlowRoundingGap.nonnegRHUWeight u y))) ∧\n              ((∀ (h0 : (0, ⟨n - 1, ⋯⟩) ∈ G.edges), (∃ (q : Fin n → ℤ), (∀ (r : Fin n), 0 ≤ q r) ∧ ∀ (e : G.Edge), IntervalFlowRoundingGap.roundHalfUp (u e) (IntervalFlowRoundingGap.intSpanVal q (↑e : Fin (n + 1) × Fin (n + 1))) = y e) → -((↑((u G.eFY - 1) / 2) : ℤ) + (↑(u ⟨(0, ⟨n - 1, ⋯⟩), h0⟩ / 2) : ℤ)) ≤ y G.eFY - y ⟨(0, ⟨n - 1, ⋯⟩), h0⟩) ∧\n                  IntervalFlowRoundingGap.signGateFiveEdgeGraph.IsConnected ∧\n                    (have qFR := ![3400000, 3400000, 3400000, 200000];\n                      (∀ (r : Fin 4), 0 ≤ qFR r) ∧ ∀ (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge), IntervalFlowRoundingGap.roundHalfUp (IntervalFlowRoundingGap.signGateFalseRefusalUnits e) (IntervalFlowRoundingGap.intSpanVal qFR (↑e : Fin (4 + 1) × Fin (4 + 1))) = IntervalFlowRoundingGap.signGateFalseRefusalObs e) ∧\n                      IntervalFlowRoundingGap.signGateFalseRefusalObs IntervalFlowRoundingGap.signGateFiveEdgeGraph.eFY - IntervalFlowRoundingGap.signGateFalseRefusalObs ⟨(0, 3), ⋯⟩ = -200000) ∧\n                (IntervalFlowRoundingGap.signGateCycleInconsistentObs IntervalFlowRoundingGap.signGateFiveEdgeGraph.eFY - IntervalFlowRoundingGap.signGateCycleInconsistentObs ⟨(0, 3), ⋯⟩ = 5000 ∧ IntervalFlowRoundingGap.DirWalk.intWeight (IntervalFlowRoundingGap.nonnegRHUWeight (fun (_e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge) => 1) IntervalFlowRoundingGap.signGateCycleInconsistentObs) (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inl ⟨(0, 1), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inl ⟨(1, 2), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inl ⟨(2, 3), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inr ⟨(0, 3), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.nil 0))))) = -7000 ∧ ¬∃ (q : Fin 4 → ℤ), ∀ (e : IntervalFlowRoundingGap.signGateFiveEdgeGraph.Edge), IntervalFlowRoundingGap.roundHalfUp 1 (IntervalFlowRoundingGap.intSpanVal q (↑e : Fin (4 + 1) × Fin (4 + 1))) = IntervalFlowRoundingGap.signGateCycleInconsistentObs e) ∧\n                  IntervalFlowRoundingGap.signGateMonoGraph.IsConnected ∧\n                    IntervalFlowRoundingGap.signGateMonoObs IntervalFlowRoundingGap.signGateMonoGraph.eFY - IntervalFlowRoundingGap.signGateMonoObs ⟨(0, 3), ⋯⟩ = 1000000 ∧\n                      (have qMono := ![0, 1500000, -500000, 1000000];\n                        ∀ (e : IntervalFlowRoundingGap.signGateMonoGraph.Edge), IntervalFlowRoundingGap.roundHalfUp 1 (IntervalFlowRoundingGap.intSpanVal qMono (↑e : Fin (4 + 1) × Fin (4 + 1))) = IntervalFlowRoundingGap.signGateMonoObs e) ∧\n                        IntervalFlowRoundingGap.DirWalk.intWeight (IntervalFlowRoundingGap.nonnegRHUWeight (fun (_e : IntervalFlowRoundingGap.signGateMonoGraph.Edge) => 1) IntervalFlowRoundingGap.signGateMonoObs) (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inl ⟨(0, 3), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inr ⟨2, ⋯⟩) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.cons (Sum.inl (Sum.inr ⟨(0, 2), ⋯⟩)) ⋯ ⋯ (IntervalFlowRoundingGap.DirWalk.nil 0)))) = -500000 ∧ ¬∃ (q : Fin 4 → ℤ), (∀ (r : Fin 4), 0 ≤ q r) ∧ ∀ (e : IntervalFlowRoundingGap.signGateMonoGraph.Edge), IntervalFlowRoundingGap.roundHalfUp 1 (IntervalFlowRoundingGap.intSpanVal q (↑e : Fin (4 + 1) × Fin (4 + 1))) = IntervalFlowRoundingGap.signGateMonoObs e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IntervalFlowRoundingGap.price_of_conservation_dichotomy",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε₀ : G.NonFYEdge → ℝ), (∀ (e : G.NonFYEdge), 0 < ε₀ e) → ((G.IsConnectedWithoutFY → (∀ (M : ℝ), 0 < M → (IntervalFlowRoundingGap.optFree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ ≤ Finset.univ.sup' ⋯ fun (r : Fin n) => IntervalFlowRoundingGap.undirDistWithoutFY G (IntervalFlowRoundingGap.withFYWeight G ε₀ 1) r.castSucc r.succ) ∧ M / ↑n ≤ IntervalFlowRoundingGap.optFrac G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯) ∧ Filter.Tendsto (fun (M : ℝ) => IntervalFlowRoundingGap.optFrac G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ / IntervalFlowRoundingGap.optFree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯) Filter.atTop Filter.atTop) ∧ (¬G.IsConnectedWithoutFY → (∀ (M : ℝ), 0 < M → M ≤ IntervalFlowRoundingGap.optFree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯) ∧ (∀ (T : Finset G.Edge), IntervalFlowRoundingGap.IsFYSpanningTree G T → ∀ (M : ℝ), 0 < M → IntervalFlowRoundingGap.optFrac G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ ≤ IntervalFlowRoundingGap.optTree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ ∧ IntervalFlowRoundingGap.optTree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ ≤ M + ∑ e ∈ T.erase G.eFY, IntervalFlowRoundingGap.withFYWeight G ε₀ 1 e) ∧ Filter.Tendsto (fun (M : ℝ) => IntervalFlowRoundingGap.optFrac G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ / IntervalFlowRoundingGap.optFree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯) Filter.atTop (nhds 1))) ∧ (∀ (M : ℝ), 0 < M → IntervalFlowRoundingGap.optFree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = 1 ∧ IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ / IntervalFlowRoundingGap.optFree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = M / ↑n + 2 - 2 / ↑n) ∧ IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯) (IntervalFlowRoundingGap.cycleWeights 4 ⋯ 1000) ⋯ / IntervalFlowRoundingGap.optFree (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯) (IntervalFlowRoundingGap.cycleWeights 4 ⋯ 1000) ⋯ = 503 / 2 ∧ Filter.Tendsto (fun (M : ℝ) => IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ / IntervalFlowRoundingGap.optFree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯) (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 - 2 / ↑n))",
+      "statement_sha256": "7c80110ffb243d8d724ed14d2326e8529846a65474aedbbdbff50e2248b6dcec",
+      "statement_typed": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε₀ : G.NonFYEdge → ℝ), (∀ (e : G.NonFYEdge), 0 < ε₀ e) → ((G.IsConnectedWithoutFY → (∀ (M : ℝ), 0 < M → (IntervalFlowRoundingGap.optFree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ ≤ Finset.univ.sup' ⋯ fun (r : Fin n) => IntervalFlowRoundingGap.undirDistWithoutFY G (IntervalFlowRoundingGap.withFYWeight G ε₀ 1) r.castSucc r.succ) ∧ M / (↑n : ℝ) ≤ IntervalFlowRoundingGap.optFrac G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯) ∧ Filter.Tendsto (fun (M : ℝ) => IntervalFlowRoundingGap.optFrac G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ / IntervalFlowRoundingGap.optFree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯) Filter.atTop Filter.atTop) ∧ (¬G.IsConnectedWithoutFY → (∀ (M : ℝ), 0 < M → M ≤ IntervalFlowRoundingGap.optFree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯) ∧ (∀ (T : Finset G.Edge), IntervalFlowRoundingGap.IsFYSpanningTree G T → ∀ (M : ℝ), 0 < M → IntervalFlowRoundingGap.optFrac G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ ≤ IntervalFlowRoundingGap.optTree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ ∧ IntervalFlowRoundingGap.optTree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ ≤ M + ∑ e ∈ T.erase G.eFY, IntervalFlowRoundingGap.withFYWeight G ε₀ 1 e) ∧ Filter.Tendsto (fun (M : ℝ) => IntervalFlowRoundingGap.optFrac G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯ / IntervalFlowRoundingGap.optFree G (IntervalFlowRoundingGap.withFYWeight G ε₀ M) ⋯) Filter.atTop (nhds 1))) ∧ (∀ (M : ℝ), 0 < M → IntervalFlowRoundingGap.optFree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = 1 ∧ IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ / IntervalFlowRoundingGap.optFree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ = M / (↑n : ℝ) + 2 - 2 / (↑n : ℝ)) ∧ IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯) (IntervalFlowRoundingGap.cycleWeights 4 ⋯ 1000) ⋯ / IntervalFlowRoundingGap.optFree (IntervalFlowRoundingGap.cycleSpanGraph 4 ⋯) (IntervalFlowRoundingGap.cycleWeights 4 ⋯ 1000) ⋯ = 503 / 2 ∧ Filter.Tendsto (fun (M : ℝ) => IntervalFlowRoundingGap.optFrac (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯ / IntervalFlowRoundingGap.optFree (IntervalFlowRoundingGap.cycleSpanGraph n hn) (IntervalFlowRoundingGap.cycleWeights n hn M) ⋯) (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 - 2 / (↑n : ℝ)))"
+    },
+    {
+      "name": "IntervalFlowRoundingGap.unbiased_flow_correspondence_and_unconstrained_minimax",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 < ε e) → ∀ (r : Fin n), (∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α ↔ IntervalFlowRoundingGap.IsUnitFlow G r.castSucc r.succ α) ∧ (∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → IntervalFlowRoundingGap.worstCaseErr G ε r (IntervalFlowRoundingGap.linEst α) = ENNReal.ofReal (IntervalFlowRoundingGap.weightedL1 ε α)) ∧ (∀ (α : Fin n → G.Edge → ℝ), IntervalFlowRoundingGap.IsConservedLin G α ↔ ∀ (e : G.Edge), ∑ s : Fin n, α s e = if e = G.eFY then 1 else 0) ∧ (∃ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α ∧ IntervalFlowRoundingGap.weightedL1 ε α = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ (∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ ≤ IntervalFlowRoundingGap.weightedL1 ε α) ∧ (IntervalFlowRoundingGap.optFree G ε ⋯ = Finset.univ.sup' ⋯ fun (s : Fin n) => IntervalFlowRoundingGap.undirDist G ε s.castSucc s.succ) ∧ (∃ (p : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc (fun (e : G.Edge) => (↑e).1) fun (e : G.Edge) => (↑e).2) (IntervalFlowRoundingGap.undirArcDst (fun (e : G.Edge) => (↑e).1) fun (e : G.Edge) => (↑e).2) r.castSucc r.succ), IntervalFlowRoundingGap.DirWalk.weight (fun (a : G.Edge × Bool) => ε a.1) p = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ ∀ (p : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc (fun (e : G.Edge) => (↑e).1) fun (e : G.Edge) => (↑e).2) (IntervalFlowRoundingGap.undirArcDst (fun (e : G.Edge) => (↑e).1) fun (e : G.Edge) => (↑e).2) r.castSucc r.succ), IntervalFlowRoundingGap.DirWalk.weight (fun (a : G.Edge × Bool) => ε a.1) p = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ → IntervalFlowRoundingGap.IsUnbiased G r (IntervalFlowRoundingGap.undirWalkFlow p) ∧ IntervalFlowRoundingGap.weightedL1 ε (IntervalFlowRoundingGap.undirWalkFlow p) = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ",
+      "statement_sha256": "35a5fd433ea1cfcfe18e7e7d0393ca298113ce9f58db8d4744901223adee421a",
+      "statement_typed": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 < ε e) → ∀ (r : Fin n), (∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α ↔ IntervalFlowRoundingGap.IsUnitFlow G r.castSucc r.succ α) ∧ (∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → IntervalFlowRoundingGap.worstCaseErr G ε r (IntervalFlowRoundingGap.linEst α) = ENNReal.ofReal (IntervalFlowRoundingGap.weightedL1 ε α)) ∧ (∀ (α : Fin n → G.Edge → ℝ), IntervalFlowRoundingGap.IsConservedLin G α ↔ ∀ (e : G.Edge), ∑ s : Fin n, α s e = if e = G.eFY then 1 else 0) ∧ (∃ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α ∧ IntervalFlowRoundingGap.weightedL1 ε α = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ (∀ (α : G.Edge → ℝ), IntervalFlowRoundingGap.IsUnbiased G r α → IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ ≤ IntervalFlowRoundingGap.weightedL1 ε α) ∧ (IntervalFlowRoundingGap.optFree G ε ⋯ = Finset.univ.sup' ⋯ fun (s : Fin n) => IntervalFlowRoundingGap.undirDist G ε s.castSucc s.succ) ∧ (∃ (p : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1) fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) (IntervalFlowRoundingGap.undirArcDst (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1) fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) r.castSucc r.succ), IntervalFlowRoundingGap.DirWalk.weight (fun (a : G.Edge × Bool) => ε a.1) p = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ) ∧ ∀ (p : IntervalFlowRoundingGap.DirWalk (IntervalFlowRoundingGap.undirArcSrc (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1) fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) (IntervalFlowRoundingGap.undirArcDst (fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).1) fun (e : G.Edge) => (↑e : Fin (n + 1) × Fin (n + 1)).2) r.castSucc r.succ), IntervalFlowRoundingGap.DirWalk.weight (fun (a : G.Edge × Bool) => ε a.1) p = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ → IntervalFlowRoundingGap.IsUnbiased G r (IntervalFlowRoundingGap.undirWalkFlow p) ∧ IntervalFlowRoundingGap.weightedL1 ε (IntervalFlowRoundingGap.undirWalkFlow p) = IntervalFlowRoundingGap.undirDist G ε r.castSucc r.succ"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IntervalFlowRoundingGap.universal_lower_bounds_and_conserved_optima_existence",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 ≤ ε e) → ((∃ (T : Finset G.Edge), IntervalFlowRoundingGap.IsFYSpanningTree G T) ∧ (∀ (T : Finset G.Edge), IntervalFlowRoundingGap.IsFYSpanningTree G T → IntervalFlowRoundingGap.IsFeasibleInt G (IntervalFlowRoundingGap.treeFlowEst G T) ∧ (∀ (r : Fin n) (e : G.Edge), IntervalFlowRoundingGap.treeFlowEst G T r e ∈ {-1, 0, 1}) ∧ (IntervalFlowRoundingGap.maxRowErr ⋯ ε fun (r : Fin n) (e : G.Edge) => ↑(IntervalFlowRoundingGap.treeFlowEst G T r e)) = IntervalFlowRoundingGap.treeCost G ε ⋯ T) ∧ (∃ (T : Finset G.Edge), IntervalFlowRoundingGap.IsFYSpanningTree G T ∧ IntervalFlowRoundingGap.treeCost G ε ⋯ T = IntervalFlowRoundingGap.optTree G ε ⋯) ∧ IntervalFlowRoundingGap.optFree G ε ⋯ ≤ IntervalFlowRoundingGap.optFrac G ε ⋯ ∧ IntervalFlowRoundingGap.optFrac G ε ⋯ ≤ IntervalFlowRoundingGap.optInt G ε ⋯ ∧ IntervalFlowRoundingGap.optInt G ε ⋯ ≤ IntervalFlowRoundingGap.optTree G ε ⋯ ∧ ((∀ (e : G.Edge), 0 < ε e) → (∃ (α : Fin n → G.Edge → ℝ), IntervalFlowRoundingGap.IsFeasibleFrac G α ∧ IntervalFlowRoundingGap.maxRowErr ⋯ ε α = IntervalFlowRoundingGap.optFrac G ε ⋯) ∧ ∃ (β : Fin n → G.Edge → ℤ), IntervalFlowRoundingGap.IsFeasibleInt G β ∧ (IntervalFlowRoundingGap.maxRowErr ⋯ ε fun (r : Fin n) (e : G.Edge) => ↑(β r e)) = IntervalFlowRoundingGap.optInt G ε ⋯)) ∧ (∀ (α : Fin n → G.Edge → ℝ), IntervalFlowRoundingGap.IsFeasibleFrac G α → ε G.eFY ≤ ∑ r : Fin n, ε G.eFY * |α r G.eFY| ∧ ∀ (r : Fin n), (IntervalFlowRoundingGap.IsUnitFlowOn (IntervalFlowRoundingGap.contractedSrc G ⋯) (IntervalFlowRoundingGap.contractedDst G ⋯) (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) fun (e : G.NonFYEdge) => α r ↑e) ∧ 0 ≤ IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) ∧ ((∀ (e : G.Edge), 0 < ε e) → 0 < IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ)) ∧ IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) ≤ ∑ e : G.NonFYEdge, ε ↑e * |α r ↑e|) ∧ max (IntervalFlowRoundingGap.optFree G ε ⋯) ((ε G.eFY + ∑ r : Fin n, IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ)) / ↑n) ≤ IntervalFlowRoundingGap.optFrac G ε ⋯",
+      "statement_sha256": "bd218fc38f73a1a9f383a0573e1c52090f1a221a4d8dfa59dfd4df9c766dbb5a",
+      "statement_typed": "∀ (n : ℕ) (hn : 2 ≤ n) (G : IntervalFlowRoundingGap.SpanGraph n), G.IsConnected → ∀ (ε : G.Edge → ℝ), (∀ (e : G.Edge), 0 ≤ ε e) → ((∃ (T : Finset G.Edge), IntervalFlowRoundingGap.IsFYSpanningTree G T) ∧ (∀ (T : Finset G.Edge), IntervalFlowRoundingGap.IsFYSpanningTree G T → IntervalFlowRoundingGap.IsFeasibleInt G (IntervalFlowRoundingGap.treeFlowEst G T) ∧ (∀ (r : Fin n) (e : G.Edge), IntervalFlowRoundingGap.treeFlowEst G T r e ∈ {-1, 0, 1}) ∧ (IntervalFlowRoundingGap.maxRowErr ⋯ ε fun (r : Fin n) (e : G.Edge) => (↑(IntervalFlowRoundingGap.treeFlowEst G T r e) : ℝ)) = IntervalFlowRoundingGap.treeCost G ε ⋯ T) ∧ (∃ (T : Finset G.Edge), IntervalFlowRoundingGap.IsFYSpanningTree G T ∧ IntervalFlowRoundingGap.treeCost G ε ⋯ T = IntervalFlowRoundingGap.optTree G ε ⋯) ∧ IntervalFlowRoundingGap.optFree G ε ⋯ ≤ IntervalFlowRoundingGap.optFrac G ε ⋯ ∧ IntervalFlowRoundingGap.optFrac G ε ⋯ ≤ IntervalFlowRoundingGap.optInt G ε ⋯ ∧ IntervalFlowRoundingGap.optInt G ε ⋯ ≤ IntervalFlowRoundingGap.optTree G ε ⋯ ∧ ((∀ (e : G.Edge), 0 < ε e) → (∃ (α : Fin n → G.Edge → ℝ), IntervalFlowRoundingGap.IsFeasibleFrac G α ∧ IntervalFlowRoundingGap.maxRowErr ⋯ ε α = IntervalFlowRoundingGap.optFrac G ε ⋯) ∧ ∃ (β : Fin n → G.Edge → ℤ), IntervalFlowRoundingGap.IsFeasibleInt G β ∧ (IntervalFlowRoundingGap.maxRowErr ⋯ ε fun (r : Fin n) (e : G.Edge) => (↑(β r e) : ℝ)) = IntervalFlowRoundingGap.optInt G ε ⋯)) ∧ (∀ (α : Fin n → G.Edge → ℝ), IntervalFlowRoundingGap.IsFeasibleFrac G α → ε G.eFY ≤ ∑ r : Fin n, ε G.eFY * |α r G.eFY| ∧ ∀ (r : Fin n), (IntervalFlowRoundingGap.IsUnitFlowOn (IntervalFlowRoundingGap.contractedSrc G ⋯) (IntervalFlowRoundingGap.contractedDst G ⋯) (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) fun (e : G.NonFYEdge) => α r (↑e : G.Edge)) ∧ 0 ≤ IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) ∧ ((∀ (e : G.Edge), 0 < ε e) → 0 < IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ)) ∧ IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ) ≤ ∑ e : G.NonFYEdge, ε (↑e : G.Edge) * |α r (↑e : G.Edge)|) ∧ max (IntervalFlowRoundingGap.optFree G ε ⋯) ((ε G.eFY + ∑ r : Fin n, IntervalFlowRoundingGap.contractedDist G ε ⋯ (IntervalFlowRoundingGap.contractMap ⋯ r.castSucc) (IntervalFlowRoundingGap.contractMap ⋯ r.succ)) / (↑n : ℝ)) ≤ IntervalFlowRoundingGap.optFrac G ε ⋯"
+    }
+  ]
+}

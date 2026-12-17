@@ -1,0 +1,2270 @@
+{
+  "schema_version": 2,
+  "target": "IntervalFlowRoundingGap",
+  "sources_sha256": "4c3ed831974817d052a589cd71336e9b6694bb80e88e87fc04ecec15613dcfc1",
+  "external_hypotheses": [],
+  "open_problems": [],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "control-opt",
+  "scope": {
+    "axiom_reports": 131,
+    "specification_definitions": 0,
+    "compared_theorems": 12,
+    "supporting": 119,
+    "note": "Verify.lean executes 131 standalone #print axioms queries (12 compared theorems plus 119 supporting library lemmas), all within standard Lean axioms {propext, Classical.choice, Quot.sound}; Sanity.lean theorems and pure specification definitions do not have standalone #print axioms lines."
+  },
+  "domain_model_checks": [
+    {
+      "decl": "IntervalFlowRoundingGap.ConsistentObs",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Membership requires one common real flow satisfying all spans. Independent per-edge witnesses would be insufficient."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.DirWalk",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Endpoint indices and the two matching proofs enforce continuity. The empty walk fixes its vertex and cons permits repeated edges."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.DirWalk.arcs",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Cons prepends the actual arc to the remaining list. Repetitions and direction survive, including repeated cycle traversals."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.DirWalk.intWeight",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 9",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds signed integer costs occurrence by occurrence. The empty sum is zero and negative weights are retained."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.DirWalk.weight",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The empty cost is real zero. Cons adds one signed arc weight without taking absolute values."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.FeasibleFlowPolytope",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every edge contributes the inclusive real inequality abs(span minus report) ≤ ε. Width zero enforces equality."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.HasNegDirCycle",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A strictly negative closed real walk contains a negative simple cycle by splitting repetitions. Nil and zero cycles do not qualify."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.HasNegIntDirCycle",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires some integer closed walk of weight below zero. Repetition cannot introduce negativity if every constituent simple cycle is nonnegative."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsClusterGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 12",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With irreflexivity and symmetry, any two consecutive adjacencies with distinct endpoints must close a triangle. This excludes exactly induced P₃s."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsConservedLin",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums all n row evaluations on every real report vector, including inconsistent vectors, and selects the FY report."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsContractedMST",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Minimizes total inherited weight against every quotient tree with a weak comparison, admitting all ties including zero weights."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsContractedSpanningTree",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Connectivity on n quotient vertices and card+1=n characterize a spanning tree even with parallel edges."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsFYSpanningTree",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires FY membership and connection on all n+1 vertices with n distinct edges, equivalent to spanning and acyclic."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsFeasibleFrac",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Conjoins unbiasedness at every corresponding coordinate with a single joint conservation identity. Entries are unrestricted reals."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsFeasibleInt",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every coefficient originates in ℤ and is cast exactly to ℝ before testing the same real-data identities."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsPrefixQuarterGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 8",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All present edges must start at zero or span one period. Missing-target and connectivity checks are separate."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsTotallyUnimodular",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Tests every square minor in ℤ against {−1,0,1}. Repeated selections give zero determinants and the empty determinant is one."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsUnbiased",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Tests the row on true spans of every real q at the specified coordinate, including signed flows."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsUnitFlow",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Specializes divergence to increasing span orientations without imposing positivity on signed coefficients."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.IsUnitFlowOn",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Outgoing minus incoming equals the source indicator minus the sink indicator at every vertex. Indexed parallel edges are summed separately."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.SpanGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Fin (n+1) includes both boundaries. Strictly increasing pairs in a finite set exclude loops and duplicates. Membership forces (0,n). Connectivity and n ≥ 2 enter separately."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.SpanGraph.Edge",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The membership subtype gives exactly one index per reported pair. Proofs of membership cannot duplicate an edge."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.SpanGraph.IsConnected",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All ordered vertex pairs must be joined using the full edge set in either direction. This detects isolated interior vertices."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.SpanGraph.IsConnectedWithoutFY",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 6",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Tests all vertices after erasing FY only. On a connected original graph this is exactly the non-bridge condition."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.SpanGraph.NonFYEdge",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Removes precisely the distinguished FY edge by identity before contraction. Two edges can subsequently share their quotient endpoints."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.SpanGraph.ReachableWithoutFY",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 7",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The vertex set stays fixed after erasure. Taking source zero identifies the root component, including zero itself."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.SpanGraph.eFY",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The distinguished element uses zero and Fin.last n, whose value is n even at n=2."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.UndirConnected",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Universal quantification includes vertices outside the endpoints of the selected edges, so a proper connected component alone cannot qualify."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.UndirReachable",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A walk uses only the subtype of the selected edge set with a Boolean direction. At equal endpoints nil suffices."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.baseQuarterlyEps",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 7",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Edges 03 and 04 each cost 500000. The other four each cost 500, including 02."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.baseQuarterlyGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 7",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The six edges 01,12,23,02,03,04 give exactly one edge incident to 4. The last atom is absent."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.bidirDst",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The left copy ends at j and the right at i, matching the two potential inequalities."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.bidirSrc",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The left copy starts at i and the right at j, allowing independent forward and reverse weights."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.bidirWeight",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Forward cost ε+y and backward cost ε−y encode both closed bounds, even when one arc is negative."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.bwdASum",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 9",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds only backward lower allowances. For u=1000 this is 500 and for u=1 it is zero."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.bwdYSum",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 9",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Right copies contribute y without negation. The cycle inequality subtracts the forward sum from this one."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.chebEst",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The midpoint uses forward distance minus reverse distance over two, since the lower endpoint is negative reverse distance."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.chebRadius",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Half the sum of the directed distances equals half the interval length. Consistency prevents a negative length."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.contractMap",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Fixes every value below n and maps only n back to vertex zero. In particular π(0)=π(n) and no interior vertex is merged."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.contractedDist",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Uses the entire subtype of non-FY edges with inherited widths and both traversal directions. Parallel edges retain independent costs."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.contractedDst",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Maps the original second endpoint, so a span ending at n ends at quotient zero."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.contractedSrc",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Maps the original first endpoint without sorting after contraction, retaining orientation for divergence."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.cumPotential",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real sum uses k.val < v.val. It is empty at zero and includes all n entries at the last boundary."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.cycleAtomicEdge",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Row r selects the actual member (r,r+1) with no wrap and no substitution of FY."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.cycleEqualSplit",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each row gives FY 1/n, its own atom 1−1/n and all other atoms −1/n. Column sums are one on FY and zero elsewhere."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.cycleSpanGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Inserts 0 to n alongside exactly the n consecutive pairs. At n=2 these are three distinct edges."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.cycleWeights",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The distinguished edge alone receives M. Every atomic edge receives one even when M differs from one."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.cycleZeroAtomicWeights",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Atomic costs are exactly zero and the FY cost remains M, giving the separate attainment example."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.deltaAvg",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums all n quotient distances including the closing link and divides by n in ℝ, counting links even if endpoints repeat."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.deltaMax",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The nonempty maximum includes the last quotient link back to zero. At n=2 both traversals are indexed."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.dirDist",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real infimum takes all finite walk weights. For reachable pairs with no negative cycles, deleting loops yields a minimum among simple paths."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.fwdBSum",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 9",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds only forward upper allowances. For u=1000 this is 499 per occurrence, including repetitions."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.fwdYSum",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 9",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Left copies contribute y once per occurrence and right copies contribute zero. The empty list gives zero."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.generalPrefixWitnessEps",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 8",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Exactly the two shortcuts are fine. Every one of the n selected greedy edges, including FY, is coarse."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.generalPrefixWitnessGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 8",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "FY and atoms through boundary n−1 form the greedy path. Shortcuts from 1 to n−1 and n are distinct and non-atomic for n ≥ 4."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.greedyCliquePartition",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 12",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Left fold preserves priority and block order during insertion. Final conversion to a finite set forgets block order. Full duplicate-free lists ensure a partition."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.greedyCumAux",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Argument m represents cum(m−1). Zero succeeds with an empty list. A direct prefix wins before the recursive atomic extension, whose failure propagates."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.greedyFindPrefixFrom",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Tests prefix and complete tail before advancing cur by one. The invariant cur+rem=n includes the final candidate and stops exactly at n."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.greedyInsert",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 12",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Scans in block order and inserts at the first block adjacent to the new tag throughout. Only exhaustion opens a singleton."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.greedyPrefixEdges",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Starts the prior at length r and searches from r. Success stores the positive prefix first, then the two groups of subtracted edges. Missing prior or search failure returns none."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.greedyPrefixErr",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Option.map preserves failure. Prior edges end at or before r, the head goes from 0 past r, and tail edges start above r. Each group has distinct edges, so list and set costs agree."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.greedyTrailingAtomic",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires every atom with start strictly above zero-based r and at most the candidate index. At or below r the tail is empty."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.inferredScale",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Maximizes the power value over exponents 0 through K with integer divisibility. One always qualifies and zero admits every power."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.intCumPotential",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Integer prefix sums allow negative entries and count each earlier atomic coordinate once."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.intSpanVal",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The difference stays in ℤ. On (1,−2,4), span (0,2) gives −1."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.liftContractedTree",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Injectively maps edge identities back and inserts FY once. No arbitrary choice of representative is needed."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.linEst",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Finite real dot product includes FY and every other observed edge, with no intercept or sign restriction."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.maxPosDrift",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 11",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For admissible even B, B ≥ 4 gives the real value 3−2/U. Otherwise B=2 and the depth split gives 4 or 2. The theorem separately proves a bound and witnesses."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.maxRowErr",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The finite maximum includes every period with index zero witnessing nonemptiness. It maximizes row costs after summation."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.nonnegConstraintMatrix",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Maps column k to boundary k+1, deleting exactly the root column and preserving all rows."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.nonnegFullConstraintMatrix",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One row per augmented arc and one column per boundary including zero. Destination gets +1 and source gets −1."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.nonnegRHUDst",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The extra arc ends at boundary r, enforcing the required backward direction. Original arcs keep their destinations."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.nonnegRHUSrc",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The additional indexed arc starts at boundary r+1. The sum type distinguishes it from a reverse observation arc."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.nonnegRHUWeight",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Added arcs cost zero, so P_r−P_(r+1) ≤ 0. All observed arc weights are unchanged."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.optFrac",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real infimum ranges over costs of entire feasible real arrays. FY tree rows supply an array and costs have lower bound zero."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.optFree",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Takes each independent unbiased row infimum first and then the maximum. There is no conservation constraint."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.optInt",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The coefficient array is integer before casting. The objective is real and a signed FY tree array is admissible."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.optTree",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Costs range only over FY trees. Finitely many eligible edge sets and existence of a tree make the infimum a minimum."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.prefixFinalWitnessEps",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 8",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Only the penultimate prefix receives the high weight. FY and both bypass edges receive the low weight."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.prefixFinalWitnessGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 8",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All prefixes plus (n−2,n−1) realize the stated union. Even at n=3 the bypass exists and the final atom is absent."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.prefixMidWitnessEps",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 8",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Only 02 and 03 are coarse, so the two alternatives through 1 and 4 each use two fine edges."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.prefixMidWitnessGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 8",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All prefixes and atoms 12 and 34 leave 23 missing. Vertex 4 is available at the smallest size."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.quarterlyMixedUnits",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 9",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Precisely atoms 01 and 12 have unit 1000. The other two atoms and FY have unit one."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.reliefQuarterlyEps",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 7",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Keeps the two original coarse spans at 500000 and all other spans including 24 at 500."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.reliefQuarterlyGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 7",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds only 24 to the six base spans. The path 0 to 2 to 4 avoids FY."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.rhuArcWeight",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 9",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Forward uses y+floor((u−1)/2), backward uses −y+floor(u/2). With u=1 these are y and −y."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.roundHalfUp",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds floor(u/2) before Euclidean division by positive u and multiplies back. Negative half ties also go toward positive infinity."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.signGateCycleInconsistentObs",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At unit one, three atoms of 1000 conflict with 10000 on 03, though 15000 on FY passes the sign gate."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.signGateFalseRefusalObs",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Three reports of 3400000 sum to 10200000 on 03. FY reports 10000000, yielding a negative difference despite a positive last flow."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.signGateFalseRefusalUnits",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The first three atoms use one, prefix 03 uses 1000, and FY uses 1000000."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.signGateFiveEdgeGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Edges 01,12,23,03,04 include the prefix cycle and FY leaf. Both tests use this same connected graph."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.signGateMonoGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The prefix star contains exactly 01,02,03,04. Its signed solution is fixed by successive prefix differences."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.signGateMonoObs",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 10",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Prefix values 0,1500000,1000000,2000000 force a negative third flow and a positive final one."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.simBK",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Uses the larger scale u for both integers and compares floor quotients of 2x+u by 2u. This is symmetric even for negative inputs."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.spanVal",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Subtracting source potential from destination potential gives the signed sum over i ≤ k < j in zero-based coordinates."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.suffixStarGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 8",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Exactly n edges (k,n) join every earlier boundary to n. FY is present and only the last atom occurs."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.tagCompatAdj",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 12",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Distinct tags must share at least s distinct spans by intersection cardinality and agree on every common span. Latest values are supplied as integer data."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.treeCost",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Maximizes the sum of widths on the path edge set for each consecutive pair. Off-path tree edges contribute nothing."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.treeFlow",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "On a tree the erased-edge components determine forward +1 or reverse −1. Same-side and absent edges get zero."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.treeFlowEst",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Takes integer path flows from r.castSucc to r.succ for every row, including the final boundary."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.treePathEdges",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For a tree, erasing an edge disconnects the specified endpoints precisely on their unique path. Equal endpoints give the empty set."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.undirArcDst",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "True ends at the original destination and false ends at the source, reversing both endpoints together."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.undirArcSrc",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "True selects the original source and false the destination. Edge identity remains part of the arc."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.undirDist",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All edges are available in both directions. With positive widths, distinct consecutive boundaries have positive distance."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.undirDistOn",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Both directions pay the same inherited edge cost. Reachability and nonnegative weights make walk infima shortest path lengths."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.undirDistWithoutFY",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 6",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Uses the erased edge set, so the assigned FY cost has no effect. Only reachable pairs are used in the two price and leaf bounds."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.undirWalkFlow",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A forward occurrence adds one and a reverse occurrence subtracts one on precisely its own edge. Opposite traversals cancel."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.unicyclicFiveEdgeEps",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The ordered costs on 02,03,04,14,24 are 1,2,5,1,1. Both default cases are unit edges."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.unicyclicFiveEdgeGraph",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The five pairs 02,03,04,14,24 give the triangle 0,2,4 with leaves 1 and 3. FY is 04."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.weightedL1",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each term multiplies the width by the absolute coefficient before summation. Zero widths can give a seminorm."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.withFYWeight",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 2, Theorem 6",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Only FY varies with M. Each other coefficient uses the fixed weight of its exact non-FY subtype element."
+    },
+    {
+      "decl": "IntervalFlowRoundingGap.worstCaseErr",
+      "discipline": "control-opt",
+      "canonical_reference": "Companion preprint, Section 1.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Nested extended nonnegative suprema range over consistent y and compatible q. Arbitrary estimators may have infinite error. Values off that domain do not contribute."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "lean_theorem": "IntervalFlowRoundingGap.unbiased_flow_correspondence_and_unconstrained_minimax",
+      "is_main": true,
+      "informal_statement": "Claim C1 / Proposition 3 (Foundational: unbiased flow-estimator correspondence and unconstrained minimax optimality): linear unbiasedness equals unit (r-1 -> r)-flow, worst-case error equals weighted l_1 norm for unbiased rows, full-year conservation equals sum_s alpha_s = 1_{e_FY}, and unconstrained minimax equals dist_{G,eps}(r-1, r) attained by every shortest eps-path walk flow, giving OPT_free = max_r dist_{G,eps}(r-1, r).",
+      "lean_statement_sha256": "35a5fd433ea1cfcfe18e7e7d0393ca298113ce9f58db8d4744901223adee421a",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.unbiased_flow_correspondence_and_unconstrained_minimax_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "lean_theorem": "IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax",
+      "is_main": true,
+      "informal_statement": "Claim C2 / Proposition 4 (Foundational: data-adaptive Chebyshev radius and nonlinear unconstrained minimax equivalence): consistency iff no negative directed cycle in D(y, eps); for consistent y, exact projection interval [-d^+(r, r-1), d^+(r-1, r)] with pointwise optimal Chebyshev midpoint and radius <= dist_{G,eps}(r-1, r) (equal at y = 0); global nonlinear minimax worst-case error equals dist_{G,eps}(r-1, r) attained by every shortest-path linear estimator.",
+      "lean_statement_sha256": "a282b38e07d630c9c37dbc40a3cc134e524d71069b93a6f94b186f69754e0a31",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.chebyshev_radius_and_nonlinear_minimax_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "lean_theorem": "IntervalFlowRoundingGap.universal_lower_bounds_and_conserved_optima_existence",
+      "is_main": true,
+      "informal_statement": "Claim C3 / Theorem 5 (Universal lower bounds and existence of conserved optima): for connected G (n >= 2) and eps >= 0, T_FY(G) is nonempty, tree estimators lie in {-1,0,1}, OPT_tree is attained and OPT_free <= OPT_frac <= OPT_int <= OPT_tree (with OPT_frac and OPT_int attained for eps > 0), every feasible fractional estimator satisfies the e_FY column bound and contracted quotient unit-flow bound, yielding OPT_frac >= max(OPT_free, (eps(e_FY) + sum_r dist_{G'}(pi(r-1), pi(r))) / n).",
+      "lean_statement_sha256": "bd218fc38f73a1a9f383a0573e1c52090f1a221a4d8dfa59dfd4df9c766dbb5a",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.universal_lower_bounds_and_conserved_optima_existence_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "lean_theorem": "IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation",
+      "is_main": true,
+      "informal_statement": "Claim C4 / Theorem 6 (Main Theorem A: contracted-MST constructive upper bound and 5-edge separation): for connected G (n >= 2), eps >= 0, and any MST T' of G' = G/{0, n}, T = T' U {e_FY} in T_FY(G) satisfies w(T') <= sum_r d_r - delta_max <= ((n-1)/n) sum_r d_r, OPT_int <= OPT_tree <= treeCost(T) <= eps(e_FY) + w(T') <= n * OPT_frac - delta_max <= n * OPT_frac - delta_avg (< n * OPT_frac when eps > 0), and on the 5-edge unicyclic quarterly graph with weights (1,2,5,1,1), OPT_int = 6 < 7 = OPT_tree.",
+      "lean_statement_sha256": "223636d941f96853cec4f1f8d7ba06e34fb9a6e8fe5d022f0097d5059aeb07e7",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.contracted_mst_upper_bound_and_separation_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "lean_theorem": "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
+      "is_main": true,
+      "informal_statement": "Claim C5 / Theorem 8 (Main Theorem B: exact sharpness of integrality gap n on C_{n+1} and nonlinear conserved lower bound): on C_{n+1} with unit atomic half-widths and full-year half-width M > 0, OPT_int = OPT_tree = M + n - 1, OPT_frac = (M + 2(n-1))/n uniquely attained among linear conserved estimators by equal-split k_r = 1/n, no arbitrary nonlinear conserved estimator beats (M + 2(n-1))/n, and sup (OPT_int / OPT_frac) = sup (OPT_tree / OPT_frac) = n over all connected G and eps > 0 (attained at zero atomic weights).",
+      "lean_statement_sha256": "ac1cb6dc5af80f5b643e4cc35a29b1c01a1ca5f2f7cf07b0676d0d2d0752576f",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.cycle_sharpness_and_nonlinear_conserved_bound_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "lean_theorem": "IntervalFlowRoundingGap.price_of_conservation_dichotomy",
+      "is_main": true,
+      "informal_statement": "Claim C6 / Theorem 9 (Exact price of full-year conservation dichotomy): as M = eps(e_FY) -> infty with fixed positive non-FY half-widths, OPT_frac / OPT_free -> infty if e_FY is not a bridge and -> 1 if e_FY is a bridge; on C_{n+1} with unit atomic half-widths, OPT_free = 1 and OPT_frac / OPT_free = M/n + 2 - 2/n (giving 503/2 at n = 4, M = 1000 and converging to 2 - 2/n as M -> 0+).",
+      "lean_statement_sha256": "7c80110ffb243d8d724ed14d2326e8529846a65474aedbbdbff50e2248b6dcec",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.price_of_conservation_dichotomy_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "lean_theorem": "IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief",
+      "is_main": true,
+      "informal_statement": "Claim C7 / Theorem 10 (Cut-edge collapse criterion and exact semiannual-relief certificate): when e_FY is a bridge of connected G (n >= 2, eps >= 0) separating V into the 0-component S of G \\ {e_FY} and V \\ S (containing n), every unbiased linear estimator row has alpha^(r)(e_FY) forced to the signed cut-crossing difference 1_S(r-1) - 1_S(r) in {-1, 0, 1}, yielding eps(e_FY) <= OPT_free <= OPT_frac (and strict eps(e_FY) < OPT_free <= OPT_frac whenever eps > 0) and eps(e_FY) + dist_{G\\{e_FY}}(0, n-1) <= OPT_free <= OPT_frac when deg(n) = 1; on the quarterly witness E_0 all four optima equal 501,000 vs greedy 1,000,000, and adding fine semiannual (2,4) drops OPT_free to 1,000, preserves OPT_int = OPT_tree = 501,000, and drops OPT_frac to 50,450,800/401.",
+      "lean_statement_sha256": "48c0bf07a516282db26c2c7e033613e6beb1cf84a296ce2104d76e553e334666",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.cut_edge_collapse_and_semiannual_relief_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "lean_theorem": "IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness",
+      "is_main": true,
+      "informal_statement": "Claim C8 / Theorem 12 (Exact symbolic worst-case suboptimality and incompleteness of greedy cumulative-prefix derivation): for 0 < epsMin <= epsMax (R = epsMax/epsMin), over connected graphs with edge weights in [epsMin, epsMax] and a missing period where greedy derivation succeeds, worst-case ratios are exactly max(1, (R+1)/3) for missing Q_n on prefix-quarter graphs (n >= 3), max(1, R/2) across all missing periods on prefix-quarter graphs (n >= 4), and (n/2)*R on general simple span graphs (n >= 4), each with explicit attaining witnesses; separately, on the connected suffixStarGraph (n >= 3), greedy derivation fails on every nonfinal period despite an exact two-edge unbiased suffix difference.",
+      "lean_statement_sha256": "c0702c75efffd87da52719c09072011ecc0270bdfeaee2062f942760ab0c990e",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.greedy_prefix_suboptimality_and_incompleteness_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "lean_theorem": "IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency",
+      "is_main": true,
+      "informal_statement": "Claim C9 / Theorem 14 (Exact half-open round-half-up integer cycle consistency): for connected G (n >= 2), positive integer units u >= 1, and grid-aligned integer reports y in prod_e u_e Z, exact Euclidean/rational floor identity for roundHalfUp, signed integer flow consistency iff every directed cycle in G^<-> satisfies bwdYSum - fwdYSum <= fwdBSum + bwdASum, exact odd/even tightening Delta_box(C) = #(fwd even >= 2) + (1/2) #(odd), and on mixed-scale quarterly C_5 grid-aligned consistency iff discrepancy lies in [-1000, 998].",
+      "lean_statement_sha256": "a668d40523ab87b4a6b1bea2498d76e2328f38d96d0b13cbd3d87c57f4664ba3",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.half_open_round_half_up_cycle_consistency_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "lean_theorem": "IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures",
+      "is_main": true,
+      "informal_statement": "Claim C10 / Theorem 15 (Non-negative integer flow consistency and failure modes of naive sign-gate checking): for grid-aligned reports, full and root-deleted incidence matrices of D_{>=0}(y, u) are totally unimodular, non-negative integer consistency holds iff no negative integer cycle exists in D_{>=0}(y, u), necessary negative-difference threshold when (0, n-1) in E, and explicit connected quarterly witnesses for false refusal (q_hat_4 = -200,000 yet feasible) and cycle/monotonicity false acceptance.",
+      "lean_statement_sha256": "412ea41188064d4182f685168c4579aeb9a886708a92cce1bd856e277dfa0a6c",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.nonneg_integer_consistency_and_sign_gate_failures_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "lean_theorem": "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+      "is_main": true,
+      "informal_statement": "Claim C11 / Theorem 17 (Exact multi-scale tolerance-graph transitivity dichotomy, zero absorption, and maximum 2-step positive drift): for even B >= 2 and K >= 1 (U = B^K), simBK is reflexive and symmetric, transitive iff (B, K) = (2, 1), has exact zero neighborhood [-U/2, U/2 - 1] with incompatible positive chain 1 ~ 0 ~ (U/2 - 1) for U >= 6, and exact maximum positive 2-step multiplicative drift 3 - 2/U (B >= 4 even), 4 (B = 2, K >= 2), and 2 (B = 2, K = 1).",
+      "lean_statement_sha256": "2117c97b7a96c66df24dd38c779f5e3d7d5806dce9a5ff88266f767d5b249b51",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.multiscale_tolerance_transitivity_and_drift_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "lean_theorem": "IntervalFlowRoundingGap.greedy_clique_partition_cluster_characterization",
+      "is_main": true,
+      "informal_statement": "Claim C12 / Proposition 18 (Order-dependence characterization of greedy clique tag partitioning): unordered greedy clique partition is priority-order independent iff the finite simple graph is a cluster graph (P_3-free), with explicit 3-tag positive (B >= 4, ratio 3 - 2/U) and zero-bridge (U >= 6, ratio U/2 - 1) induced-P_3 realizations under tagCompatAdj.",
+      "lean_statement_sha256": "eebc0ade525eaef21f9859eaaf64a4b871e7bf7b18770c0e9ac9a696c6343520",
+      "nonvacuous_witness": "IntervalFlowRoundingGap.Sanity.greedy_clique_partition_cluster_characterization_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "file": "Challenge.lean",
+      "line": 116,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.FeasibleFlowPolytope",
+      "snippet": "Set (Fin n → ℝ) := {q | ∀ e : G.Edge, |spanVal q e.1 - y e| ≤ ε e}",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both operands are real. An observation above the true span produces a negative residual whose magnitude is retained."
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "shadows_library_name",
+      "declaration": "IntervalFlowRoundingGap.SpanGraph.IsConnected",
+      "details": [
+        "IsConnected"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ],
+      "justification": "SpanGraph.IsConnected requires an undirected walk between every pair of boundaries using the reported edges. At n=2 the FY edge alone leaves vertex 1 isolated, so the predicate fails."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 147,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.bidirWeight",
+      "snippet": "| Sum.inr e => ε e - y e",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The backward weight ε−y is real and can be negative. Clamping it would change the difference constraint."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 296,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.bwdASum",
+      "snippet": "def bwdASum {n : ℕ} {G : SpanGraph n} (u : G.Edge → ℕ) (L : List (G.Edge ⊕ G.Edge)) : ℤ := (L.map fun a => match a with | Sum.inl _ => 0 | S",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The divisor is the natural constant 2. Floor(u/2) is exactly the backward allowance, including zero at u=1."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 149,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.chebEst",
+      "snippet": "dirDist (bidirSrc G) (bidirDst G) (bidirWeight ε y) r.succ r.castSucc) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Division by real 2 forms the midpoint of [−d⁻,d⁺]. Consistency and connectivity give finite endpoints."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 148,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.chebEst",
+      "snippet": "noncomputable def chebEst {n : ℕ} (G : SpanGraph n) (ε y : G.Edge → ℝ) (r : Fin n) : ℝ := (dirDist (bidirSrc G) (bidirDst G) (bidirWeight ε ",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both distances are real. A midpoint below zero is permitted because subtraction precedes division without clipping."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 151,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.chebRadius",
+      "snippet": "dirDist (bidirSrc G) (bidirDst G) (bidirWeight ε y) r.succ r.castSucc) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Real 2 is nonzero. Joining the two directed paths gives a closed walk of nonnegative cost at consistent y, so the radius is nonnegative."
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax",
+      "details": [
+        "iInf",
+        "iSup"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ],
+      "justification": "The inner ENNReal suprema have feasible q by consistency. Real centers and total functions include zero. Shortest-path rows attain finite global error, and unbounded competitors have value ∞."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 374,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax",
+      "snippet": "ENNReal.ofReal |chebEst G ε y r - q r|) = ENNReal.ofReal (chebRadius G ε y r) ∧ (⨅ c : ℝ, ⨆ (q : Fin n → ℝ) (hq : q ∈ FeasibleFlowPolytope G",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The coordinate and the center are real. Absolute value precedes ofReal, so a negative signed difference contributes its full magnitude."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 424,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation",
+      "snippet": "(contractMap (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) r.succ)) - deltaMax G ε (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) ≤ ((n : ℝ) - 1) / (n : ",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The multiplier uses (real n−1)/real n with n ≥ 2. At n=2 the multiplier is 1/2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 421,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation",
+      "snippet": "(contractMap (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) r.succ)) - deltaMax G ε (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both S−δmax and the subsequent slack differences are real. The sum of nonnegative link lengths contains its maximum."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 509,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief",
+      "snippet": "(50450800 : ℝ) / 401)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The rational optimum is represented by real division by 401. The positive denominator and exact primal and dual values exclude rounding."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 499,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief",
+      "snippet": "(∀ α : G.Edge → ℝ, IsUnbiased G ⟨n - 1, Nat.sub_lt (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) Nat.zero_lt_one⟩ α → α G.eFY = 1) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both the last row and the preceding boundary use n−1 with n ≥ 2. It lies in Fin n and embeds into Fin (n+1)."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 172,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.cycleEqualSplit",
+      "snippet": "(e : (cycleSpanGraph n hn).Edge) : ℝ := if e = (cycleSpanGraph n hn).eFY then (1 : ℝ) / (n : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Every split uses the real reciprocal of n ≥ 2, so the FY column sums to one."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 173,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.cycleEqualSplit",
+      "snippet": "else if e.1 = (r.castSucc, r.succ) then 1 - (1 : ℝ) / (n : ℝ)",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The diagonal subtraction is real, giving 1/2 at n=2. The off-diagonal branch is real negation."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 447,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
+      "snippet": "(optFrac (cycleSpanGraph n hn) (cycleWeights n hn M) (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) = (M + 2 * ((n : ℝ) - 1)) / (n : ℝ) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The cycle formulas divide by real n ≥ 2. The conservation bound gives optFrac ≥ ε(FY)/n > 0 for positive widths. With zero atomic widths the same bound is M/n > 0 and the equal split attains it."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 455,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
+      "snippet": "(sSup {R : ℝ | ∃ (G : SpanGraph n) (hG : G.IsConnected) (ε : G.Edge → ℝ)",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The connected cycle with every width equal to one supplies a ratio in each set. For positive widths, optInt ≤ optTree < n · optFrac and optFrac > 0 bound both sets above by n."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 445,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
+      "snippet": "((cycleSpanGraph n hn).IsConnected ∧ optInt (cycleSpanGraph n hn) (cycleWeights n hn M) (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) = M + ((n : ",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Casting n to ℝ precedes subtraction in both cycle formulas. At n=2 the contribution n−1 is one."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 93,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.deltaAvg",
+      "snippet": "noncomputable def deltaAvg {n : ℕ} (G : SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) : ℝ := (∑ r : Fin n, contractedDist G ε hn (contractMap h",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The parameter hn proves 0<n. The sum is real and is divided by the real cast of that same n."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 50,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.dirDist",
+      "snippet": "noncomputable def dirDist {V A : Type} (src dst : A → V) (w : A → ℝ) (u v : V) : ℝ := sInf {d : ℝ | ∃ p : DirWalk src dst u v, p.weight w = ",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Connectivity supplies walks on the original and contracted graphs. After FY deletion, the queried endpoints remain connected by hypothesis or lie in the component left after removing a leaf. Nonnegative undirected weights give lower bound zero. For consistent directed data, summing the arc inequalities bounds each walk below by the endpoint potential difference."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 295,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.fwdBSum",
+      "snippet": "(L.map fun a => match a with | Sum.inl e => (((u e - 1) / 2 : ℕ) : ℤ) | Sum.inr _ => 0).sum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Natural division by 2 intentionally rounds down before the integer cast. This excludes the even upper tie and includes the last admissible odd offset."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 295,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.fwdBSum",
+      "snippet": "(L.map fun a => match a with | Sum.inl e => (((u e - 1) / 2 : ℕ) : ℤ) | Sum.inr _ => 0).sum",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The positive-unit hypothesis gives u ≥ 1 on every forward copy. At unit one the exact numerator is zero."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 286,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.generalPrefixWitnessEps",
+      "snippet": "(e : (generalPrefixWitnessGraph n hn).Edge) : ℝ := if e.1.1.val = 1 ∧ (e.1.2.val = n - 1 ∨ e.1.2.val = n) then εMin else εMax",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The weight test has n ≥ 4, so n−1 ≥ 3 distinguishes the first shortcut from an atomic edge out of 1."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 264,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.generalPrefixWitnessGraph",
+      "snippet": "Fin (n + 1)), (⟨n - 1, Nat.lt_succ_of_le (Nat.sub_le n 1)⟩ : Fin (n + 1)))",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The constructor requires n ≥ 4. Its endpoint n−1 lies strictly between 1 and n and cannot collapse onto either."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 220,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.greedyPrefixEdges",
+      "snippet": "| some prior => match greedyFindPrefixFrom G r (n - r.val) r.val (Nat.add_sub_of_le (Nat.le_of_lt r.isLt)) with",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Fin membership gives r.val < n, hence n−r.val is the positive number of candidates including n−1. The final period gets one attempt."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 641,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.greedy_clique_partition_cluster_characterization",
+      "snippet": "if t = 0 then ((U / 2 : ℕ) : ℤ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Even B and K ≥ 1 give even U. Natural halves are exact. In the positive case U ≥ 4 gives U/2 ≥ 2. Real divisions use U, U/2, 2 or 1."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 643,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.greedy_clique_partition_cluster_characterization",
+      "snippet": "else ((3 * U / 2 - 1 : ℕ) : ℤ)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "In the positive construction 3U/2 ≥ 6 before subtracting one. In the zero construction subtraction follows the integer cast and U ≥ 6."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 522,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness",
+      "snippet": "err / undirDist G ε vLast (Fin.last n) ≤ max 1 ((εMax / εMin + 1) / 3)) ∧ ((prefixFinalWitnessGraph n hn3).IsConnected ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The minimum width is strictly positive and every target has distinct endpoints. A missing atom forces at least two edges of cost ≥ εMin on any walk, including on the connected equality graphs. Remaining divisors are real 2 and 3."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 515,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness",
+      "snippet": "let rLast : Fin n := ⟨n - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hn3) Nat.zero_lt_one⟩",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The first final-index pair is guarded by n ≥ 3 and the last by n ≥ 4. Both row and vertex denote exactly n−1. The signed suffix coefficients subtract in ℝ."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 555,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency",
+      "snippet": "((∀ (m : ℕ), 1 ≤ m → ∀ x : ℤ, Int.ediv (x + ((m / 2 : ℕ) : ℤ)) (m : ℤ) = Int.floor ((x : ℚ) / (m : ℚ) + 1 / 2)) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real",
+        "Int.ediv",
+        "Int.ediv at HAdd.hAdd"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Here m ≥ 1. The natural half is intentional, positive-divisor ediv floors even for negative x, the comparison uses exact rational m and 2, and the tolerance halves divide by real 2."
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ],
+      "justification": "Each remainder uses the natural modulus 2, so 0 and 1 exhaust parity. The residual odd count further requires u ≥ 3."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 557,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency",
+      "snippet": "bwdYSum y c.arcs - fwdYSum y c.arcs ≤ fwdBSum u c.arcs + bwdASum u c.arcs)) ∧ (∀ (v : Fin (n + 1)) (c : DirWalk (bidirSrc G) (bidirDst G) v ",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The discrepancy is an integer difference, including negative values. Differences for tightening are in ℝ after casting the allowances."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 114,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.intSpanVal",
+      "snippet": "def intSpanVal {n : ℕ} (q : Fin n → ℤ) (e : Fin (n + 1) × Fin (n + 1)) : ℤ := intCumPotential q e.2 - intCumPotential q e.1",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The cumulative potentials subtract in ℤ. On the span (0,1) with first flow −1 the difference is −1, so negative flows are preserved."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 338,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.maxPosDrift",
+      "snippet": "noncomputable def maxPosDrift (B K : ℕ) : ℝ := if 4 ≤ B then 3 - 2 / ((B ^ K : ℕ) : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The only quotient is on the B ≥ 4 branch with positive power B^K cast to ℝ. Binary branches return constants."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 338,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.maxPosDrift",
+      "snippet": "noncomputable def maxPosDrift (B K : ℕ) : ℝ := if 4 ≤ B then 3 - 2 / ((B ^ K : ℕ) : ℝ)",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The real subtraction gives 5/2 for U=4, preserving the fractional correction."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 621,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+      "snippet": "-(((B ^ K / 2 : ℕ) : ℤ)) ≤ x ∧ x ≤ (((B ^ K / 2 : ℕ) : ℤ) - 1)) ∧ (6 ≤ B ^ K → simBK B K 1 0 ∧ simBK B K 0 (((B ^ K / 2 : ℕ) : ℤ) - 1) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real",
+        "Int.ediv",
+        "Int.ediv at HAdd.hAdd"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Pair labels use ediv by 2. U is positive even, so natural halves of U and 3U are exact. Positive triples require a>0, and the constructed a=U/2 is positive. All remaining real divisors are U or 1."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 623,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+      "snippet": "((∀ a b c : ℤ, 0 < a → 0 < b → 0 < c → simBK B K a b → simBK B K b c → (c : ℝ) / (a : ℝ) ≤ maxPosDrift B K) ∧ (sSup {r : ℝ | ∃ a b c : ℤ, 0 ",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Reflexivity puts the ratio from (1,1,1) in the set. The positive-triple inequality bounds it above by maxPosDrift. The triples (U/2,U,3U/2−1), (1,2,4) and (1,2,2) attain the bound in their respective branches."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 621,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+      "snippet": "-(((B ^ K / 2 : ℕ) : ℤ)) ≤ x ∧ x ≤ (((B ^ K / 2 : ℕ) : ℤ) - 1)) ∧ (6 ≤ B ^ K → simBK B K 1 0 ∧ simBK B K 0 (((B ^ K / 2 : ℕ) : ℤ) - 1) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The zero interval subtracts one after the cast to ℤ. In the positive witness at line 628, B ≥ 4 and K ≥ 1 imply U = B^K ≥ 4, so 3U/2 ≥ 6 before natural subtraction."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 311,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.nonnegConstraintMatrix",
+      "snippet": "Matrix ((G.Edge ⊕ G.Edge) ⊕ Fin n) (Fin n) ℤ := fun a k => (if nonnegRHUDst G a = k.succ then (1 : ℤ) else 0) - (if nonnegRHUSrc G a = k.suc",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The reduced matrix has entries in ℤ. A source outside the root column can contribute −1 after deletion."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 309,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.nonnegFullConstraintMatrix",
+      "snippet": "Matrix ((G.Edge ⊕ G.Edge) ⊕ Fin n) (Fin (n + 1)) ℤ := fun a v => (if nonnegRHUDst G a = v then (1 : ℤ) else 0) - (if nonnegRHUSrc G a = v th",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The full incidence indicators subtract in ℤ, giving −1 at the source including column zero."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 589,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures",
+      "snippet": "∀ e : G.Edge, roundHalfUp (u e) (intSpanVal q e.1) = y e) → -((((u G.eFY - 1) / 2 : ℕ) : ℤ) +",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both allowances intentionally floor natural division by 2. They are cast to ℤ before addition and outer negation."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 588,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures",
+      "snippet": "(⟨n - 1, Nat.lt_succ_of_lt (Nat.sub_lt (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) Nat.zero_lt_one)⟩ : Fin (n + 1))) ∈ G.edges, (∃ q : Fin n → ℤ",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The prefix index n−1 has n ≥ 2 and FY unit minus one has u ≥ 1. All report differences are signed integers."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 135,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.optFrac",
+      "snippet": "noncomputable def optFrac {n : ℕ} (G : SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) : ℝ := sInf {c : ℝ | ∃ α : Fin n → G.Edge → ℝ, IsFeasibleF",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "A spanning tree containing FY supplies a feasible real array by casting its integer flow. Nonnegative weights bound all maximum costs below by zero. The limit claims use this only eventually for positive M."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 134,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.optFree",
+      "snippet": "(fun r : Fin n => sInf {c : ℝ | ∃ α : G.Edge → ℝ, IsUnbiased G r α ∧ weightedL1 ε α = c})",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Connectivity gives a path flow for each row, and nonnegative widths give lower bound zero. C6 only uses the meaningful positive-M portion of each filter."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 136,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.optInt",
+      "snippet": "noncomputable def optInt {n : ℕ} (G : SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) : ℝ := sInf {c : ℝ | ∃ β : Fin n → G.Edge → ℤ, IsFeasibleIn",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "In a connected graph the FY edge extends to a spanning tree. Its signed path coefficients give a feasible integer estimator. Nonnegative widths bound every maximum row cost below by zero, even if some widths vanish."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 138,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.optTree",
+      "snippet": "noncomputable def optTree {n : ℕ} (G : SpanGraph n) (ε : G.Edge → ℝ) (hn : 0 < n) : ℝ := sInf {c : ℝ | ∃ T : Finset G.Edge, IsFYSpanningTree",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "FY extends to a spanning tree in a connected graph. The eligible subsets are finite and nonempty, so the real infimum is attained."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 282,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.prefixFinalWitnessEps",
+      "snippet": "(e : (prefixFinalWitnessGraph n hn).Edge) : ℝ := if e.1.1.val = 0 ∧ e.1.2.val = n - 1 then εMax else εMin",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The graph and weight parameters require n ≥ 3. The coarse candidate n−1 is a genuine prefix endpoint below n."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 234,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.prefixFinalWitnessGraph",
+      "snippet": "((⟨n - 2, Nat.lt_succ_of_le (Nat.sub_le n 2)⟩ : Fin (n + 1)), (⟨n - 1, Nat.lt_succ_of_le (Nat.sub_le n 1)⟩ : Fin (n + 1)))",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both n−2 and n−1 are positive increasing vertices at n ≥ 3. At the threshold the extra edge is (1,2)."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 258,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.prefixMidWitnessGraph",
+      "snippet": "⟨⟨n - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 3) hn) Nat.zero_lt_one⟩, Finset.mem_univ _, Prod.ext rfl (Fin.ext (Nat.sub_add_can",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The membership proof takes n−1 in Fin n with n ≥ 4. Its successor is exactly the last vertex, establishing FY membership."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 471,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.price_of_conservation_dichotomy",
+      "snippet": "(fun r : Fin n => undirDistWithoutFY G (withFYWeight G ε₀ 1) r.castSucc r.succ) ∧ M / (n : ℝ) ≤",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Real n ≥ 2. For every M>0, positive weights give optFree>0 by C1 and the positive distance between distinct vertices. Both filters eventually have M>0. The quarterly denominator is 2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 482,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.price_of_conservation_dichotomy",
+      "snippet": "(Nat.lt_of_lt_of_le Nat.zero_lt_two hn) = M / (n : ℝ) + 2 - 2 / (n : ℝ)) ∧ optFrac (cycleSpanGraph 4 (Nat.le_add_left 2 2))",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The closed form and limit subtract in ℝ. At n=4 the constant term equals 3/2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 290,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.rhuArcWeight",
+      "snippet": "| Sum.inl e => y e + (((u e - 1) / 2 : ℕ) : ℤ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both orientations use division by natural 2 to implement the two floor allowances. At u=2 these are zero forward and one backward."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 290,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.rhuArcWeight",
+      "snippet": "| Sum.inl e => y e + (((u e - 1) / 2 : ℕ) : ℤ)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The forward numerator u−1 is guarded by u ≥ 1, including the concrete all-unit sign tests. Backward negation acts on integer y."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 287,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.roundHalfUp",
+      "snippet": "def roundHalfUp (u : ℕ) (x : ℤ) : ℤ := (u : ℤ) * Int.ediv (x + ((u / 2 : ℕ) : ℤ)) (u : ℤ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "Int.ediv",
+        "Int.ediv at HAdd.hAdd"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The quantization divisor u is positive by hypothesis or a positive concrete unit. Floor(u/2) is computed first. Euclidean division with positive u gives the correct negative tie, for example −500 maps to 0 at u=1000."
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.simBK",
+      "details": [
+        "Int.ediv",
+        "Int.ediv at HAdd.hAdd"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ],
+      "justification": "The candidate B⁰=1 divides every integer, so each inferred scale is at least one. Both Euclidean divisors are the same positive 2u, even at zero or negative input."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 112,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.spanVal",
+      "snippet": "def spanVal {n : ℕ} (q : Fin n → ℝ) (e : Fin (n + 1) × Fin (n + 1)) : ℝ := cumPotential q e.2 - cumPotential q e.1",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The two cumulative potentials are real sums. Their difference keeps the sign, for instance a single −2 atom gives span value −2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 410,
+      "kind": "division_operator",
+      "declaration": "IntervalFlowRoundingGap.universal_lower_bounds_and_conserved_optima_existence",
+      "snippet": "(contractMap (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) r.succ)) / (n : ℝ)) ≤ optFrac G ε (Nat.lt_of_lt_of_le Nat.zero_lt_two hn)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The averaged bound uses real division by n with n ≥ 2. Quotient contraction leaves n vertices and the sum contains all n links."
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "IntervalFlowRoundingGap.worstCaseErr",
+      "details": [
+        "iSup"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ],
+      "justification": "The pair y=0,q=0 exists for nonnegative widths. Inconsistent reports and infeasible q contribute empty inner suprema equal to bottom. Unbounded errors yield ∞ in ENNReal."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 127,
+      "kind": "nat_truncating_sub",
+      "declaration": "IntervalFlowRoundingGap.worstCaseErr",
+      "snippet": "(q : Fin n → ℝ) (_ : q ∈ FeasibleFlowPolytope G ε y), ENNReal.ofReal |qHat y - q r|",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both estimates and flows are real. The absolute value converts signed residuals to nonnegative inputs for ofReal without loss."
+    }
+  ]
+}

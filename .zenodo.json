@@ -1,0 +1,112 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact Integrality Gap of Conserved Minimax Rounding Disaggregation on Interval-Flow Accounting Graphs",
+  "description": "Fix a connected simple span graph G=({0,…,n},E) with n≥2, full-year edge e_FY=(0,n), and half-widths ε:E→ℝ_{≥0}. Edge reports carry closed-box additive noise. We minimize worst-case error over the box among unbiased linear estimators of period totals that conserve the full-year report exactly; integrality means integer estimator coefficients. Three results are quantified. First, OPT_free ≤ OPT_frac ≤ OPT_int ≤ OPT_tree and n·OPT_frac ≥ ε(e_FY)+∑_r d_r, where the d_r are consecutive quotient distances on G′=G/{0,n}. Second, lifting any minimum spanning tree T′ of G′ gives OPT_tree ≤ n·OPT_frac-δ_max with δ_max=max_r d_r, and a five-edge graph has OPT_int=6<7=OPT_tree. Third, on C_{n+1} with unit atomic half-widths and full-year half-width M>0, OPT_int=OPT_tree=M+n-1 and OPT_frac=(M+2n-2)/n, so the integrality-gap supremum n over positive half-widths is sharp. Further results cover the bridge dichotomy, semiannual relief, greedy-prefix ratios, round-half-up consistency, and tolerance drift. Lean 4 verifies 12 of 12 compared results (nine main theorems, three propositions). Companion page and archive: https://mathdiscoveries.org/results/interval-flow-rounding-gap",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "combinatorial optimization",
+    "integrality gap",
+    "temporal disaggregation",
+    "minimum spanning tree",
+    "total unimodularity",
+    "round-half-up consistency"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/interval-flow-rounding-gap",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1910.03625",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jmaa.2020.124338",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0004-3702(91)90006-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.dam.2004.01.007",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/01621459.1987.10478456",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0041-5553(71)90017-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/bf02216926",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/01621459.1971.10482227",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/01621459.2018.1448825",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.ejor.2022.11.035",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2511.17275",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S0004972715000088",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1401.0432",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1504.04931",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/1806689.1806699",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00453-021-00817-8",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Generated and checked by AI systems directed by the author. Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+}

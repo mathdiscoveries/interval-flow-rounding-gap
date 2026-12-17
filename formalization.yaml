@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Integrality Gap of Conserved Minimax Rounding Disaggregation on Interval-Flow Accounting Graphs"
+  description: "Fix a connected simple span graph G=({0,…,n},E) with n≥2, full-year edge e_FY=(0,n), and half-widths ε:E→ℝ_{≥0}. Edge reports carry closed-box additive noise. We minimize worst-case error over the box among unbiased linear estimators of period totals that conserve the full-year report exactly; integrality means integer estimator coefficients. Three results are quantified. First, OPT_free ≤ OPT_frac ≤ OPT_int ≤ OPT_tree and n·OPT_frac ≥ ε(e_FY)+∑_r d_r, where the d_r are consecutive quotient distances on G′=G/{0,n}. Second, lifting any minimum spanning tree T′ of G′ gives OPT_tree ≤ n·OPT_frac-δ_max with δ_max=max_r d_r, and a five-edge graph has OPT_int=6<7=OPT_tree. Third, on C_{n+1} with unit atomic half-widths and full-year half-width M>0, OPT_int=OPT_tree=M+n-1 and OPT_frac=(M+2n-2)/n, so the integrality-gap supremum n over positive half-widths is sharp. Further results cover the bridge dichotomy, semiannual relief, greedy-prefix ratios, round-half-up consistency, and tolerance drift. Lean 4 verifies 12 of 12 compared results (nine main theorems, three propositions). Companion page and archive: https://mathdiscoveries.org/results/interval-flow-rounding-gap"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.OC", "math.CO", "q-fin.EC"]
+  msc2020: ["90C27", "90C10", "05C05", "91G99"]
+
+sources:
+  - title: "Exact Integrality Gap of Conserved Minimax Rounding Disaggregation on Interval-Flow Accounting Graphs"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/interval-flow-rounding-gap"
+    type: paper
+    location: "https://mathdiscoveries.org/results/interval-flow-rounding-gap"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion write-up and archive. Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations in Solution.lean and the audited library use zero sorry, zero native_decide, and standard axioms only, checked locally with the Lean 4 comparator tool against Challenge.lean). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "On relations between transportation cost spaces and l_1"
+    authors:
+      - "Sofiya Ostrovska"
+      - "Mikhail I. Ostrovskii"
+    id: "https://arxiv.org/abs/1910.03625"
+    type: paper
+    location: "https://arxiv.org/abs/1910.03625"
+    relationship: background
+    note: "arXiv:1910.03625 (2019); published JMAA 491(2) (2020), 124338; bibliographic record and indexed summary checked. Characterizes weighted graph flow quotients by cycle space and shortest-path norms for single source-sink demands, covering the single-period foundational mechanism recalled in Proposition 3 (claim C1) without coupled full-year conservation or the factor-n integrality gap."
+  - title: "On relations between transportation cost spaces and l_1"
+    authors:
+      - "Sofiya Ostrovska"
+      - "Mikhail I. Ostrovskii"
+    id: "https://doi.org/10.1016/j.jmaa.2020.124338"
+    type: paper
+    location: "https://doi.org/10.1016/j.jmaa.2020.124338"
+    relationship: background
+    note: "Journal of Mathematical Analysis and Applications 491(2) (2020), 124338 (published version of arXiv:1910.03625); Crossref metadata and arXiv abstract checked, paywalled journal PDF unread. Characterizes weighted graph flow quotients by cycle space and shortest-path norms for single source-sink demands, crediting the single-period foundational mechanism recalled in Proposition 3 (claim C1)."
+  - title: "Temporal constraint networks"
+    authors:
+      - "Rina Dechter"
+      - "Itay Meiri"
+      - "Judea Pearl"
+    id: "https://doi.org/10.1016/0004-3702(91)90006-6"
+    type: paper
+    location: "https://doi.org/10.1016/0004-3702(91)90006-6"
+    relationship: background
+    note: "Artificial Intelligence 49(1-3) (1991), 61-95; secondary and indexed full-text summary checked. Establishes Simple Temporal Network consistency via negative-cycle freedom and feasible projection intervals via shortest directed paths, directly covering the foundational STP mechanism recalled in Proposition 4 (claim C2) and reused in Theorems 14 and 15 (claims C9 and C10) after exact round-half-up cell translation."
+  - title: "Cluster graph modification problems"
+    authors:
+      - "Ron Shamir"
+      - "Roded Sharan"
+      - "Dekel Tsur"
+    id: "https://doi.org/10.1016/j.dam.2004.01.007"
+    type: paper
+    location: "https://doi.org/10.1016/j.dam.2004.01.007"
+    relationship: background
+    note: "Discrete Applied Mathematics 144(1-2) (2004), 173-182; secondary and indexed summary checked. Standard P_3-free characterization of cluster graphs, recalled and applied in Proposition 18 (claim C12) to priority-order dependence of greedy clique partitioning under the divisibility-based multi-scale tolerance relation."
+  - title: "A Constructive Procedure for Unbiased Controlled Rounding"
+    authors:
+      - "Lawrence H. Cox"
+    id: "https://doi.org/10.1080/01621459.1987.10478456"
+    type: paper
+    location: "https://doi.org/10.1080/01621459.1987.10478456"
+    relationship: background
+    note: "Journal of the American Statistical Association 82(398) (1987), 520-524; abstract and bibliographic record checked, paywalled full text unread. Rounds tabular data cells via network flows preserving subtotals rather than optimizing linear vs integer disaggregation estimator matrices under worst-case l_{1,eps} rounding error."
+  - title: "On the optimality of linear methods for operator approximation in convex classes of functions"
+    authors:
+      - "Nikolai S. Bakhvalov"
+    id: "https://doi.org/10.1016/0041-5553(71)90017-6"
+    type: paper
+    location: "https://doi.org/10.1016/0041-5553(71)90017-6"
+    relationship: background
+    note: "USSR Computational Mathematics and Mathematical Physics 11(4) (1971), 244-249; Crossref metadata checked, paywalled full text unread. Establishes the Smolyak-Bakhvalov optimal-recovery principle for linear functionals on centrally symmetric convex sets."
+  - title: "Controlled rounding for tables with subtotals"
+    authors:
+      - "Lawrence H. Cox"
+      - "John A. George"
+    id: "https://doi.org/10.1007/bf02216926"
+    type: paper
+    location: "https://doi.org/10.1007/bf02216926"
+    relationship: background
+    note: "Annals of Operations Research 20(1) (1989), 141-157; Crossref and zbMATH metadata checked, paywalled full text unread. Extends network-flow controlled rounding to tables with subtotals, contrasted with fixed conserved estimator-matrix minimax gaps."
+  - title: "Adjustment of Monthly or Quarterly Series to Annual Totals: An Approach Based on Quadratic Minimization"
+    authors:
+      - "Frank T. Denton"
+    id: "https://doi.org/10.1080/01621459.1971.10482227"
+    type: paper
+    location: "https://doi.org/10.1080/01621459.1971.10482227"
+    relationship: background
+    note: "Journal of the American Statistical Association 66(333) (1971), 99-102; Crossref metadata checked, paywalled full text unread. Classical quadratic benchmarking of sub-annual series to annual totals, distinct from worst-case rounding-error minimax disaggregation."
+  - title: "Optimal Forecast Reconciliation for Hierarchical and Grouped Time Series Through Trace Minimization"
+    authors:
+      - "Shanika L. Wickramasuriya"
+      - "George Athanasopoulos"
+      - "Rob J. Hyndman"
+    id: "https://doi.org/10.1080/01621459.2018.1448825"
+    type: paper
+    location: "https://doi.org/10.1080/01621459.2018.1448825"
+    relationship: background
+    note: "Journal of the American Statistical Association 114(526) (2019), 804-819; bibliographic record and abstract checked, paywalled full text unread. Minimizes L2 covariance trace (MinT) over unbiased coherent projections rather than worst-case box-error l_{1,eps} minimax and integer-coefficient vs fractional-coefficient estimator gaps."
+  - title: "Optimal reconciliation with immutable forecasts"
+    authors:
+      - "Bohan Zhang"
+      - "Yanfei Kang"
+      - "Anastasios Panagiotelis"
+      - "Feng Li"
+    id: "https://doi.org/10.1016/j.ejor.2022.11.035"
+    type: paper
+    location: "https://doi.org/10.1016/j.ejor.2022.11.035"
+    relationship: background
+    note: "European Journal of Operational Research 308(2) (2023), 650-660; bibliographic record and abstract checked, paywalled full text unread. Freezes selected aggregate forecasts under L2 reconciliation rather than worst-case rounding half-width minimax and exact integer vs spanning-tree vs fractional estimator gaps."
+  - title: "Automobile demand forecasting: Spatiotemporal and hierarchical modeling, life cycle dynamics, and user-generated online information"
+    authors:
+      - "Tom Nahrendorf"
+      - "Stefan Minner"
+      - "Helfried Binder"
+      - "Richard Zinck"
+    id: "https://arxiv.org/abs/2511.17275"
+    type: paper
+    location: "https://arxiv.org/abs/2511.17275"
+    relationship: background
+    note: "arXiv:2511.17275 (2025); open-access arXiv metadata and abstract checked. Uses mixed-integer linear programming reconciliation for integer demand forecasts and addresses rounding bias rather than analyzing fixed conserved linear estimator matrices and the sharp factor-n minimax integrality gap."
+  - title: "Hyperplanes of finite-dimensional normed spaces with the maximal relative projection constant"
+    authors:
+      - "Tomasz Kobos"
+    id: "https://doi.org/10.1017/S0004972715000088"
+    type: paper
+    location: "https://doi.org/10.1017/S0004972715000088"
+    relationship: background
+    note: "Bulletin of the Australian Mathematical Society 91(3) (2015), 447-463; Crossref metadata and published abstract checked. Studies the equality case of Bohnenblust's classical 2 - 2/n upper bound on relative projection constants for codimension-one subspaces, attained on the zero-sum hyperplane in l_infty^n and recovered in the M -> 0+ limit of Theorem 9(2) (claim C6)."
+  - title: "On Minimum Average Stretch Spanning Trees in Polygonal 2-trees"
+    authors:
+      - "N. S. Narayanaswamy"
+      - "G. Ramakrishna"
+    id: "https://arxiv.org/abs/1401.0432"
+    type: paper
+    location: "https://arxiv.org/abs/1401.0432"
+    relationship: background
+    note: "arXiv:1401.0432 (2014); open-access arXiv metadata and abstract checked. Minimizes average stretch over spanning trees of unweighted graphs rather than coupled conserved minimax l_{1,eps} disaggregation."
+  - title: "Rooted Cycle Bases"
+    authors:
+      - "David Eppstein"
+      - "J. Michael McCarthy"
+      - "Brian E. Parrish"
+    id: "https://arxiv.org/abs/1504.04931"
+    type: paper
+    location: "https://arxiv.org/abs/1504.04931"
+    relationship: background
+    note: "arXiv:1504.04931 (2015); open-access arXiv metadata and abstract checked. Studies cycle bases sharing a root edge rather than conserved minimax disaggregation and the contracted-MST upper bound."
+  - title: "Subgraph sparsification and nearly optimal ultrasparsifiers"
+    authors:
+      - "Alexandra Kolla"
+      - "Yury Makarychev"
+      - "Amin Saberi"
+      - "Shang-Hua Teng"
+    id: "https://doi.org/10.1145/1806689.1806699"
+    type: paper
+    location: "https://doi.org/10.1145/1806689.1806699"
+    relationship: background
+    note: "STOC 2010, 57-66; bibliographic record and snippet checked, paywalled full text unread. Uses low-stretch spanning trees for spectral sparsifiers rather than conserved multi-period l_{1,eps} minimax disaggregation."
+  - title: "Cluster deletion on interval graphs and split related graphs"
+    authors:
+      - "Athanasios L. Konstantinidis"
+      - "Charis Papadopoulos"
+    id: "https://doi.org/10.1007/s00453-021-00817-8"
+    type: paper
+    location: "https://doi.org/10.1007/s00453-021-00817-8"
+    relationship: background
+    note: "Algorithmica 83 (2021), 2018-2046; bibliographic record and snippet checked, paywalled full text unread. Uses the standard P_3-free characterization of cluster graphs as background."
+
+related_formalizations: []
+
+status:
+  scope: "Pure-kernel Lean 4 formalization (Solution.lean and the audited library have zero sorry, zero native_decide, and standard axioms only; local replay compares Solution.lean against Challenge.lean via comparator.json). Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations) of the companion write-up."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems operated by the author"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery, dual-blind falsification, and pure-kernel Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems operated by the author"
+  notes: "In addition to local mechanical kernel checking via lake build, IntervalFlowRoundingGap/Verify.lean (131 audited library declarations with zero sorry, zero native_decide, and standard axioms only), and local comparator replay against Challenge.lean via comparator.json, an automated statement-fidelity assessment recorded in the companion archive (https://mathdiscoveries.org/results/interval-flow-rounding-gap) examined all 112 project-local definitions, all 12 compared theorems, all 12 hypothesis-satisfiability witnesses plus 12 affirmative/negative definition test suites in IntervalFlowRoundingGap/Sanity.lean, and all 59 merged static/kernel footgun flags by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (12 of 12 exact, 0 blocking findings). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "IntervalFlowRoundingGap"
+  theorems:
+    - name: "unbiased_flow_correspondence_and_unconstrained_minimax"
+      informal: "Claim C1 / Proposition 3 (Foundational: unbiased flow-estimator correspondence and unconstrained minimax optimality): linear unbiasedness equals unit (r-1 -> r)-flow, worst-case error equals weighted l_1 norm for unbiased rows, full-year conservation equals sum_s alpha_s = 1_{e_FY}, and unconstrained minimax equals dist_{G,eps}(r-1, r) attained by every shortest eps-path walk flow, giving OPT_free = max_r dist_{G,eps}(r-1, r)."
+    - name: "chebyshev_radius_and_nonlinear_minimax"
+      informal: "Claim C2 / Proposition 4 (Foundational: data-adaptive Chebyshev radius and nonlinear unconstrained minimax equivalence): consistency iff no negative directed cycle in D(y, eps); for consistent y, exact projection interval [-d^+(r, r-1), d^+(r-1, r)] with pointwise optimal Chebyshev midpoint and radius <= dist_{G,eps}(r-1, r) (equal at y = 0); global nonlinear minimax worst-case error equals dist_{G,eps}(r-1, r) attained by every shortest-path linear estimator."
+    - name: "universal_lower_bounds_and_conserved_optima_existence"
+      informal: "Claim C3 / Theorem 5 (Universal lower bounds and existence of conserved optima): for connected G (n >= 2) and eps >= 0, T_FY(G) is nonempty, tree estimators lie in {-1,0,1}, OPT_tree is attained and OPT_free <= OPT_frac <= OPT_int <= OPT_tree (with OPT_frac and OPT_int attained for eps > 0), every feasible fractional estimator satisfies the e_FY column bound and contracted quotient unit-flow bound, yielding OPT_frac >= max(OPT_free, (eps(e_FY) + sum_r dist_{G'}(pi(r-1), pi(r))) / n)."
+    - name: "contracted_mst_upper_bound_and_separation"
+      informal: "Claim C4 / Theorem 6 (Main Theorem A: contracted-MST constructive upper bound and 5-edge separation): for connected G (n >= 2), eps >= 0, and any MST T' of G' = G/{0, n}, T = T' U {e_FY} in T_FY(G) satisfies w(T') <= sum_r d_r - delta_max <= ((n-1)/n) sum_r d_r, OPT_int <= OPT_tree <= treeCost(T) <= eps(e_FY) + w(T') <= n * OPT_frac - delta_max <= n * OPT_frac - delta_avg (< n * OPT_frac when eps > 0), and on the 5-edge unicyclic quarterly graph with weights (1,2,5,1,1), OPT_int = 6 < 7 = OPT_tree."
+    - name: "cycle_sharpness_and_nonlinear_conserved_bound"
+      informal: "Claim C5 / Theorem 8 (Main Theorem B: exact sharpness of integrality gap n on C_{n+1} and nonlinear conserved lower bound): on C_{n+1} with unit atomic half-widths and full-year half-width M > 0, OPT_int = OPT_tree = M + n - 1, OPT_frac = (M + 2(n-1))/n uniquely attained among linear conserved estimators by equal-split k_r = 1/n, no arbitrary nonlinear conserved estimator beats (M + 2(n-1))/n, and sup (OPT_int / OPT_frac) = sup (OPT_tree / OPT_frac) = n over all connected G and eps > 0 (attained at zero atomic weights)."
+    - name: "price_of_conservation_dichotomy"
+      informal: "Claim C6 / Theorem 9 (Exact price of full-year conservation dichotomy): as M = eps(e_FY) -> infty with fixed positive non-FY half-widths, OPT_frac / OPT_free -> infty if e_FY is not a bridge and -> 1 if e_FY is a bridge; on C_{n+1} with unit atomic half-widths, OPT_free = 1 and OPT_frac / OPT_free = M/n + 2 - 2/n (giving 503/2 at n = 4, M = 1000 and converging to 2 - 2/n as M -> 0+)."
+    - name: "cut_edge_collapse_and_semiannual_relief"
+      informal: "Claim C7 / Theorem 10 (Cut-edge collapse criterion and exact semiannual-relief certificate): when e_FY is a bridge of connected G (n >= 2, eps >= 0) separating V into the 0-component S of G \\ {e_FY} and V \\ S (containing n), every unbiased linear estimator row has alpha^(r)(e_FY) forced to the signed cut-crossing difference 1_S(r-1) - 1_S(r) in {-1, 0, 1}, yielding eps(e_FY) <= OPT_free <= OPT_frac (and strict eps(e_FY) < OPT_free <= OPT_frac whenever eps > 0) and eps(e_FY) + dist_{G\\{e_FY}}(0, n-1) <= OPT_free <= OPT_frac when deg(n) = 1; on the quarterly witness E_0 all four optima equal 501,000 vs greedy 1,000,000, and adding fine semiannual (2,4) drops OPT_free to 1,000, preserves OPT_int = OPT_tree = 501,000, and drops OPT_frac to 50,450,800/401."
+    - name: "greedy_prefix_suboptimality_and_incompleteness"
+      informal: "Claim C8 / Theorem 12 (Exact symbolic worst-case suboptimality and incompleteness of greedy cumulative-prefix derivation): for 0 < epsMin <= epsMax (R = epsMax/epsMin), over connected graphs with edge weights in [epsMin, epsMax] and a missing period where greedy derivation succeeds, worst-case ratios are exactly max(1, (R+1)/3) for missing Q_n on prefix-quarter graphs (n >= 3), max(1, R/2) across all missing periods on prefix-quarter graphs (n >= 4), and (n/2)*R on general simple span graphs (n >= 4), each with explicit attaining witnesses; separately, on the connected suffixStarGraph (n >= 3), greedy derivation fails on every nonfinal period despite an exact two-edge unbiased suffix difference."
+    - name: "half_open_round_half_up_cycle_consistency"
+      informal: "Claim C9 / Theorem 14 (Exact half-open round-half-up integer cycle consistency): for connected G (n >= 2), positive integer units u >= 1, and grid-aligned integer reports y in prod_e u_e Z, exact Euclidean/rational floor identity for roundHalfUp, signed integer flow consistency iff every directed cycle in G^<-> satisfies bwdYSum - fwdYSum <= fwdBSum + bwdASum, exact odd/even tightening Delta_box(C) = #(fwd even >= 2) + (1/2) #(odd), and on mixed-scale quarterly C_5 grid-aligned consistency iff discrepancy lies in [-1000, 998]."
+    - name: "nonneg_integer_consistency_and_sign_gate_failures"
+      informal: "Claim C10 / Theorem 15 (Non-negative integer flow consistency and failure modes of naive sign-gate checking): for grid-aligned reports, full and root-deleted incidence matrices of D_{>=0}(y, u) are totally unimodular, non-negative integer consistency holds iff no negative integer cycle exists in D_{>=0}(y, u), necessary negative-difference threshold when (0, n-1) in E, and explicit connected quarterly witnesses for false refusal (q_hat_4 = -200,000 yet feasible) and cycle/monotonicity false acceptance."
+    - name: "multiscale_tolerance_transitivity_and_drift"
+      informal: "Claim C11 / Theorem 17 (Exact multi-scale tolerance-graph transitivity dichotomy, zero absorption, and maximum 2-step positive drift): for even B >= 2 and K >= 1 (U = B^K), simBK is reflexive and symmetric, transitive iff (B, K) = (2, 1), has exact zero neighborhood [-U/2, U/2 - 1] with incompatible positive chain 1 ~ 0 ~ (U/2 - 1) for U >= 6, and exact maximum positive 2-step multiplicative drift 3 - 2/U (B >= 4 even), 4 (B = 2, K >= 2), and 2 (B = 2, K = 1)."
+    - name: "greedy_clique_partition_cluster_characterization"
+      informal: "Claim C12 / Proposition 18 (Order-dependence characterization of greedy clique tag partitioning): unordered greedy clique partition is priority-order independent iff the finite simple graph is a cluster graph (P_3-free), with explicit 3-tag positive (B >= 4, ratio 3 - 2/U) and zero-bridge (U >= 6, ratio U/2 - 1) induced-P_3 realizations under tagCompatAdj."

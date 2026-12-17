@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "IntervalFlowRoundingGap.unbiased_flow_correspondence_and_unconstrained_minimax",
+    "IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax",
+    "IntervalFlowRoundingGap.universal_lower_bounds_and_conserved_optima_existence",
+    "IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation",
+    "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
+    "IntervalFlowRoundingGap.price_of_conservation_dichotomy",
+    "IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief",
+    "IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness",
+    "IntervalFlowRoundingGap.half_open_round_half_up_cycle_consistency",
+    "IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures",
+    "IntervalFlowRoundingGap.multiscale_tolerance_transitivity_and_drift",
+    "IntervalFlowRoundingGap.greedy_clique_partition_cluster_characterization"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}
