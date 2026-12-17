@@ -6,7 +6,7 @@
       "path": "IntervalFlowRoundingGap/fidelity.json",
       "source_sha256": "338574c94c2140a9fc48050e48a136cbfa7cbe684a73318b1e687461ee00da3a",
       "source_lines": 2441,
-      "reader_sha256": "8a6e61846956a29531f3ca713c7eaab1a3330e77077aa26eca7ce5bc92a54519",
+      "reader_sha256": "20e8465ad40c060401a4cf33b4be510f73bf4d5bf3953d60f0aaf345a0687912",
       "reader_lines": 2270,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
@@ -20,17 +20,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "a26ed7afe82c8741175b09a3967c24ec900b3aa3cd527fdd4bb24d30b63c0d84",
+      "source_sha256": "7f28fa16fea64acd9839f6b9c34aea326bb3d8acbfbc7fdcc8139be780da6c6e",
       "source_lines": 64,
-      "reader_sha256": "f3b479e304446683efd2dd1dcf4a81e10ce68b20e1d5a1a1d3c9767bb836c9e6",
+      "reader_sha256": "68c4ed831ce35faab65e3f8c1c1c2f45323a79bf9180945d45af97326fca8ac1",
       "reader_lines": 66,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "be9e5db05986ea020562abf950852daf920bc42accfecd070a5630ee0d75191e",
+      "source_sha256": "4a4f27792c5b8d013a7a7d22247199b9745323ade31b1fe23c8648f787caf7c4",
       "source_lines": 235,
-      "reader_sha256": "60b5878c938befe11f764127b0ce08b15d9b4add2638e4d6ad38615cd9061720",
+      "reader_sha256": "2d7b32c8445b8a20849fc0fc04ba679928a597b780c720bad8a9661b02c13f58",
       "reader_lines": 235,
       "summary": "standalone reader metadata export"
     }

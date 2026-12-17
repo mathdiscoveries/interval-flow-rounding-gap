@@ -178,7 +178,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Pure-kernel Lean 4 formalization (Solution.lean and the audited library have zero sorry, zero native_decide, and standard axioms only; local replay compares Solution.lean against Challenge.lean via comparator.json). Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations) of the companion write-up."
+  scope: "Pure-kernel Lean 4 formalization (Solution.lean and the audited library have zero sorry, zero native_decide, and standard axioms only; local replay compares Solution.lean against Challenge.lean via comparator.json). Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations) of the companion write-up. Claims C1 and C2 require strictly positive edge half-widths eps > 0 (excluding zero-width exact-report edges), whereas C3, C4, and C7 admit nonnegative half-widths eps >= 0 (with strict eps > 0 where explicitly stated)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -198,7 +198,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None."
+  divergences: "None; C1 and C2 require strictly positive edge half-widths eps > 0 in both the companion write-up and Challenge.lean (excluding zero-width exact-report edges), whereas C3, C4, and C7 admit nonnegative half-widths eps >= 0."
 
 review:
   status: agent-reviewed
@@ -210,9 +210,9 @@ alignment:
   namespace: "IntervalFlowRoundingGap"
   theorems:
     - name: "unbiased_flow_correspondence_and_unconstrained_minimax"
-      informal: "Claim C1 / Proposition 3 (Foundational: unbiased flow-estimator correspondence and unconstrained minimax optimality): linear unbiasedness equals unit (r-1 -> r)-flow, worst-case error equals weighted l_1 norm for unbiased rows, full-year conservation equals sum_s alpha_s = 1_{e_FY}, and unconstrained minimax equals dist_{G,eps}(r-1, r) attained by every shortest eps-path walk flow, giving OPT_free = max_r dist_{G,eps}(r-1, r)."
+      informal: "Claim C1 / Proposition 3 (Foundational: unbiased flow-estimator correspondence and unconstrained minimax optimality): for connected G (n >= 2) and strictly positive edge half-widths eps > 0 (excluding zero-width exact-report edges), linear unbiasedness equals unit (r-1 -> r)-flow, worst-case error equals weighted l_1 norm for unbiased rows, full-year conservation equals sum_s alpha_s = 1_{e_FY}, and unconstrained minimax equals dist_{G,eps}(r-1, r) attained by every shortest eps-path walk flow, giving OPT_free = max_r dist_{G,eps}(r-1, r)."
     - name: "chebyshev_radius_and_nonlinear_minimax"
-      informal: "Claim C2 / Proposition 4 (Foundational: data-adaptive Chebyshev radius and nonlinear unconstrained minimax equivalence): consistency iff no negative directed cycle in D(y, eps); for consistent y, exact projection interval [-d^+(r, r-1), d^+(r-1, r)] with pointwise optimal Chebyshev midpoint and radius <= dist_{G,eps}(r-1, r) (equal at y = 0); global nonlinear minimax worst-case error equals dist_{G,eps}(r-1, r) attained by every shortest-path linear estimator."
+      informal: "Claim C2 / Proposition 4 (Foundational: data-adaptive Chebyshev radius and nonlinear unconstrained minimax equivalence): for connected G (n >= 2) and strictly positive edge half-widths eps > 0 (excluding zero-width exact-report edges), consistency iff no negative directed cycle in D(y, eps); for consistent y, exact projection interval [-d^+(r, r-1), d^+(r-1, r)] with pointwise optimal Chebyshev midpoint and radius <= dist_{G,eps}(r-1, r) (equal at y = 0); global nonlinear minimax worst-case error equals dist_{G,eps}(r-1, r) attained by every shortest-path linear estimator."
     - name: "universal_lower_bounds_and_conserved_optima_existence"
       informal: "Claim C3 / Theorem 5 (Universal lower bounds and existence of conserved optima): for connected G (n >= 2) and eps >= 0, T_FY(G) is nonempty, tree estimators lie in {-1,0,1}, OPT_tree is attained and OPT_free <= OPT_frac <= OPT_int <= OPT_tree (with OPT_frac and OPT_int attained for eps > 0), every feasible fractional estimator satisfies the e_FY column bound and contracted quotient unit-flow bound, yielding OPT_frac >= max(OPT_free, (eps(e_FY) + sum_r dist_{G'}(pi(r-1), pi(r))) / n)."
     - name: "contracted_mst_upper_bound_and_separation"

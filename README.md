@@ -10,8 +10,8 @@ Companion write-up and archive: <https://mathdiscoveries.org/results/interval-fl
 
 All 12 declarations listed in `comparator.json` (claim IDs `C1`--`C12`, corresponding to nine main theorems and three foundational or applied propositions in the companion manuscript) are specified in `Challenge.lean` and proved in `IntervalFlowRoundingGap` (re-exported by `Solution.lean`):
 
-1. `C1` / `IntervalFlowRoundingGap.unbiased_flow_correspondence_and_unconstrained_minimax` *(Proposition 3, Foundational)*
-2. `C2` / `IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax` *(Proposition 4, Foundational)*
+1. `C1` / `IntervalFlowRoundingGap.unbiased_flow_correspondence_and_unconstrained_minimax` *(Proposition 3, Foundational; requires strictly positive edge half-widths `eps > 0`, excluding zero-width exact-report edges)*
+2. `C2` / `IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax` *(Proposition 4, Foundational; requires strictly positive edge half-widths `eps > 0`, excluding zero-width exact-report edges)*
 3. `C3` / `IntervalFlowRoundingGap.universal_lower_bounds_and_conserved_optima_existence` *(Theorem 5)*
 4. `C4` / `IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation` *(Theorem 6, Main Theorem A)*
 5. `C5` / `IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound` *(Theorem 8, Main Theorem B)*
@@ -32,7 +32,7 @@ All 12 declarations listed in `comparator.json` (claim IDs `C1`--`C12`, correspo
 - `comparator.json`: Lists all 12 compared declarations under permitted axioms `propext`, `Classical.choice`, and `Quot.sound` (`0 sorry` outside `Challenge.lean`, `0 native_decide`).
 - `IntervalFlowRoundingGap/Sanity.lean`: 24 named theorems: 6 affirmative and 6 negative definition test suites covering all 112 project-local definitions in `Challenge.lean`, plus 12 hypothesis-satisfiability (`_nonvacuous`) witnesses covering all 12 binder-bearing compared theorems.
 - `IntervalFlowRoundingGap/Verify.lean` and `IntervalFlowRoundingGap/axioms.out`: `#print axioms` reports for 131 explicitly listed public theorems and lemmas (12 compared + 119 supporting library lemmas, excluding `Sanity.lean`).
-- `IntervalFlowRoundingGap/receipt.json` and `IntervalFlowRoundingGap/fidelity.json`: Kernel-bound verification receipt and archived statement-fidelity assessment (`12 of 12` declarations exact, `0` blocking findings, `112 of 112` domain-model checks exact, `59 of 59` merged static/kernel footguns verified safe).
+- `IntervalFlowRoundingGap/receipt.json` and `IntervalFlowRoundingGap/fidelity.json`: Kernel-bound verification receipt and archived statement-fidelity assessment (`12 of 12` declarations exact, `0` blocking findings, `112 of 112` domain-model checks exact, `59 of 59` merged static/kernel footguns verified safe; `C1` and `C2` require strictly positive edge half-widths `eps > 0`, while `C3`, `C4`, and `C7` admit nonnegative `eps >= 0`).
 
 ## Build and Comparator Replay
 
