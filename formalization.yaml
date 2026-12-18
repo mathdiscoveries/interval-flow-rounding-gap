@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25362529"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion write-up and archive. Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations in Solution.lean and the audited library use zero sorry, zero native_decide, and standard axioms only, checked locally with the Lean 4 comparator tool against Challenge.lean). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/interval-flow-rounding-gap."
+    note: "Companion write-up and archive. Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations in Solution.lean and the audited library use zero sorry outside Challenge.lean's 12 intentional sorry placeholders, zero native_decide, and standard axioms only, checked locally with the Lean 4 comparator tool against Challenge.lean; official Palomar Comparator verification pending). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/interval-flow-rounding-gap."
   - title: "On relations between transportation cost spaces and l_1"
     authors:
       - "Sofiya Ostrovska"
@@ -178,7 +178,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Pure-kernel Lean 4 formalization (Solution.lean and the audited library have zero sorry, zero native_decide, and standard axioms only; local replay compares Solution.lean against Challenge.lean via comparator.json). Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations) of the companion write-up. Claims C1 and C2 require strictly positive edge half-widths eps > 0 (excluding zero-width exact-report edges), whereas C3, C4, and C7 admit nonnegative half-widths eps >= 0 (with strict eps > 0 where explicitly stated)."
+  scope: "Pure-kernel Lean 4 formalization (Solution.lean and the audited library have zero sorry outside Challenge.lean's 12 intentional sorry placeholders, zero native_decide, and standard axioms only; local replay compares Solution.lean against Challenge.lean via comparator.json, with official Palomar Comparator verification pending). Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations) of the companion write-up. Claims C1 and C2 require strictly positive edge half-widths eps > 0 (excluding zero-width exact-report edges), whereas C3, C4, and C7 admit nonnegative half-widths eps >= 0 (with strict eps > 0 where explicitly stated)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -204,7 +204,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems operated by the author"
-  notes: "In addition to local mechanical kernel checking via lake build, IntervalFlowRoundingGap/Verify.lean (131 audited library declarations with zero sorry, zero native_decide, and standard axioms only), and local comparator replay against Challenge.lean via comparator.json, an automated statement-fidelity assessment recorded in the companion archive (https://mathdiscoveries.org/results/interval-flow-rounding-gap) examined all 112 project-local definitions, all 12 compared theorems, all 12 hypothesis-satisfiability witnesses plus 12 affirmative/negative definition test suites in IntervalFlowRoundingGap/Sanity.lean, and all 59 merged static/kernel footgun flags by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (12 of 12 exact, 0 blocking findings). No human mathematician has yet refereed the proof."
+  notes: "In addition to local mechanical kernel checking via lake build, IntervalFlowRoundingGap/Verify.lean (131 audited library declarations with zero sorry outside Challenge.lean's 12 intentional sorry placeholders, zero native_decide, and standard axioms only), and local comparator replay against Challenge.lean via comparator.json (official Palomar Comparator verification pending), an automated statement-fidelity assessment recorded in IntervalFlowRoundingGap/fidelity.json and the companion archive (https://mathdiscoveries.org/results/interval-flow-rounding-gap) examined all 112 project-local definitions, all 12 compared theorems, all 12 hypothesis-satisfiability witnesses plus 12 affirmative/negative definition test suites in IntervalFlowRoundingGap/Sanity.lean, and all 59 merged static/kernel footgun flags by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (12 of 12 exact, 0 blocking findings). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "IntervalFlowRoundingGap"
