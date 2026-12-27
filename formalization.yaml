@@ -174,6 +174,79 @@ sources:
     location: "https://doi.org/10.1007/s00453-021-00817-8"
     relationship: background
     note: "Algorithmica 83 (2021), 2018-2046; bibliographic record and snippet checked, paywalled full text unread. Uses the standard P_3-free characterization of cluster graphs as background."
+  - title: "Hyperplanes of finite-dimensional normed spaces with the maximal relative projection constant"
+    authors:
+      - "Tomasz Kobos"
+    id: "https://doi.org/10.1017/S0004972715000088"
+    type: paper
+    location: "https://doi.org/10.1017/S0004972715000088"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bulletin of the Australian Mathematical Society 91(3) (2015), 447-463; Crossref metadata and published abstract checked. Studies the equality case of Bohnenblust's classical 2 - 2/n upper bound on relative projection constants for codimension-one subspaces, attained on the zero-sum hyperplane in l_infty^n and recovered in the M -> 0+ limit of Theorem 9(2) (claim C6). Published/alternate record: arXiv:1411.6214."
+  - title: "Cluster deletion on interval graphs and split related graphs"
+    authors:
+      - "Athanasios L. Konstantinidis"
+      - "Charis Papadopoulos"
+    id: "https://doi.org/10.1007/s00453-021-00817-8"
+    type: paper
+    location: "https://doi.org/10.1007/s00453-021-00817-8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Algorithmica 83 (2021), 2018-2046; bibliographic record and snippet checked, paywalled full text unread. Uses the standard P_3-free characterization of cluster graphs as background. Published/alternate record: arXiv:1904.09470."
+  - title: "Optimal reconciliation with immutable forecasts"
+    authors:
+      - "Bohan Zhang"
+      - "Yanfei Kang"
+      - "Anastasios Panagiotelis"
+      - "Feng Li"
+    id: "https://doi.org/10.1016/j.ejor.2022.11.035"
+    type: paper
+    location: "https://doi.org/10.1016/j.ejor.2022.11.035"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "European Journal of Operational Research 308(2) (2023), 650-660; bibliographic record and abstract checked, paywalled full text unread. Freezes selected aggregate forecasts under L2 reconciliation rather than worst-case rounding half-width minimax and exact integer vs spanning-tree vs fractional estimator gaps. Published/alternate record: arXiv:2204.09231."
+  - title: "An Efficient Incremental Simple Temporal Network Data Structure for Temporal Planning"
+    authors:
+      - "Andrea Micheli"
+    id: "arXiv:2212.07226"
+    type: paper
+    location: "https://arxiv.org/abs/2212.07226"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Discrete forecast reconciliation"
+    authors:
+      - "Bohan Zhang"
+      - "Anastasios Panagiotelis"
+      - "Yanfei Kang"
+    id: "arXiv:2305.18809"
+    type: paper
+    location: "https://arxiv.org/abs/2305.18809"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Cluster Deletion is as Hard to Approximate as Vertex Cover"
+    authors:
+      - "Yixin Cao"
+      - "Ying Xu"
+    id: "arXiv:2608.04883"
+    type: paper
+    location: "https://arxiv.org/abs/2608.04883"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Unbiased Matrix Rounding"
+    authors:
+      - "Benjamin Doerr"
+      - "Tobias Friedrich"
+      - "Christian Klein"
+      - "Ralf Osbild"
+    id: "arXiv:cs/0604068"
+    type: paper
+    location: "https://arxiv.org/abs/cs/0604068"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
