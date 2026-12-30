@@ -10,8 +10,8 @@ public import IntervalFlowRoundingGap
 /-!
 # Axiom Verification (`IntervalFlowRoundingGap.Verify`)
 
-Audits every public theorem and lemma in the import closure of `IntervalFlowRoundingGap`
-(including all 12 theorems compared in `comparator.json`) via `#print axioms`.
+Prints the axioms of each declaration explicitly listed below, among them all 12 theorems
+compared in `comparator.json`, via `#print axioms`.
 -/
 
 #print axioms IntervalFlowRoundingGap.DirWalk.arcs_append

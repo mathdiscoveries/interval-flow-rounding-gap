@@ -750,7 +750,8 @@ def simBK (B K : ℕ) (a b : ℤ) : Prop :=
   let u : ℤ := (max (inferredScale B K a) (inferredScale B K b) : ℕ)
   Int.ediv (2 * a + u) (2 * u) = Int.ediv (2 * b + u) (2 * u)
 
-/-- Exact maximum 2-step multiplicative drift on strictly positive integers under `∼_{B,K}`. -/
+/-- Closed form that, for even `B ≥ 2` and `K ≥ 1`, is the exact maximum 2-step multiplicative
+drift on strictly positive integers under `∼_{B,K}`. -/
 noncomputable def maxPosDrift (B K : ℕ) : ℝ :=
   if 4 ≤ B then 3 - 2 / ((B ^ K : ℕ) : ℝ)
   else if 2 ≤ K then 4

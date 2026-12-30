@@ -31,17 +31,8 @@ sources:
     id: "https://arxiv.org/abs/1910.03625"
     type: paper
     location: "https://arxiv.org/abs/1910.03625"
-    relationship: background
-    note: "arXiv:1910.03625 (2019); published JMAA 491(2) (2020), 124338; bibliographic record and indexed summary checked. Characterizes weighted graph flow quotients by cycle space and shortest-path norms for single source-sink demands, covering the single-period foundational mechanism recalled in Proposition 3 (claim C1) without coupled full-year conservation or the factor-n integrality gap."
-  - title: "On relations between transportation cost spaces and l_1"
-    authors:
-      - "Sofiya Ostrovska"
-      - "Mikhail I. Ostrovskii"
-    id: "https://doi.org/10.1016/j.jmaa.2020.124338"
-    type: paper
-    location: "https://doi.org/10.1016/j.jmaa.2020.124338"
-    relationship: background
-    note: "Journal of Mathematical Analysis and Applications 491(2) (2020), 124338 (published version of arXiv:1910.03625); Crossref metadata and arXiv abstract checked, paywalled journal PDF unread. Characterizes weighted graph flow quotients by cycle space and shortest-path norms for single source-sink demands, crediting the single-period foundational mechanism recalled in Proposition 3 (claim C1)."
+    relationship: adapts
+    note: "arXiv:1910.03625 (2019); published as Journal of Mathematical Analysis and Applications 491(2) (2020), 124338, doi:10.1016/j.jmaa.2020.124338. arXiv version 2 was read in full; the paywalled journal PDF is unread. Theorem 3.1 describes the transportation cost space of a finite metric space as weighted l_1 on the edges modulo the cycle space, so a single source-sink demand costs the least weighted l_1 norm among its unit flows. C1 (unbiased_flow_correspondence_and_unconstrained_minimax, Proposition 3) adapts this single-period mechanism and rederives the shortest-path optimum for a single unbiased estimator row on a connected span graph with n >= 2 and strictly positive half-widths: a linear row is unbiased for period r iff it is a unit (r-1 -> r)-flow, and the least worst-case error of an unbiased row is the shortest-path distance dist_{G,eps}(r-1, r). Lean proves this by vertex balances and shortest-path potentials and does not state the quotient theorem. The cited mechanism is without coupled full-year conservation or the factor-n integrality gap."
   - title: "Temporal constraint networks"
     authors:
       - "Rina Dechter"
@@ -50,8 +41,8 @@ sources:
     id: "https://doi.org/10.1016/0004-3702(91)90006-6"
     type: paper
     location: "https://doi.org/10.1016/0004-3702(91)90006-6"
-    relationship: background
-    note: "Artificial Intelligence 49(1-3) (1991), 61-95; secondary and indexed full-text summary checked. Establishes Simple Temporal Network consistency via negative-cycle freedom and feasible projection intervals via shortest directed paths, directly covering the foundational STP mechanism recalled in Proposition 4 (claim C2) and reused in Theorems 14 and 15 (claims C9 and C10) after exact round-half-up cell translation."
+    relationship: adapts
+    note: "Artificial Intelligence 49(1-3) (1991), 61-95; read in full in the reprint at https://ftp.cs.ucla.edu/pub/stat_ser/r113-L-reprint.pdf. Theorem 3.1, which the authors credit to Shostak, to Liao and Wong, and to Leiserson and Saxe, says that a Simple Temporal Problem is consistent iff its distance graph has no negative cycle. Corollaries 3.4 and 3.5 give the exact feasible intervals from shortest-path lengths. C2 (chebyshev_radius_and_nonlinear_minimax, Proposition 4) adapts both to closed-box reports. C9 (half_open_round_half_up_cycle_consistency, Theorem 14) and C10 (nonneg_integer_consistency_and_sign_gate_failures, Theorem 15) adapt the negative-cycle criterion after exact round-half-up cell translation. Lean proves these steps with shortest-path potentials of its own."
   - title: "Cluster graph modification problems"
     authors:
       - "Ron Shamir"
@@ -60,8 +51,8 @@ sources:
     id: "https://doi.org/10.1016/j.dam.2004.01.007"
     type: paper
     location: "https://doi.org/10.1016/j.dam.2004.01.007"
-    relationship: background
-    note: "Discrete Applied Mathematics 144(1-2) (2004), 173-182; secondary and indexed summary checked. Standard P_3-free characterization of cluster graphs, recalled and applied in Proposition 18 (claim C12) to priority-order dependence of greedy clique partitioning under the divisibility-based multi-scale tolerance relation."
+    relationship: adapts
+    note: "Discrete Applied Mathematics 144(1-2) (2004), 173-182; the authors' version of December 2002 at https://www.cs.bgu.ac.il/~dekelts/publications/cmod.pdf was read in full, and the journal version is unread. Section 1 states that a graph is a cluster graph (a disjoint union of cliques) iff it has no induced path of two edges, the standard P_3-free characterization. C12 (greedy_clique_partition_cluster_characterization, Proposition 18) adapts this criterion, with the P_3-free form as its definition IsClusterGraph, to priority-order dependence of greedy clique partitioning of a finite simple graph and to tags compared under the divisibility-based multi-scale tolerance relation."
   - title: "A Constructive Procedure for Unbiased Controlled Rounding"
     authors:
       - "Lawrence H. Cox"
@@ -76,8 +67,8 @@ sources:
     id: "https://doi.org/10.1016/0041-5553(71)90017-6"
     type: paper
     location: "https://doi.org/10.1016/0041-5553(71)90017-6"
-    relationship: background
-    note: "USSR Computational Mathematics and Mathematical Physics 11(4) (1971), 244-249; Crossref metadata checked, paywalled full text unread. Establishes the Smolyak-Bakhvalov optimal-recovery principle for linear functionals on centrally symmetric convex sets."
+    relationship: adapts
+    note: "USSR Computational Mathematics and Mathematical Physics 11(4) (1971), 244-249; this English translation is paywalled and unread. The Russian original, Zh. Vychisl. Mat. Mat. Fiz. 11(4) (1971), 1014-1018, was read in full at https://www.mathnet.ru/eng/zvmmf6826. Its lemma, with a proof taken from Smolyak's 1965 dissertation (unread), says that for a linear functional on a centrally symmetric convex set, under a closedness assumption, some linear method is optimal among all methods that use the same linear data. C2 (chebyshev_radius_and_nonlinear_minimax, Proposition 4) adapts this principle to one period of a connected span graph with n >= 2 and strictly positive half-widths: the least worst-case error over all estimators is dist_{G,eps}(r-1, r). FlowOpt.lean proves it with the zero-observation Chebyshev radius as the lower bound and a shortest-path linear estimator that attains it, and does not state the general principle."
   - title: "Controlled rounding for tables with subtotals"
     authors:
       - "Lawrence H. Cox"
@@ -134,7 +125,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1017/S0004972715000088"
     relationship: background
-    note: "Bulletin of the Australian Mathematical Society 91(3) (2015), 447-463; Crossref metadata and published abstract checked. Studies the equality case of Bohnenblust's classical 2 - 2/n upper bound on relative projection constants for codimension-one subspaces, attained on the zero-sum hyperplane in l_infty^n and recovered in the M -> 0+ limit of Theorem 9(2) (claim C6). Published/alternate record: arXiv:1411.6214."
+    note: "Bulletin of the Australian Mathematical Society 91(3) (2015), 447-463; Crossref metadata and published abstract checked. Studies the equality case of Bohnenblust's classical 2 - 2/n upper bound on relative projection constants for codimension-one subspaces, attained on the zero-sum hyperplane in l_infty^n; the M -> 0+ limit in Theorem 9(2) (claim C6) has the same value 2 - 2/n, a remark that is not formalized and that the proof does not use. Published/alternate record: arXiv:1411.6214."
   - title: "On Minimum Average Stretch Spanning Trees in Polygonal 2-trees"
     authors:
       - "N. S. Narayanaswamy"
@@ -274,4 +265,4 @@ alignment:
     - name: "multiscale_tolerance_transitivity_and_drift"
       informal: "Claim C11 / Theorem 17 (Exact multi-scale tolerance-graph transitivity dichotomy, zero absorption, and maximum 2-step positive drift): for even B >= 2 and K >= 1 (U = B^K), simBK is reflexive and symmetric, transitive iff (B, K) = (2, 1), has exact zero neighborhood [-U/2, U/2 - 1] with incompatible positive chain 1 ~ 0 ~ (U/2 - 1) for U >= 6, and exact maximum positive 2-step multiplicative drift 3 - 2/U (B >= 4 even), 4 (B = 2, K >= 2), and 2 (B = 2, K = 1)."
     - name: "greedy_clique_partition_cluster_characterization"
-      informal: "Claim C12 / Proposition 18 (Order-dependence characterization of greedy clique tag partitioning): unordered greedy clique partition is priority-order independent iff the finite simple graph is a cluster graph (P_3-free), with explicit 3-tag positive (B >= 4, ratio 3 - 2/U) and zero-bridge (U >= 6, ratio U/2 - 1) induced-P_3 realizations under tagCompatAdj."
+      informal: "Claim C12 / Proposition 18 (Order-dependence characterization of greedy clique tag partitioning): unordered greedy clique partition is priority-order independent iff the finite simple graph is a cluster graph (P_3-free), and, for even B >= 2, K >= 1, U = B^K and s >= 1 shared spans, there are explicit 3-tag positive (B >= 4, ratio 3 - 2/U) and zero-bridge (U >= 6, ratio U/2 - 1) induced-P_3 realizations under tagCompatAdj."

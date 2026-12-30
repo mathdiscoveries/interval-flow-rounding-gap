@@ -14,13 +14,13 @@ public import Mathlib.Tactic.Ring
 # Multi-Scale Tolerance-Graph Transitivity, Drift Maxima, and Greedy Clique Partitioning
 (`IntervalFlowRoundingGap.MultiscaleDrift`)
 
-Proves Compared Theorems 11 and 12:
-- `multiscale_tolerance_transitivity_and_drift` (Theorem 11): exact transitivity dichotomy
-  (`(B, K) = (2, 1)` iff), exact zero-absorption interval `[-U/2, U/2 - 1]`, `U ≥ 6` zero-bridge
-  non-edge chain, and exact 2-step positive multiplicative drift maxima (`3 - 2/U`, `4`, `2`).
+Proves Compared Theorems 11 and 12, both for even `B ≥ 2`, `K ≥ 1` and `U = B^K`:
+- `multiscale_tolerance_transitivity_and_drift` (Theorem 11): transitivity iff `(B, K) = (2, 1)`,
+  exact zero-absorption interval `[-U/2, U/2 - 1]`, `U ≥ 6` zero-bridge non-edge chain, and exact
+  2-step positive drift maxima (`3 - 2/U` if `B ≥ 4`, `4` if `B = 2 ≤ K`, `2` if `(B, K) = (2, 1)`).
 - `greedy_clique_partition_cluster_characterization` (Theorem 12): cluster-graph iff
-  characterization of priority-order independence for greedy clique partitioning, and positive
-  (`B ≥ 4`) / zero-bridge (`U ≥ 6`) induced-`P_3` tag realizations under `∼_{B,K}`.
+  characterization of priority-order independence for greedy clique partitioning, and, for `s ≥ 1`
+  shared spans, positive (`B ≥ 4`) / zero-bridge (`U ≥ 6`) induced-`P_3` tags under `∼_{B,K}`.
 -/
 
 @[expose] public section
