@@ -12813,7 +12813,7 @@
     "u5_sol6_count": {
       "auxiliary": false,
       "key": "u5_sol6_count",
-      "note": "integer conserved tuples at cap 6",
+      "note": "unbiased conserved integer tuples at cap 6",
       "ratio": null,
       "raw": "1",
       "tex": "1",

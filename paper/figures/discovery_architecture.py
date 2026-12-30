@@ -71,13 +71,13 @@ BOXES = [
      'transitivity only at $(2,1)$,\n'
      r'$P_3$-free cluster cliques', TEAL),
     ('lean', XL, 17.5, W, 12.2,
-     'Lean 4 kernel check (sealed)\n'
-     '12 of 12 compared results\n'
-     '131 Verify + 12 aux; 24 Sanity', GREY),
+     '131 Lean axiom queries\n'
+     'incl. 12 compared results\n'
+     '24 Sanity (12 nonvacuity)', GREY),
     ('replay', XR, 17.5, W, 12.2,
-     'hermetic exact replay\n'
-     'compute.py (exact Fraction)\n'
-     'primal-dual & exact checks', GREY),
+     'compute.py\n'
+     'integer and Fraction checks\n'
+     'decimal rendering', GREY),
 ]
 
 # Frame around the 12 compared statements: (x0, y0, x1, y1).

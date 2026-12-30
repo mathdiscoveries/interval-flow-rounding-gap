@@ -1,6 +1,7 @@
-"""Hermetic exact computations for interval-flow rounding disaggregation.
+"""Hermetic numerical checks for interval-flow rounding disaggregation.
 
-Every quantity is an exact rational (`fractions.Fraction`) or exact integer.
+The numerical checks use integers and Fraction. Decimal rendering uses
+finite precision.
 Nothing here reads the manuscript, paper metadata, or claim bindings.
 """
 
@@ -27,7 +28,7 @@ WITNESS_LINES = 9
 
 
 def dec4(x: Fr, rounding: str) -> Decimal:
-    """Four-decimal rendering of an exact rational, rounded as directed."""
+    """Divide at precision 40, then round that Decimal to four places."""
     with localcontext() as ctx:
         ctx.prec = 40
         val = Decimal(x.numerator) / Decimal(x.denominator)
@@ -72,7 +73,7 @@ def is_connected(n: int, edges) -> bool:
 
 
 def undir_dists(n: int, wmap: dict) -> dict:
-    """Exact all-pairs undirected shortest distances on {0, ..., n}."""
+    """Undirected distances for these bounded cases, with 10**30 as infinity."""
     inf = Fr(10**30)
     dist = {(u, v): (Fr(0) if u == v else inf)
             for u in range(n + 1) for v in range(n + 1)}
@@ -90,7 +91,7 @@ def undir_dists(n: int, wmap: dict) -> dict:
 
 
 def contracted_dists(n: int, edges, wmap: dict) -> dict:
-    """Exact all-pairs shortest distances in G' = G / {0, n}."""
+    """Quotient distances for these bounded cases, with 10**30 as infinity."""
     def pi(v: int) -> int:
         return 0 if v == n else v
 
@@ -182,7 +183,10 @@ def enumerate_fy_trees(n: int, edges, wmap: dict):
 
 
 def floyd_warshall_exact(num_nodes: int, arcs):
-    """Exact directed shortest-path distances and negative-cycle flag."""
+    """Flag negative cycles in these bounded cases, using 10**30 as infinity.
+
+    Without negative cycles, also return directed distances.
+    """
     inf = Fr(10**30)
     dist = {(u, v): (Fr(0) if u == v else inf)
             for u in range(num_nodes) for v in range(num_nodes)}
@@ -319,7 +323,7 @@ def det_exact(mat) -> Fr:
 
 
 def witness():
-    """The Section 1 witness box, executed statement for statement."""
+    """Compute and return the four results of the Section 1 snippet."""
     w = [1, 2, 5, 1, 1]
     A = [[1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1], [0, 1, 1, 1], [0, 0, 1, 1]]
     Z = [[0, 0, 1, -1, 0], [0, 0, 0, 1, -1], [-1, 1, 0, 0, 0], [1, -1, 0, 0, 1]]
@@ -332,7 +336,7 @@ def witness():
 
 
 def check_theorems_1_to_5(e: Emitter) -> None:
-    """Verify Theorems 1-5: flow duality, MST bound, 5-edge separation, C_{n+1}."""
+    """C1–C6 examples, small graph sweeps and cycle table."""
     # Section 1 witness box
     ok_id, ok_fy, c_int, gap4 = witness()
     e.check('witness_unbiased', ok_id)
@@ -350,7 +354,7 @@ def check_theorems_1_to_5(e: Emitter) -> None:
            tex=str(dec4(gap4, ROUND_CEILING)),
            note='2006/503 rounded up to four decimals')
 
-    # Theorem 1 & 2 exact Chebyshev check on 7-edge quarterly graph
+    # C1–C2 Chebyshev check on 7-edge quarterly graph
     edges_t2 = [(0, 1), (1, 2), (2, 3), (3, 4), (0, 2), (2, 4), (0, 4)]
     w_t2 = {(0, 1): Fr(3), (1, 2): Fr(2), (2, 3): Fr(4),
             (3, 4): Fr(3), (0, 2): Fr(4), (2, 4): Fr(5), (0, 4): Fr(10)}
@@ -393,7 +397,7 @@ def check_theorems_1_to_5(e: Emitter) -> None:
             sum(mids_c3) == 0 and y_c3[(0, 2)] == 1
             and sum(mids_c3) != y_c3[(0, 2)])
 
-    # Non-optimal triangle remark checking per-alpha quantifier (Theorem 4(2))
+    # Non-optimal triangle remark checking per-alpha quantifier (C4, part 2)
     tri_edges = [(0, 1), (1, 2), (0, 2)]
     tri_w = {ed: Fr(1) for ed in tri_edges}
     w_tp_tri, _ = contracted_mst(2, tri_edges, tri_w)
@@ -406,7 +410,7 @@ def check_theorems_1_to_5(e: Emitter) -> None:
             Fr(2) <= sum(bad_costs) - dmax_tri <= 2 * max(bad_costs) - dmax_tri)
     e.check('t4_tri_opt', Fr(2) == 2 * Fr(3, 2) - dmax_tri)
 
-    # Exhaustive check of Theorem 3 & 4 over all connected simple span graphs
+    # C3–C4 distance and tree inequalities on all connected simple span graphs
     # for n = 2, 3, 4 with three deterministic weight profiles.
     total_conn_graphs = 0
     total_mst_trials = 0
@@ -457,7 +461,7 @@ def check_theorems_1_to_5(e: Emitter) -> None:
     e.emit('t4_total_trials', total_mst_trials,
            note='total exact contracted-MST checks across n=2..4')
 
-    # Theorem 4(4): 5-edge unicyclic separation OPT_int = 6 < 7 = OPT_tree
+    # C4, part 4, 5-edge unicyclic separation OPT_int = 6 < 7 = OPT_tree
     u_edges = [(0, 2), (0, 3), (0, 4), (1, 4), (2, 4)]
     u_w = {(0, 2): Fr(1), (0, 3): Fr(2), (0, 4): Fr(5),
            (1, 4): Fr(1), (2, 4): Fr(1)}
@@ -494,12 +498,13 @@ def check_theorems_1_to_5(e: Emitter) -> None:
     e.check('u5_unique_at_6', sol_6 == 1)
     u5_opt_int = min(cap for cap, cnt in ((5, sol_5), (6, sol_6)) if cnt > 0)
     e.emit('u5_opt_int', u5_opt_int, note='OPT_int on 5-edge graph')
-    e.emit('u5_sol6_count', sol_6, note='integer conserved tuples at cap 6')
+    e.emit('u5_sol6_count', sol_6,
+           note='unbiased conserved integer tuples at cap 6')
     # Also verify contracted MST on 5-edge graph
     u_wtp, _ = contracted_mst(4, u_edges, u_w)
     e.check('u5_mst_wt', u_wtp == Fr(4))
 
-    # Theorem 5 & 6: C_{n+1} table for n = 2..8 at M = 1000
+    # C5–C6, C_{n+1} table for n = 2..8 at M = 1000
     M_bench = Fr(1000)
     cycle_rows = []
     for n in range(2, CYCLE_N_MAX + 1):
@@ -556,7 +561,7 @@ def check_theorems_1_to_5(e: Emitter) -> None:
 
 
 def check_theorem_7(e: Emitter) -> None:
-    """Verify Theorem 7: base quarterly bridge and semiannual-relief certificate."""
+    """C7 quarterly bridge example and semiannual relief certificate."""
     base_e = [(0, 1), (1, 2), (2, 3), (0, 2), (0, 3), (0, 4)]
     base_w = {ed: (Fr(500000) if ed in {(0, 3), (0, 4)} else Fr(500))
               for ed in base_e}
@@ -668,7 +673,7 @@ def check_theorem_7(e: Emitter) -> None:
 
 
 def check_theorem_8(e: Emitter) -> None:
-    """Verify Theorem 8: greedy cumulative-prefix suboptimality and witnesses."""
+    """C8 prefix and suffix witnesses through eight periods, six ratios."""
     R_vals = [Fr(1), Fr(3, 2), Fr(2), Fr(7, 2), Fr(1000), Fr(1000000)]
     for n in range(3, CYCLE_N_MAX + 1):
         # Part 1: missing final period on prefix-quarter graph
@@ -723,7 +728,7 @@ def check_theorem_8(e: Emitter) -> None:
 
 
 def check_theorems_9_and_10(e: Emitter) -> None:
-    """Verify Theorems 9 & 10: half-open RHU consistency, TU, sign gates."""
+    """C9–C10 rounding examples, minors of one incidence matrix and sign tests."""
     # Exact floor equivalence over u in [1..40], x in [-100..100]
     floor_checks = 0
     for u in range(1, RHU_U_MAX + 1):
@@ -788,7 +793,7 @@ def check_theorems_9_and_10(e: Emitter) -> None:
     e.emit('t9_box_reject_n', len(box_rejected),
            note='integers rejected relative to naive closed box')
 
-    # Theorem 10: Total unimodularity check on signGateFiveEdgeGraph
+    # C10 total unimodularity check on signGateFiveEdgeGraph
     sg_e = [(0, 1), (1, 2), (2, 3), (0, 3), (0, 4)]
     e.check('t10_sg_conn', is_connected(4, sg_e))
     arc_ends = ([(i, j) for (i, j) in sg_e] + [(j, i) for (i, j) in sg_e] +
@@ -876,7 +881,7 @@ def check_theorems_9_and_10(e: Emitter) -> None:
 
 
 def check_theorems_11_and_12(e: Emitter) -> None:
-    """Verify Theorems 11 & 12: tolerance drift and greedy clique partitions."""
+    """C11–C12 finite drift and greedy clique partition checks."""
     # (B, K) = (2, 1) equivalence check on [-20, 20]
     for a in range(-20, 21):
         for b in range(-20, 21):
@@ -952,7 +957,7 @@ def check_theorems_11_and_12(e: Emitter) -> None:
     e.emit('t11_dec_drift', dec_drift, note='exact 2-step drift ratio at B=1000, K=2')
     e.emit('t11_dec_drift_dec', dec_drift_d, note='exact decimal for positive drift ratio')
 
-    # Theorem 12: exhaustive cluster-graph iff on all labeled simple graphs n=0..4
+    # C12 exhaustive cluster-graph iff on all labeled simple graphs n=0..4
     checked_graphs = 0
     cluster_graphs = 0
     for nv in range(CLUSTER_V_MAX + 1):

@@ -1,6 +1,7 @@
 """Page-1 hero figure: quotient contraction and sharp factor-n integrality gap.
 
-Standalone: recomputes every plotted value with exact rationals.
+The graph schematic and annotation are supplied. Cycle gaps use Fraction
+on a rounded floating-point grid and are plotted as floats.
 Writes hero.png (6.51 in x 1.62 in at 300 DPI) next to this script.
 """
 
@@ -109,7 +110,7 @@ def draw_panel_left(ax) -> None:
 
 
 def draw_panel_right(ax) -> None:
-    """Exact sharp integrality-gap curves on C_{n+1} approaching ceiling n."""
+    """Sampled integrality-gap curves on C_{n+1} approaching ceiling n."""
     exps = [-1.0 + i * 0.125 for i in range(41)]
     Ms = [Fr(int(round(10**e * 1000)), 1000) for e in exps]
     xs = [float(m) for m in Ms]

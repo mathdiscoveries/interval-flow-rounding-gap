@@ -1,6 +1,7 @@
 """Body figure: half-open round-half-up tightening and multi-scale tolerance drift.
 
-Standalone: recomputes every plotted value with exact rationals.
+Band endpoints, rejection markers and the base-2 series are supplied.
+The nonbinary drift formula uses Fraction and is plotted as floats.
 Writes multiscale_drift.png (6.51 in x 2.08 in at 300 DPI) next to this script.
 """
 

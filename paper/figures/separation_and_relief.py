@@ -1,6 +1,7 @@
 """Body figure: 5-edge separation (OPT_int < OPT_tree) and semiannual relief.
 
-Standalone: recomputes every plotted value with exact rationals.
+Plot supplied graph weights and benchmark values, including the given
+rational relief optimum, with floating-point bar lengths.
 Writes separation_and_relief.png (6.51 in x 2.15 in at 300 DPI) next to this script.
 """
 
