@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Exact Integrality Gap of Conserved Minimax Rounding Disaggregation on Interval-Flow Accounting Graphs"
+title: "Exact integrality gap of conserved minimax rounding disaggregation on interval-flow graphs"
 abstract: "Generated and checked by AI systems directed by the author. Covers all 12 compared results (9 main theorems and 3 propositions; 12 of 12 compared declarations) in pure-kernel Lean 4. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"

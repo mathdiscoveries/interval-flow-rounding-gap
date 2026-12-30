@@ -1,4 +1,4 @@
-# IntervalFlowRoundingGap (Lean 4)
+# Exact integrality gap of conserved minimax rounding disaggregation on interval-flow graphs (Lean 4)
 
 > Generated and machine-checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -14,7 +14,7 @@ All 12 declarations listed in `comparator.json` (claim IDs `C1`--`C12`, correspo
 2. `C2` / `IntervalFlowRoundingGap.chebyshev_radius_and_nonlinear_minimax` *(Proposition 4, Foundational; requires strictly positive edge half-widths `eps > 0`, excluding zero-width exact-report edges)*
 3. `C3` / `IntervalFlowRoundingGap.universal_lower_bounds_and_conserved_optima_existence` *(Theorem 5)*
 4. `C4` / `IntervalFlowRoundingGap.contracted_mst_upper_bound_and_separation` *(Theorem 6, Main Theorem A)*
-5. `C5` / `IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound` *(Theorem 8, Main Theorem B)*
+5. `C5` / `IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound` *(Theorem 8, Main Theorem B)*. On the cycle with unit atomic half-widths and full-year half-width M > 0, equal split is uniquely optimal among unbiased conserved linear estimators.
 6. `C6` / `IntervalFlowRoundingGap.price_of_conservation_dichotomy` *(Theorem 9)*
 7. `C7` / `IntervalFlowRoundingGap.cut_edge_collapse_and_semiannual_relief` *(Theorem 10)*
 8. `C8` / `IntervalFlowRoundingGap.greedy_prefix_suboptimality_and_incompleteness` *(Theorem 12)*

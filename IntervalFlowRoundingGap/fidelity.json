@@ -64,7 +64,7 @@
     {
       "claim_id": "C5",
       "is_main": true,
-      "informal_statement": "Claim C5 / Theorem 8 (Main Theorem B: exact sharpness of integrality gap n on C_{n+1} and nonlinear conserved lower bound): on C_{n+1} with unit atomic half-widths and full-year half-width M > 0, OPT_int = OPT_tree = M + n - 1, OPT_frac = (M + 2(n-1))/n uniquely attained among linear conserved estimators by equal-split k_r = 1/n, no arbitrary nonlinear conserved estimator beats (M + 2(n-1))/n, and sup (OPT_int / OPT_frac) = sup (OPT_tree / OPT_frac) = n over all connected G and eps > 0 (attained at zero atomic weights).",
+      "informal_statement": "Claim C5 / Theorem 8 (Main Theorem B: exact sharpness of integrality gap n on C_{n+1} and nonlinear conserved lower bound): on C_{n+1} with unit atomic half-widths and full-year half-width M > 0, OPT_int = OPT_tree = M + n - 1, OPT_frac = (M + 2(n-1))/n uniquely attained among unbiased conserved linear estimators by equal-split k_r = 1/n, no arbitrary nonlinear conserved estimator beats (M + 2(n-1))/n, and sup (OPT_int / OPT_frac) = sup (OPT_tree / OPT_frac) = n over all connected G and eps > 0 (attained at zero atomic weights).",
       "lean_theorem": "IntervalFlowRoundingGap.cycle_sharpness_and_nonlinear_conserved_bound",
       "lean_statement_sha256": "ac1cb6dc5af80f5b643e4cc35a29b1c01a1ca5f2f7cf07b0676d0d2d0752576f",
       "fidelity": "exact",
