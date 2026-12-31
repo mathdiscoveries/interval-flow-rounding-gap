@@ -5,10 +5,10 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic numerical checks for interval-flow rounding disaggregation. | Sections 1, 4, 6 | 1 s |
-| `paper/figures/discovery_architecture.py` | Section 1 figure: proof dependency and verification architecture. | not named in the text | 2 s |
-| `paper/figures/hero.py` | Page-1 hero figure: quotient contraction and sharp factor-n integrality gap. | not named in the text | 2 s |
-| `paper/figures/multiscale_drift.py` | Body figure: half-open round-half-up tightening and multi-scale tolerance drift. | not named in the text | 2 s |
-| `paper/figures/separation_and_relief.py` | Body figure: 5-edge separation (OPT_int < OPT_tree) and semiannual relief. | not named in the text | 2 s |
+| `paper/figures/discovery_architecture.py` | Section 1 figure: proof dependency and verification architecture. | not named in the text | 1 s |
+| `paper/figures/hero.py` | Page-1 hero figure: quotient contraction and sharp factor-n integrality gap. | not named in the text | 1 s |
+| `paper/figures/multiscale_drift.py` | Body figure: half-open round-half-up tightening and multi-scale tolerance drift. | not named in the text | 1 s |
+| `paper/figures/separation_and_relief.py` | Body figure: 5-edge separation (OPT_int < OPT_tree) and semiannual relief. | not named in the text | 1 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
 ## How to run
@@ -18,7 +18,7 @@ The timed programs ran in a fresh copy without their recorded output. They ended
 The timed runs used Python 3.11.2.
 The Python import scan found matplotlib.
 
-These files belong to the edition 2026-12-30-v7 of the paper.
+These files belong to the edition 2026-12-30-v8 of the paper.
 
 ## Checksums
 
