@@ -1,4 +1,4 @@
-# Exact integrality gap of conserved minimax rounding disaggregation on interval-flow graphs (Lean 4)
+# Integrality gap for conserved interval-flow disaggregation (Lean 4)
 
 > Generated and machine-checked by AI systems. No human mathematician has yet refereed the proof.
 
