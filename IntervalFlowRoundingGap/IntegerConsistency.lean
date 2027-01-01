@@ -16,7 +16,8 @@ public import Mathlib.Tactic.Ring
 # Half-Open Round-Half-Up Cycle Consistency, Non-Negative Consistency, Total Unimodularity,
 and Sign-Gate Failure Modes (`IntervalFlowRoundingGap.IntegerConsistency`)
 
-Proves Compared Theorems 9 and 10:
+Proves Compared Theorems 9 and 10, for connected `G` with `n ≥ 2`, integer units `u_e ≥ 1` and
+integer reports with `u_e ∣ y_e`:
 - `half_open_round_half_up_cycle_consistency` (Theorem 9): exact rational-floor identity,
   bidirected cycle-consistency iff, exact odd/even tightening `Δ_box(C)`, exact-unit residual
   tightening, and the asymmetric quarterly mixed-scale witness `[-1000, +998]`.

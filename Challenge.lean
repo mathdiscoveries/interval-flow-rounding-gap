@@ -348,7 +348,7 @@ def greedyCliquePartition {L : Type} [DecidableEq L] (adj : L → L → Prop) [D
 def IsClusterGraph {L : Type} (adj : L → L → Prop) : Prop := ∀ a b c : L, adj a b → adj b c → a ≠ c → adj a c
 def tagCompatAdj {L S : Type} [DecidableEq S] (B K s : ℕ)
     (spans : L → Finset S) (val : L → S → ℤ) (t₁ t₂ : L) : Prop := t₁ ≠ t₂ ∧ s ≤ (spans t₁ ∩ spans t₂).card ∧ ∀ sp ∈ spans t₁ ∩ spans t₂, simBK B K (val t₁ sp) (val t₂ sp)
-/-- Theorem 1 (Foundational. -/
+/-- Theorem 1 (Foundational). -/
 theorem unbiased_flow_correspondence_and_unconstrained_minimax
     (n : ℕ) (hn : 2 ≤ n) (G : SpanGraph n) (hconn : G.IsConnected)
     (ε : G.Edge → ℝ) (hε : ∀ e : G.Edge, 0 < ε e) (r : Fin n) :
@@ -363,7 +363,7 @@ theorem unbiased_flow_correspondence_and_unconstrained_minimax
           (undirArcDst (fun e : G.Edge => e.1.1) (fun e => e.1.2)) r.castSucc r.succ, p.weight (fun a => ε a.1) = undirDist G ε r.castSucc r.succ →
         IsUnbiased G r (undirWalkFlow p) ∧ weightedL1 ε (undirWalkFlow p) = undirDist G ε r.castSucc r.succ)) := by
   sorry
-/-- Theorem 2 (Foundational. -/
+/-- Theorem 2 (Foundational). -/
 theorem chebyshev_radius_and_nonlinear_minimax
     (n : ℕ) (hn : 2 ≤ n) (G : SpanGraph n) (hconn : G.IsConnected)
     (ε : G.Edge → ℝ) (hε : ∀ e : G.Edge, 0 < ε e) :
@@ -409,7 +409,7 @@ theorem universal_lower_bounds_and_conserved_optima_existence
           (contractMap (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) r.castSucc)
           (contractMap (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) r.succ)) / (n : ℝ)) ≤ optFrac G ε (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) := by
   sorry
-/-- Theorem 4 (Main Theorem A. -/
+/-- Theorem 4 (Main Theorem A). -/
 theorem contracted_mst_upper_bound_and_separation
     (n : ℕ) (hn : 2 ≤ n) (G : SpanGraph n) (hconn : G.IsConnected)
     (ε : G.Edge → ℝ) (hε : ∀ e : G.Edge, 0 ≤ ε e)
@@ -439,7 +439,7 @@ theorem contracted_mst_upper_bound_and_separation
     (unicyclicFiveEdgeGraph.IsConnected ∧ optInt unicyclicFiveEdgeGraph unicyclicFiveEdgeEps (Nat.zero_lt_succ 3) = 6 ∧
       optTree unicyclicFiveEdgeGraph unicyclicFiveEdgeEps (Nat.zero_lt_succ 3) = 7) := by
   sorry
-/-- Theorem 5 (Main Theorem B. -/
+/-- Theorem 5 (Main Theorem B). -/
 theorem cycle_sharpness_and_nonlinear_conserved_bound
     (n : ℕ) (hn : 2 ≤ n) (M : ℝ) (hM : 0 < M) :
     ((cycleSpanGraph n hn).IsConnected ∧ optInt (cycleSpanGraph n hn) (cycleWeights n hn M) (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) = M + ((n : ℝ) - 1) ∧

@@ -802,7 +802,8 @@ lemma unitFlow_potential_sum {V E : Type} [Fintype V] [Fintype E] [DecidableEq V
   rw [Finset.sum_sub_distrib]
   simp
 
-/-- Dual lower bound: every unit flow from `u` to `v` has weighted `ℓ₁` norm at least `undirDist`. -/
+/-- Dual lower bound: in a connected multigraph with weights `w ≥ 0`, zeros allowed, every unit flow
+from `u` to `v` has weighted cost `∑_e w_e |α_e|` at least the shortest distance. -/
 lemma undirDistOn_le_unitFlow_weightedL1 {V E : Type} [Fintype V] [Fintype E] [DecidableEq V]
     (src dst : E → V) (w : E → ℝ) (hw : ∀ e, 0 ≤ w e)
     (hconn : UndirConnected src dst Finset.univ) (u v : V) (α : E → ℝ)

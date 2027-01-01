@@ -19,13 +19,226 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "IntervalFlowRoundingGap/Defs.lean",
-      "source_sha256": "737a577593a071274ecfafcfd113c51c8ddd2ff0da5d0c259d676196846704bb",
-      "source_lines": 787,
-      "reader_sha256": "737a577593a071274ecfafcfd113c51c8ddd2ff0da5d0c259d676196846704bb",
-      "reader_lines": 787,
+      "path": "Challenge.lean",
+      "source_sha256": "5ef6452e32b10a1164771dfd72e07208571accfb9d0b1ca0caefd0170d13a424",
+      "source_lines": 658,
+      "reader_sha256": "5ef6452e32b10a1164771dfd72e07208571accfb9d0b1ca0caefd0170d13a424",
+      "reader_lines": 658,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "2ee37bfb1e42a5bfa9baeba0a496bde5da819cb115b7ae1d95ae31a75be8fa25",
+      "dossier_sha256": "b72b0a1504b9bd492f1465e57678655c7bfd78d4c17ae03dacfe4eb946a8cf98",
+      "dossier_code_sha256": "f3d8fc057a56afb224a755a71342b0cce2138e157c276c9a539b47ac37d61f8c",
+      "dossier_doc_slots": [
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          432,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          477,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          536,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          600,
+          false,
+          "decl_doc"
+        ],
+        [
+          615,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "IntervalFlowRoundingGap/BridgeRelief.lean",
+      "source_sha256": "831285b9f2e2b829e3e2173ec0cc7146038ee81b51a754436122f93d270866ac",
+      "source_lines": 961,
+      "reader_sha256": "831285b9f2e2b829e3e2173ec0cc7146038ee81b51a754436122f93d270866ac",
+      "reader_lines": 961,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b67c988b0268cd6e416430347d723ae3f277781e9ed17c51191f581655ce1047",
+      "dossier_code_sha256": "e39a1a9ea924d654b5790651099de690bb229260f3ab18f2ffe3234f0e8c5408",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          204,
+          false,
+          "mod_doc"
+        ],
+        [
+          831,
+          false,
+          "mod_doc"
+        ],
+        [
+          831,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "IntervalFlowRoundingGap/ContractedMst.lean",
+      "source_sha256": "956506430690ed59b091d9df9f554883d22acfe6658778eb9edc176fe9ae8de6",
+      "source_lines": 871,
+      "reader_sha256": "956506430690ed59b091d9df9f554883d22acfe6658778eb9edc176fe9ae8de6",
+      "reader_lines": 871,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "99ba1ee7496ef56949459d98710f6d12f5007da5c35b9df0b45c35df7b95bca8",
+      "dossier_code_sha256": "91947944ebfdef98cec43e4d05e634c287eb3c934953dfb4acf86f31ae8b460a",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          239,
+          false,
+          "mod_doc"
+        ],
+        [
+          661,
+          false,
+          "mod_doc"
+        ],
+        [
+          661,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "IntervalFlowRoundingGap/CycleSharpness.lean",
+      "source_sha256": "767bc3916b5c1ae6cd85243c5538a28ff5a8662361de67f9804344f9c69b20d1",
+      "source_lines": 1225,
+      "reader_sha256": "767bc3916b5c1ae6cd85243c5538a28ff5a8662361de67f9804344f9c69b20d1",
+      "reader_lines": 1225,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c5e111231bf21ef421e921fa9781426708704ae5d295f9eea65a5d6f6592c0a2",
+      "dossier_code_sha256": "1f5182c002e2693fd1de449f91eb183d2e73ed8cf1fb6fcbd61ad393c4614049",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "mod_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          758,
+          false,
+          "mod_doc"
+        ],
+        [
+          758,
+          false,
+          "decl_doc"
+        ],
+        [
+          868,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "IntervalFlowRoundingGap/Defs.lean",
+      "source_sha256": "11230cea4e711c780aa56a1dfa026176db2b2a0624e65d906150aff4a2640e44",
+      "source_lines": 792,
+      "reader_sha256": "11230cea4e711c780aa56a1dfa026176db2b2a0624e65d906150aff4a2640e44",
+      "reader_lines": 792,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "737a577593a071274ecfafcfd113c51c8ddd2ff0da5d0c259d676196846704bb",
       "dossier_code_sha256": "abfa835305af39277315f56dd668a1ac38e458742a23b52d762fdaa414fae848",
       "dossier_doc_slots": [
         [
@@ -623,6 +836,129 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "737a577593a071274ecfafcfd113c51c8ddd2ff0da5d0c259d676196846704bb",
+        "2ee37bfb1e42a5bfa9baeba0a496bde5da819cb115b7ae1d95ae31a75be8fa25"
+      ]
+    },
+    {
+      "path": "IntervalFlowRoundingGap/GreedyPrefixHelpers.lean",
+      "source_sha256": "b736de30144f847d183966a82f54b674d86f1ec6d476ed024a99a423785bb800",
+      "source_lines": 770,
+      "reader_sha256": "b736de30144f847d183966a82f54b674d86f1ec6d476ed024a99a423785bb800",
+      "reader_lines": 770,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "20c7ddbc9231714b72ad90520a6d0cae41e162d81cdff27c5e5a2a8fee94f5e3",
+      "dossier_code_sha256": "57d132caa53212dd0b9a77e86730c3e9450d6948ebecf82a453464629b174c99",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "mod_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "mod_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "IntervalFlowRoundingGap/IntegerConsistency.lean",
+      "source_sha256": "c08a1bca0ea2de8cee2c6d415f436bf77aa231bd6048b5042d14d1f2942a5d74",
+      "source_lines": 864,
+      "reader_sha256": "c08a1bca0ea2de8cee2c6d415f436bf77aa231bd6048b5042d14d1f2942a5d74",
+      "reader_lines": 864,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "564d80fbaff7738f36defd28c3f16035241b060724de8b9c14244d05b584365f",
+      "dossier_code_sha256": "f9d9aa1e9c1165315aa4d9227bfef148630b9f314080de48b3389ac12a212c7c",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          99,
+          false,
+          "mod_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "mod_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "mod_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
@@ -678,6 +1014,160 @@
       ]
     },
     {
+      "path": "IntervalFlowRoundingGap/Paths.lean",
+      "source_sha256": "5b3d4aff7199233213da2ca63f332bf325b107dcbda9824d26a90eab1ef460f0",
+      "source_lines": 826,
+      "reader_sha256": "5b3d4aff7199233213da2ca63f332bf325b107dcbda9824d26a90eab1ef460f0",
+      "reader_lines": 826,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "0883509358fd9debab9e54a66ea8dfff19cb2d32edc1ffbac2f7cbb84a05f902",
+      "dossier_code_sha256": "8266b2bd26e48de679956c26bd8c2aafc84cdf2c3dece1031926f47786460118",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "mod_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "mod_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          439,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "mod_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          663,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "IntervalFlowRoundingGap/Sanity.lean",
+      "source_sha256": "9625b3eea3e9bfc930bbbbc672430eeccfee093834d82c5403753a998a33edad",
+      "source_lines": 1089,
+      "reader_sha256": "9625b3eea3e9bfc930bbbbc672430eeccfee093834d82c5403753a998a33edad",
+      "reader_lines": 1089,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ff5005afbea946a00989a3bfddeb853569b66576ebf5eeb53aa80c9f8f6504f3",
+      "dossier_code_sha256": "88626d2553e6ae3c57a2f32ef375b4634a87bf5b48ffdfea0d64401fbb433b72",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          256,
+          false,
+          "mod_doc"
+        ],
+        [
+          459,
+          false,
+          "mod_doc"
+        ],
+        [
+          760,
+          false,
+          "mod_doc"
+        ],
+        [
+          829,
+          false,
+          "mod_doc"
+        ],
+        [
+          918,
+          false,
+          "mod_doc"
+        ],
+        [
+          963,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "IntervalFlowRoundingGap/Verify.lean",
       "source_sha256": "cfd86d86bfdda7f31e1c2fa1d5f2d2de1b300d78c4c65811bb91dba0de22bd97",
       "source_lines": 147,
@@ -698,31 +1188,31 @@
       "path": "IntervalFlowRoundingGap/fidelity.json",
       "source_sha256": "857f4310bdf0940e0835f1dc963ce1f665263efb093a056b33c665e810de0af2",
       "source_lines": 1740,
-      "reader_sha256": "91fb9f27304c303607c456dd3986b249c7c9e09a699f1f4cedb18bed7fdefba1",
-      "reader_lines": 1722,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "e140d3086ecfbf97e4a8c090df265b54817b28d3ad0143606a53787c29e924ac",
+      "reader_lines": 1723,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "IntervalFlowRoundingGap/receipt.json",
-      "source_sha256": "ecf088fdc21473cf8e5a9346616939a874bdb71efb6e30a172b6fa3e9ccfcefb",
-      "source_lines": 4508,
-      "reader_sha256": "3bf96e70b3b6a856916cbf66d6a6e1930118b3eab3778612d61d64e2ba38fb20",
+      "source_sha256": "a02e0147f33142fac6da0494a3cbb265419dae285638f9b344645471cf72125c",
+      "source_lines": 4515,
+      "reader_sha256": "e11ca3e5bdca37104c3f9ee93fb2ba823e4f02bd764a92bde4ead0760212bdc2",
       "reader_lines": 4000,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "2dade981e2ae843d683b8ab6da96940ef70d11e1dc3a0226214ead92d5297832",
+      "source_sha256": "21ef90cafde5a1b19988a6bb9715ae2fa03396842a7e189de1c75c4992aa524b",
       "source_lines": 68,
-      "reader_sha256": "47b9113faa5e26ce18a1bf1ac3e756dfc5d04eb15a40bbff87feeabc57dfe39a",
+      "reader_sha256": "099e72eb9018ce46d8935f4e48e4361bf011addb003cb8d897ab81d8f66d2867",
       "reader_lines": 70,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "a70bf9bf633a5b7092dd858059a9c6345609210325602f1d4253bad8c4cea940",
+      "source_sha256": "aeb3efc9b5d9a3c06709bcad831984ac3d4ac4abef8ebde273a278150ee9f842",
       "source_lines": 268,
-      "reader_sha256": "1752673cfc8723918627312918c867faa6b981d9be19cdc02d149ec8afc57a37",
+      "reader_sha256": "7d668e477dfcd9fa0cd4de58282736cf22521e1f54ffae16e094dee026826ecd",
       "reader_lines": 268,
       "summary": "standalone reader metadata export"
     }

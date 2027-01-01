@@ -28,9 +28,9 @@ Formal model for multi-scale quantized interval-flow accounting:
 2. Directed and undirected walks (`DirWalk`), shortest-path distances (`dirDist`, `undirDist`),
    contracted multigraph `G / {0, n}` (`contractMap`, `contractedDist`, `IsContractedMST`),
    and spanning-tree bases (`IsFYSpanningTree`, `treePathEdges`, `treeFlowEst`, `treeCost`).
-3. Unbiased unit flows, continuous closed-box rounding consistency polytope, worst-case error,
-   Chebyshev center and radius, and the four minimax benchmarks (`optFree`, `optFrac`, `optInt`,
-   `optTree`).
+3. Unbiased unit flows, closed-box feasible flow polyhedron (bounded for connected `G`), worst-case
+   error, Chebyshev center and radius, and the four minimax benchmarks (`optFree`, `optFrac`,
+   `optInt`, `optTree`).
 4. Greedy cumulative-prefix operator (`greedyCumAux`, `greedyPrefixEdges`, `greedyPrefixErr`).
 5. Integer round-half-up quantization (`roundHalfUp`), bidirected and non-negative difference
    digraphs, total unimodularity (`IsTotallyUnimodular`), multi-scale tolerance relation `simBK`,
@@ -149,7 +149,7 @@ def SpanGraph.ReachableWithoutFY {n : ℕ} (G : SpanGraph n) (u v : Fin (n + 1))
   UndirReachable (fun e : G.Edge => e.1.1) (fun e : G.Edge => e.1.2)
     (Finset.univ.erase G.eFY) u v
 
-/-- Connectivity of `G \ {eFY}` (holds iff `eFY` is not a bridge of `G`). -/
+/-- Connectivity of `G \ {eFY}`. For connected `G` it holds iff `eFY` is not a bridge of `G`. -/
 def SpanGraph.IsConnectedWithoutFY {n : ℕ} (G : SpanGraph n) : Prop :=
   UndirConnected (fun e : G.Edge => e.1.1) (fun e : G.Edge => e.1.2)
     (Finset.univ.erase G.eFY)
@@ -271,7 +271,7 @@ def intCumPotential {n : ℕ} (q : Fin n → ℤ) (v : Fin (n + 1)) : ℤ :=
 def intSpanVal {n : ℕ} (q : Fin n → ℤ) (e : Fin (n + 1) × Fin (n + 1)) : ℤ :=
   intCumPotential q e.2 - intCumPotential q e.1
 
-/-- Continuous closed-box feasible flow polytope `P(y, ε)`. -/
+/-- Closed-box feasible flow polyhedron `P(y, ε)`, which is bounded when `G` is connected. -/
 def FeasibleFlowPolytope {n : ℕ} (G : SpanGraph n) (ε : G.Edge → ℝ) (y : G.Edge → ℝ) :
     Set (Fin n → ℝ) :=
   {q | ∀ e : G.Edge, |spanVal q e.1 - y e| ≤ ε e}
@@ -300,12 +300,12 @@ def IsUnitFlowOn {V E : Type} [Fintype E] [DecidableEq V]
 def IsUnitFlow {n : ℕ} (G : SpanGraph n) (u v : Fin (n + 1)) (α : G.Edge → ℝ) : Prop :=
   IsUnitFlowOn (fun e : G.Edge => e.1.1) (fun e : G.Edge => e.1.2) u v α
 
-/-- Weighted `ℓ_{1,ε}` norm `‖α‖_{1,ε} = ∑_e ε_e |α_e|`. -/
+/-- Weighted cost `‖α‖_{1,ε} = ∑_e ε_e |α_e|`, a seminorm for `ε ≥ 0` and a norm for `ε > 0`. -/
 def weightedL1 {n : ℕ} {G : SpanGraph n} (ε : G.Edge → ℝ) (α : G.Edge → ℝ) : ℝ :=
   ∑ e : G.Edge, ε e * |α e|
 
-/-- Worst-case closed-box rounding error in `ℝ≥0∞` (so unbounded nonlinear estimators evaluate
-to `⊤` without `Real.sSup` truncation). -/
+/-- Worst-case closed-box rounding error in `ℝ≥0∞`. Unbounded absolute errors `|qHat y - q r|` give
+`⊤`. An estimator with unbounded values can still have a finite error. -/
 noncomputable def worstCaseErr {n : ℕ} (G : SpanGraph n) (ε : G.Edge → ℝ) (r : Fin n)
     (qHat : (G.Edge → ℝ) → ℝ) : ℝ≥0∞ :=
   ⨆ (y : G.Edge → ℝ) (_ : y ∈ ConsistentObs G ε)
@@ -324,7 +324,8 @@ def IsFeasibleFrac {n : ℕ} (G : SpanGraph n) (α : Fin n → G.Edge → ℝ) :
 def IsFeasibleInt {n : ℕ} (G : SpanGraph n) (β : Fin n → G.Edge → ℤ) : Prop :=
   IsFeasibleFrac G (fun r e => (β r e : ℝ))
 
-/-- Maximum per-period weighted `ℓ_{1,ε}` error of a linear estimator tuple. -/
+/-- Maximum weighted row cost `max_r ‖α^(r)‖_{1,ε}` of a linear estimator tuple. For unbiased rows
+and `ε ≥ 0` it is the largest worst-case error of a row. -/
 def maxRowErr {n : ℕ} {G : SpanGraph n} (hn : 0 < n) (ε : G.Edge → ℝ)
     (α : Fin n → G.Edge → ℝ) : ℝ :=
   Finset.univ.sup' ⟨⟨0, hn⟩, Finset.mem_univ _⟩ (fun r : Fin n => weightedL1 ε (α r))
@@ -409,12 +410,13 @@ def cycleAtomicEdge (n : ℕ) (hn : 2 ≤ n) (r : Fin n) : (cycleSpanGraph n hn)
 def cycleWeights (n : ℕ) (hn : 2 ≤ n) (M : ℝ) (e : (cycleSpanGraph n hn).Edge) : ℝ :=
   if e = (cycleSpanGraph n hn).eFY then M else 1
 
-/-- Non-negative cycle weights assigning `M` to `eFY` and `0` to every atomic edge. -/
+/-- Cycle weights `M` on `eFY` and `0` on every atomic edge. They are nonnegative for `M ≥ 0`. -/
 def cycleZeroAtomicWeights (n : ℕ) (hn : 2 ≤ n) (M : ℝ) (e : (cycleSpanGraph n hn).Edge) : ℝ :=
   if e = (cycleSpanGraph n hn).eFY then M else 0
 
-/-- Unique fractional optimal conserved estimator on `C_{n+1}`:
-`α^(r) = 1_{e_r} + (1/n)(1_{eFY} - ∑_s 1_{e_s})`. -/
+/-- Equal-split estimator `α^(r) = 1_{e_r} + (1/n)(1_{eFY} - ∑_s 1_{e_s})` on `C_{n+1}`. With unit
+atomic widths and full-year width `M > 0` it is the unique optimum among unbiased conserved linear
+estimators. -/
 noncomputable def cycleEqualSplit (n : ℕ) (hn : 2 ≤ n) (r : Fin n)
     (e : (cycleSpanGraph n hn).Edge) : ℝ :=
   if e = (cycleSpanGraph n hn).eFY then (1 : ℝ) / (n : ℝ)
@@ -486,8 +488,9 @@ def greedyTrailingAtomic {n : ℕ} (G : SpanGraph n) (r : Fin n) :
     else
       some []
 
-/-- Least index `l ∈ {r, ..., n - 1}` where `(0, l + 1) ∈ G.edges` and all trailing atomic
-edges `(k, k + 1)` (`r < k ≤ l`) lie in `G.edges`, scanning upward from `cur`. -/
+/-- Scans `l = cur, ..., n - 1` upward for the first `l` such that `(0, l + 1)` and all trailing
+atomic edges `(k, k + 1)` with `r < k ≤ l` lie in `G.edges`. Returns the list of `(0, l + 1)` and
+these trailing edges, or `none` if no `l` succeeds. The initial call has `cur = r.val`. -/
 def greedyFindPrefixFrom {n : ℕ} (G : SpanGraph n) (r : Fin n) :
     (rem cur : ℕ) → cur + rem = n → Option (List G.Edge)
   | 0, _, _ => none
@@ -744,8 +747,9 @@ def inferredScale (B K : ℕ) (v : ℤ) : ℕ :=
     ⟨⟨0, Nat.succ_pos K⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, (pow_zero B).symm ▸ one_dvd v⟩⟩
     (fun k => B ^ k.val)
 
-/-- Coarser-scale round-half-up equivalence tolerance relation `a ∼_{B,K} b` in exact integer
-arithmetic (`⌊(2a + u) / (2u)⌋ = ⌊(2b + u) / (2u)⌋` with `u = max(s(a), s(b))`). -/
+/-- Coarser-scale round-half-up tolerance relation `a ∼_{B,K} b` in exact integer arithmetic
+(`⌊(2a + u) / (2u)⌋ = ⌊(2b + u) / (2u)⌋` with the coarser inferred scale `u = max(s(a), s(b))`).
+For even `B ≥ 2` and `K ≥ 1` it is transitive iff `(B, K) = (2, 1)`. -/
 def simBK (B K : ℕ) (a b : ℤ) : Prop :=
   let u : ℤ := (max (inferredScale B K a) (inferredScale B K b) : ℕ)
   Int.ediv (2 * a + u) (2 * u) = Int.ediv (2 * b + u) (2 * u)
@@ -766,7 +770,8 @@ def greedyInsert {L : Type} [DecidableEq L] (adj : L → L → Prop) [DecidableR
     if ∀ v ∈ C, adj t v then insert t C :: rest
     else C :: greedyInsert adj rest t
 
-/-- Unordered set partition produced by greedy clique partitioning along priority list `σ`. -/
+/-- Unordered family of blocks produced by greedy clique partitioning along the priority list `σ`.
+It is a set partition of `L` when `σ` lists every element of `L` exactly once. -/
 def greedyCliquePartition {L : Type} [DecidableEq L] (adj : L → L → Prop) [DecidableRel adj]
     (σ : List L) : Finset (Finset L) :=
   (σ.foldl (greedyInsert adj) []).toFinset

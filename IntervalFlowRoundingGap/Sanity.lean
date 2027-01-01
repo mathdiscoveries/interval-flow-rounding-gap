@@ -276,7 +276,7 @@ theorem spanGraph_and_walks_neg :
   · linarith [hpos.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1]
   · linarith [hpos.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2]
 
-/-! ### 2. Potentials, Flows, Estimators, Chebyshev Polytope, and Minimax Error -/
+/-! ### 2. Potentials, Flows, Estimators, Feasible Polyhedron, and Minimax Error -/
 
 theorem flow_chebyshev_defs_pos :
     cumPotential (![(1 : ℝ), 2, 3]) (Fin.last 3) = 6 ∧

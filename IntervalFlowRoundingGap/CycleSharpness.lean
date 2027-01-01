@@ -14,14 +14,16 @@ public import Mathlib.Topology.Algebra.Order.Field
 # Cycle Sharpness, Nonlinear Conserved Lower Bound, and Price of Conservation Dichotomy
 (`IntervalFlowRoundingGap.CycleSharpness`)
 
-Proves Compared Theorems 5 and 6:
+Proves Compared Theorems 5 and 6, both for `n ≥ 2`:
 - `cycle_sharpness_and_nonlinear_conserved_bound` (Theorem 5 / Main Theorem B): exact values
-  `OPT_int = OPT_tree = M + n - 1` and `OPT_frac = (M + 2(n - 1)) / n` on `C_{n+1}` with unique
-  fractional minimizer `cycleEqualSplit`, matching arbitrary-nonlinear conserved lower bound, exact
-  supremum `= n` over all connected `(G, ε > 0)`, and exact attainment `= n` at zero atomic weights.
-- `price_of_conservation_dichotomy` (Theorem 6): exact divergence `OPT_frac / OPT_free → ∞` when
-  `eFY` is not a bridge vs convergence `→ 1` when `eFY` is a bridge, plus the exact `C_{n+1}` ratio
-  `M / n + 2 - 2 / n`, the `(4, 1000)` witness `503 / 2`, and the `M → 0⁺` limit `2 - 2 / n`.
+  `OPT_int = OPT_tree = M + n - 1` and `OPT_frac = (M + 2(n - 1)) / n` on `C_{n+1}` (unit atomic
+  widths, `M > 0`), `cycleEqualSplit` the unique unbiased conserved linear minimizer, matching
+  arbitrary-nonlinear conserved lower bound, exact supremum `= n` over all connected `(G, ε > 0)`,
+  and exact attainment `= n` at zero atomic weights.
+- `price_of_conservation_dichotomy` (Theorem 6): for connected `G` with fixed positive non-FY
+  half-widths, as `M = ε eFY → ∞`, divergence `OPT_frac / OPT_free → ∞` when `eFY` is not a bridge vs
+  convergence `→ 1` when `eFY` is a bridge, plus the exact `C_{n+1}` ratio `M / n + 2 - 2 / n` (unit
+  atomic widths, `M > 0`), the `(4, 1000)` witness `503 / 2`, and the `M → 0⁺` limit `2 - 2 / n`.
 -/
 
 @[expose] public section

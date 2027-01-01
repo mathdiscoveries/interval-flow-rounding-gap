@@ -11,15 +11,19 @@ public import IntervalFlowRoundingGap.FlowOpt
 # Greedy Cumulative-Prefix Structural and Cut-Forced Walk Helpers
 (`IntervalFlowRoundingGap.GreedyPrefixHelpers`)
 
-Proves Compared Theorem 8:
-- `greedy_prefix_suboptimality_and_incompleteness`:
+Lemmas used in `GreedyPrefix.lean` to prove Compared Theorem 8 (claim C8), which states:
+- `greedy_prefix_suboptimality_and_incompleteness`, where `R = εMax / εMin` with `0 < εMin ≤ εMax`,
+  the half-widths lie in `[εMin, εMax]`, and a ratio is the greedy error over the shortest distance
+  for a period whose atomic edge is missing and whose greedy derivation succeeds:
   1. Missing final period (`r = n - 1`) on connected prefix-plus-quarter graphs (`n ≥ 3`):
      exact worst-case ratio `max(1, (R + 1) / 3)`, attained on `prefixFinalWitnessGraph n`.
   2. Arbitrary missing period on connected prefix-plus-quarter graphs (`n ≥ 4`):
      exact worst-case ratio `max(1, R / 2)`, attained at `r = 2` on `prefixMidWitnessGraph n`.
-  3. General simple span graphs:
-     (a) Incompleteness (`n ≥ 3`) on `suffixStarGraph n` with 2-edge unbiased derivation;
-     (b) Exact worst-case ratio `(n / 2) * R` (`n ≥ 4`), attained on `generalPrefixWitnessGraph n`.
+  3. Connected simple span graphs:
+     (a) Incompleteness (`n ≥ 3`) on `suffixStarGraph n`: greedy derivation fails for every period
+         but the last, although each has a 2-edge unbiased derivation;
+     (b) Arbitrary missing period (`n ≥ 4`): exact worst-case ratio `(n / 2) * R`, attained at
+         `r = n - 1` on `generalPrefixWitnessGraph n`.
 -/
 
 @[expose] public section
@@ -479,9 +483,10 @@ lemma walk_split_at_zero {n : ℕ} {G : SpanGraph n}
 
 /-! ### 3. Prefix-Plus-Quarter Side Bounds (Theorems 8(1) and 8(2)) -/
 
-/-- Left-side bound on a prefix-plus-quarter graph `G` for `r ≥ 1` (`(r, r + 1) ∉ G.edges`):
-any walk `p` from `r.castSucc` to `0` obeys either `err_L ≤ p.weight` or
-`C_L + 2 * εMin ≤ p.weight` (where `err_L = C_L + ε(0, j)`). -/
+/-- Left-side bound on a prefix-plus-quarter graph `G` with half-widths in `[εMin, εMax]`, `εMin > 0`,
+for `r ≥ 1` with `(r, r + 1) ∉ G.edges`, where `greedyCumAux` succeeds with error `err_L`. For each
+walk `p` from `r.castSucc` to `0` there is `C_L ≥ 0` with `err_L ≤ C_L + εMax` such that
+`err_L ≤ p.weight` or `C_L + 2 * εMin ≤ p.weight`. -/
 lemma prefixQuarter_left_side_bound {n : ℕ} {G : SpanGraph n}
     (hpq : IsPrefixQuarterGraph G) (r : Fin n) (hr : 1 ≤ r.val)
     (hmiss : (r.castSucc, r.succ) ∉ G.edges)
@@ -625,8 +630,10 @@ lemma prefixQuarter_left_side_bound {n : ℕ} {G : SpanGraph n}
       F_L p hforced 2 hextra2
     exact ⟨C_L, hCL_nn, herr_le, Or.inr (by norm_num at hwt; linarith)⟩
 
-/-- Right-side bound on a prefix-plus-quarter graph `G` (`(r, r + 1) ∉ G.edges`):
-any walk `p` from `0` to `r.succ` obeys either `err_R ≤ p.weight` or `C_R + 2 * εMin ≤ p.weight`. -/
+/-- Right-side bound on a prefix-plus-quarter graph `G` with half-widths in `[εMin, εMax]`,
+`εMin > 0`, and `(r, r + 1) ∉ G.edges`, where `greedyFindPrefixFrom` succeeds with error `err_R`. For
+each walk `p` from `0` to `r.succ` there is `C_R ≥ 0` with `err_R ≤ C_R + εMax` such that
+`err_R ≤ p.weight` or `C_R + 2 * εMin ≤ p.weight`. -/
 lemma prefixQuarter_right_side_bound {n : ℕ} {G : SpanGraph n}
     (hpq : IsPrefixQuarterGraph G) (r : Fin n)
     (hmiss : (r.castSucc, r.succ) ∉ G.edges)

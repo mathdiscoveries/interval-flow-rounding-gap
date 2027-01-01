@@ -12,9 +12,12 @@ public import IntervalFlowRoundingGap.FlowOpt
 (`IntervalFlowRoundingGap.BridgeRelief`)
 
 Proves Compared Theorem 7:
-- `bridge_cut_identity` and `bridge_optFree_gt`: when `eFY` is a bridge of connected `G` (`n ≥ 2`,
-  `ε > 0`), every unbiased linear estimator `α` has `α eFY` forced to the cut crossing indicator,
-  forcing `ε eFY < optFree ≤ optFrac`; under `deg(n) = 1`, `ε eFY + dist_{G \ {eFY}}(0, n - 1) ≤ optFree`.
+- `bridge_cut_identity` and `bridge_optFree_gt`: when `eFY` is a bridge of connected `G` (`n ≥ 2`),
+  every unbiased linear estimator `α` of a period has `α eFY` forced to the signed cut-crossing value
+  (`1` if the period goes from the side of `0` to the side of `n`, `-1` if it goes back, `0` if it
+  does not cross), and `ε eFY < optFree` if `ε > 0` on every edge.
+- `deg_last_one_bounds`: if `eFY` is the only edge at `n` (`G` connected, `n ≥ 2`, `ε ≥ 0`), then
+  `ε eFY + dist_{G \ {eFY}}(0, n - 1) ≤ optFree`.
 - `cut_edge_collapse_and_semiannual_relief` (Theorem 7): combines the general bridge criterion with
   the exact quarterly witness `baseQuarterlyGraph` (`501,000` across all 4 optima vs `1,000,000`
   greedy prefix) and `reliefQuarterlyGraph` (`optFree = 1,000`, `optInt = optTree = 501,000`,

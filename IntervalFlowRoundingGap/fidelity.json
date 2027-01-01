@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "control-opt",
-  "sources_sha256": "d7de06b4d2d15308bcee6c2cb5f9b2987ce1e321eb149ab17a4b95764aa0636d",
+  "sources_sha256": "e83c5c9bc9c51564af0ccd09f9d9a2b471051a3ca81c8dd9a0a76673bf6d9fe2",
   "scope": {
     "axiom_reports": 131,
     "compared_theorems": 12,
@@ -77,7 +77,7 @@
     {
       "claim_id": "C6",
       "is_main": true,
-      "informal_statement": "Claim C6 / Theorem 9 (Exact price of full-year conservation dichotomy): as M = eps(e_FY) -> infty with fixed positive non-FY half-widths, OPT_frac / OPT_free -> infty if e_FY is not a bridge and -> 1 if e_FY is a bridge; on C_{n+1} with unit atomic half-widths, OPT_free = 1 and OPT_frac / OPT_free = M/n + 2 - 2/n (giving 503/2 at n = 4, M = 1000 and converging to 2 - 2/n as M -> 0+).",
+      "informal_statement": "Claim C6 / Theorem 9 (Exact price of full-year conservation dichotomy): for connected G (n >= 2), as M = eps(e_FY) -> infty with fixed positive non-FY half-widths, OPT_frac / OPT_free -> infty if e_FY is not a bridge and -> 1 if e_FY is a bridge; on C_{n+1} with unit atomic half-widths and M > 0, OPT_free = 1 and OPT_frac / OPT_free = M/n + 2 - 2/n (giving 503/2 at n = 4, M = 1000 and converging to 2 - 2/n as M -> 0+).",
       "lean_theorem": "IntervalFlowRoundingGap.price_of_conservation_dichotomy",
       "lean_statement_sha256": "7c80110ffb243d8d724ed14d2326e8529846a65474aedbbdbff50e2248b6dcec",
       "fidelity": "exact",
@@ -129,7 +129,7 @@
     {
       "claim_id": "C10",
       "is_main": true,
-      "informal_statement": "Claim C10 / Theorem 15 (Non-negative integer flow consistency and failure modes of naive sign-gate checking): for grid-aligned reports, full and root-deleted incidence matrices of D_{>=0}(y, u) are totally unimodular, non-negative integer consistency holds iff no negative integer cycle exists in D_{>=0}(y, u), necessary negative-difference threshold when (0, n-1) in E, and explicit connected quarterly witnesses for false refusal (q_hat_4 = -200,000 yet feasible) and cycle/monotonicity false acceptance.",
+      "informal_statement": "Claim C10 / Theorem 15 (Non-negative integer flow consistency and failure modes of naive sign-gate checking): for connected G (n >= 2), positive integer units u >= 1, and grid-aligned integer reports y in prod_e u_e Z, full and root-deleted incidence matrices of D_{>=0}(y, u) are totally unimodular, non-negative integer consistency holds iff no negative integer cycle exists in D_{>=0}(y, u), necessary negative-difference threshold when (0, n-1) in E, and explicit connected quarterly witnesses for false refusal (q_hat_4 = -200,000 yet feasible) and cycle/monotonicity false acceptance.",
       "lean_theorem": "IntervalFlowRoundingGap.nonneg_integer_consistency_and_sign_gate_failures",
       "lean_statement_sha256": "412ea41188064d4182f685168c4579aeb9a886708a92cce1bd856e277dfa0a6c",
       "fidelity": "exact",
@@ -1718,5 +1718,6 @@
   "verdict": "PASS",
   "blocking_reds": 0,
   "external_hypotheses": [],
-  "open_problems": []
+  "open_problems": [],
+  "shipped_source_files": 14
 }

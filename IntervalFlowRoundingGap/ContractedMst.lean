@@ -10,7 +10,7 @@ public import IntervalFlowRoundingGap.FlowOpt
 /-!
 # Contracted-MST Constructive Upper Bound and 5-Edge Separation (`IntervalFlowRoundingGap.ContractedMst`)
 
-Proves Compared Theorem 4 (Main Theorem A):
+Proves Compared Theorem 4 (Main Theorem A), for connected `G` with `n ≥ 2` and `ε ≥ 0`:
 - `contracted_mst_upper_bound_and_separation`: lifting any MST `T'` of `G' = G / {0, n}` to
   `T = T' ∪ {eFY} ∈ T_FY(G)` satisfies `w(T') ≤ ∑ d_r - δ_max ≤ ((n - 1)/n) ∑ d_r`, yielding the
   per-estimator bound, optimum-to-optimum bound `OPT_int ≤ OPT_tree ≤ ε_{eFY} + w(T') ≤ n OPT_frac - δ_max`,
